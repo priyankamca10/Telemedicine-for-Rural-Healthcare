@@ -1,0 +1,879 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t('Book Appointment | Nabha Telemedicine') }}{% endblock %}
+
+{% block head %}
+<style>
+body:has(.booking-page)>.topbar,
+body:has(.booking-page) .sidebar{display:none}
+
+body:has(.booking-page){
+    background:linear-gradient(135deg,#e9f9ff 0%,#f8fcff 50%,#eaf7ff 100%);
+}
+
+body:has(.booking-page) .app-shell{
+    display:block;
+    min-height:100vh;
+    background:transparent;
+}
+
+body:has(.booking-page) .content{
+    width:100%;
+    min-height:100vh;
+    padding:0;
+    background:transparent;
+}
+
+.booking-page{
+    width:100%;
+    min-height:100vh;
+    padding:32px 18px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+.booking-card{
+    width:100%;
+    max-width:620px;
+    overflow:hidden;
+    border:1px solid #cfe4f1;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 10px 32px rgba(34,78,109,.12);
+}
+
+.booking-header{
+    min-height:66px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #dbe8f0;
+    background:linear-gradient(90deg,#fbfeff,#eff9ff);
+}
+
+.booking-brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#173b61;
+    font-size:14px;
+    font-weight:800;
+}
+
+.booking-brand-logo{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:linear-gradient(135deg,#19aa7a,#0875dc);
+    color:#fff;
+    font-size:16px;
+}
+
+.booking-profile{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:#fff;
+    color:#183e64;
+    font-size:15px;
+    box-shadow:0 2px 8px rgba(26,68,101,.08);
+}
+
+.booking-body{padding:22px 30px 28px}
+
+.booking-title-row{
+    display:flex;
+    align-items:flex-start;
+    gap:11px;
+    margin-bottom:20px;
+}
+
+.booking-back{
+    width:25px;
+    height:28px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    color:#3873a5;
+    text-decoration:none;
+    font-size:20px;
+}
+
+.booking-back:hover{color:#086fe0}
+
+.booking-title{
+    margin:0;
+    color:#1e3347;
+    font-size:22px;
+    line-height:1.35;
+    font-weight:800;
+}
+
+.booking-doctor-name{display:block;color:#0875c9}
+
+.doctor-status-box{
+    margin-bottom:20px;
+    padding:13px 15px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    border:1px solid #d8e7ee;
+    border-radius:8px;
+    background:#f8fcfe;
+}
+
+.doctor-status-icon{
+    width:36px;
+    height:36px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#e4f7eb;
+    color:#23834d;
+}
+
+.doctor-status-box.unavailable .doctor-status-icon{
+    background:#f1f2f3;
+    color:#7a858c;
+}
+
+.doctor-status-box strong{
+    display:block;
+    color:#354b57;
+    font-size:12px;
+}
+
+.doctor-status-box span{
+    display:block;
+    margin-top:2px;
+    color:#74838c;
+    font-size:11px;
+}
+
+.booking-section{margin-bottom:18px}
+
+.booking-label{
+    display:block;
+    margin:0 0 7px;
+    color:#314659;
+    font-size:13px;
+    font-weight:700;
+}
+
+.booking-reason{
+    width:100%;
+    height:70px;
+    padding:12px 14px;
+    resize:vertical;
+    border:1px solid #cbd8e2;
+    border-radius:7px;
+    outline:none;
+    background:#fff;
+    color:#273e51;
+    font:14px inherit;
+}
+
+.booking-reason:focus{
+    border-color:#318bdd;
+    box-shadow:0 0 0 3px rgba(8,112,220,.09);
+}
+
+.consultation-options{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.consultation-option{
+    position:relative;
+    margin:0;
+    cursor:pointer;
+}
+
+.consultation-option input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.consultation-box{
+    min-height:49px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid #d9e2e8;
+    border-radius:6px;
+    background:#fff;
+    color:#2f4659;
+    font-size:13px;
+    font-weight:700;
+    transition:.15s;
+}
+
+.consultation-box i{font-size:18px}
+
+.consultation-option:hover .consultation-box{background:#f4faff}
+
+.consultation-option input:checked+.consultation-box{
+    border-color:#6cb7e8;
+    background:#e2f3ff;
+    color:#176ab3;
+    box-shadow:0 0 0 2px rgba(49,139,221,.08);
+}
+
+.booking-network-warning{
+    margin:16px 0 20px;
+    padding:13px 15px;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1px solid #f5df9d;
+    border-radius:7px;
+    background:#fff8df;
+}
+
+.booking-network-warning>i{
+    margin-top:2px;
+    color:#e9a91a;
+    font-size:20px;
+}
+
+.booking-network-warning strong{
+    display:block;
+    color:#354554;
+    font-size:12px;
+}
+
+.booking-network-warning span{
+    display:block;
+    margin-top:2px;
+    color:#586a78;
+    font-size:12px;
+}
+
+.slot-heading-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.slot-heading-row .booking-label{margin:0}
+
+.slot-count{
+    padding:4px 9px;
+    border-radius:20px;
+    background:#e8f4fb;
+    color:#2873a6;
+    font-size:10px;
+    font-weight:800;
+}
+
+.slot-help{
+    margin:-3px 0 13px;
+    color:#7a8992;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.available-slots{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.slot-option{
+    position:relative;
+    margin:0;
+    cursor:pointer;
+}
+
+.slot-option input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.slot-box{
+    min-height:67px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    border:1px solid #d4e0e7;
+    border-radius:8px;
+    background:#fff;
+    transition:.15s;
+}
+
+.slot-icon{
+    width:35px;
+    height:35px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    border-radius:7px;
+    background:#edf7fd;
+    color:#287bb3;
+}
+
+.slot-details strong{
+    display:block;
+    color:#344b58;
+    font-size:12px;
+}
+
+.slot-details span{
+    display:block;
+    margin-top:3px;
+    color:#77868f;
+    font-size:11px;
+}
+
+.slot-option:hover .slot-box{
+    border-color:#8dc4e6;
+    background:#f8fcff;
+}
+
+.slot-option input:checked+.slot-box{
+    border-color:#2587d2;
+    background:#eaf6ff;
+    box-shadow:0 0 0 2px rgba(37,135,210,.10);
+}
+
+.slot-option input:checked+.slot-box .slot-icon{
+    background:#2385ce;
+    color:#fff;
+}
+
+.no-slots{
+    padding:24px 15px;
+    border:1px dashed #cad9e1;
+    border-radius:8px;
+    background:#fafcfd;
+    color:#77868f;
+    text-align:center;
+}
+
+.no-slots i{
+    display:block;
+    margin-bottom:7px;
+    color:#8da0ab;
+    font-size:27px;
+}
+
+.no-slots strong{
+    display:block;
+    margin-bottom:4px;
+    color:#536873;
+    font-size:12px;
+}
+
+.no-slots span{font-size:11px}
+
+.booking-error{
+    display:none;
+    margin-top:12px;
+    padding:9px 11px;
+    border-radius:5px;
+    background:#fff0f1;
+    color:#b73945;
+    font-size:12px;
+    font-weight:600;
+}
+
+.booking-submit{
+    width:100%;
+    min-height:52px;
+    margin-top:19px;
+    border:0;
+    border-radius:7px;
+    background:linear-gradient(90deg,#0870dc,#0879ea);
+    color:#fff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(8,105,226,.21);
+}
+
+.booking-submit:hover{
+    transform:translateY(-1px);
+    background:linear-gradient(90deg,#0763c5,#086bd1);
+}
+
+.booking-submit:disabled{
+    background:#aab5bc;
+    box-shadow:none;
+    cursor:not-allowed;
+    transform:none;
+}
+
+@media(max-width:600px){
+    .booking-page{padding:18px 12px}
+    .booking-body{padding:20px 20px 24px}
+    .booking-title{font-size:20px}
+    .available-slots{grid-template-columns:1fr}
+    .consultation-options{gap:6px}
+    .consultation-box{padding:8px 5px;gap:5px;font-size:12px}
+}
+
+@media(max-width:390px){
+    .booking-body{padding:18px 15px 22px}
+    .booking-header{padding:0 15px}
+    .consultation-options{grid-template-columns:1fr}
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="booking-page">
+<div class="booking-card">
+
+    <div class="booking-header">
+
+        <div class="booking-brand">
+            <span class="booking-brand-logo">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </span>
+
+            <span>{{ t('Nabha Telemedicine') }}</span>
+        </div>
+
+        <div class="booking-profile">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+    </div>
+
+
+    <div class="booking-body">
+
+        <div class="booking-title-row">
+
+            <a
+                href="{{ url_for('doctors') }}"
+                class="booking-back"
+                title="{{ t('Back to doctors') }}"
+            >
+                <i class="bi bi-arrow-left"></i>
+            </a>
+
+            <h1 class="booking-title">
+                {{ t('Book Appointment with') }}
+                <span class="booking-doctor-name">
+                    {{ doctor.name }}
+                </span>
+            </h1>
+
+        </div>
+
+
+        {% if doctor.available %}
+
+            <div class="doctor-status-box">
+
+                <div class="doctor-status-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <div>
+                    <strong>{{ t('Doctor is accepting appointments') }}</strong>
+                    <span>
+                        {{ t('Select one of the available date and time slots below.') }}
+                    </span>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="doctor-status-box unavailable">
+
+                <div class="doctor-status-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div>
+                    <strong>{{ t('Doctor is currently unavailable') }}</strong>
+                    <span>
+                        {{ t('New appointments cannot be booked until the doctor\n                        becomes available.') }}
+                    </span>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <form
+            method="post"
+            id="bookingForm"
+        >
+
+            <div class="booking-section">
+
+                <label
+                    for="reason"
+                    class="booking-label"
+                >
+                    {{ t('Reason for Consultation') }}
+                </label>
+
+                <textarea
+                    id="reason"
+                    name="reason"
+                    class="booking-reason"
+                    placeholder="{{ t('Fever and headache') }}"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="booking-section">
+
+                <span class="booking-label">
+                    {{ t('Consultation Type') }}
+                </span>
+
+                <div class="consultation-options">
+
+                    <label class="consultation-option">
+
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Video"
+                        >
+
+                        <span class="consultation-box">
+                            <i class="bi bi-camera-video"></i>
+                            {{ t('Video Call') }}
+                        </span>
+
+                    </label>
+
+
+                    <label class="consultation-option">
+
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Audio"
+                            checked
+                        >
+
+                        <span class="consultation-box">
+                            <i class="bi bi-mic-fill"></i>
+                            {{ t('Audio Call') }}
+                        </span>
+
+                    </label>
+
+
+                    <label class="consultation-option">
+
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Chat"
+                        >
+
+                        <span class="consultation-box">
+                            <i class="bi bi-chat-square"></i>
+                            {{ t('Chat') }}
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-network-warning">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <div>
+                    <strong>{{ t('Weak internet?') }}</strong>
+                    <span>
+                        {{ t('Audio consultation is recommended for a more\n                        stable connection.') }}
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 DOCTOR-CONTROLLED AVAILABILITY
+            ====================================================== -->
+
+            <div class="booking-section">
+
+                <div class="slot-heading-row">
+
+                    <span class="booking-label">
+                        {{ t('Select Available Date & Time') }}
+                    </span>
+
+                    {% if doctor.available %}
+                        <span class="slot-count">
+                            {{ available_slots|length }} {{ t('Available') }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <p class="slot-help">
+                    {{ t('These slots are created by') }} {{ doctor.name }}{{ t('.\n                    Only currently available appointment times are shown.') }}
+                </p>
+
+
+                {% if doctor.available and available_slots %}
+
+                    <div class="available-slots">
+
+                        {% for slot in available_slots %}
+
+                            <label class="slot-option">
+
+                                <input
+                                    type="radio"
+                                    name="slot_id"
+                                    value="{{ slot.id }}"
+                                    required
+                                >
+
+                                <span class="slot-box">
+
+                                    <span class="slot-icon">
+                                        <i class="bi bi-calendar2-check"></i>
+                                    </span>
+
+                                    <span class="slot-details">
+
+                                        <strong>
+                                            {{ slot.date }}
+                                        </strong>
+
+                                        <span>
+                                            <i class="bi bi-clock"></i>
+                                            {{ slot.time }}
+                                        </span>
+
+                                    </span>
+
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% elif not doctor.available %}
+
+                    <div class="no-slots">
+
+                        <i class="bi bi-person-x"></i>
+
+                        <strong>
+                            {{ t('Doctor unavailable') }}
+                        </strong>
+
+                        <span>
+                            {{ doctor.name }} {{ t('is not currently accepting\n                            new appointment bookings.') }}
+                        </span>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="no-slots">
+
+                        <i class="bi bi-calendar-x"></i>
+
+                        <strong>
+                            {{ t('No appointment slots available') }}
+                        </strong>
+
+                        <span>
+                            {{ t('This doctor has not added any open appointment\n                            slots yet. Please check again later.') }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
+                <div
+                    id="bookingError"
+                    class="booking-error"
+                >
+                    {{ t('Please select an available appointment slot.') }}
+                </div>
+
+            </div>
+
+
+<!-- =====================================================
+     END OF PART 1
+     PASTE PART 2 DIRECTLY BELOW THIS LINE
+===================================================== -->
+            <!-- CONFIRM APPOINTMENT -->
+            {% if doctor.available and available_slots %}
+
+                <button
+                    type="submit"
+                    class="booking-submit"
+                    id="bookingSubmit"
+                >
+                    <i class="bi bi-calendar2-check me-1"></i>
+                    {{ t('Confirm Appointment') }}
+                </button>
+
+            {% else %}
+
+                <button
+                    type="button"
+                    class="booking-submit"
+                    disabled
+                >
+                    <i class="bi bi-calendar-x me-1"></i>
+
+                    {% if not doctor.available %}
+                        {{ t('Doctor Currently Unavailable') }}
+                    {% else %}
+                        {{ t('No Slots Available') }}
+                    {% endif %}
+                </button>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const form =
+            document.getElementById(
+                "bookingForm"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "bookingError"
+            );
+
+        /*
+         * ================================================
+         * SLOT SELECTION
+         * ================================================
+         */
+
+        const slotInputs =
+            document.querySelectorAll(
+                'input[name="slot_id"]'
+            );
+
+        slotInputs.forEach(
+            function (input) {
+
+                input.addEventListener(
+                    "change",
+                    function () {
+
+                        if (errorBox) {
+
+                            errorBox.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        /*
+         * ================================================
+         * FORM VALIDATION
+         * ================================================
+         */
+
+        if (form) {
+
+            form.addEventListener(
+                "submit",
+                function (event) {
+
+                    const selectedSlot =
+                        document.querySelector(
+                            'input[name="slot_id"]:checked'
+                        );
+
+                    if (!selectedSlot) {
+
+                        event.preventDefault();
+
+                        if (errorBox) {
+
+                            errorBox.style.display =
+                                "block";
+
+                            errorBox.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center"
+                            });
+
+                        }
+
+                        return;
+
+                    }
+
+                    if (errorBox) {
+
+                        errorBox.style.display =
+                            "none";
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+);
+</script>
+
+{% endblock %}

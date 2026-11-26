@@ -1,0 +1,1114 @@
+{% extends 'base.html' %}
+{% block title %}Consultation Room | Nabha Telemedicine{% endblock %}
+{% block head %}
+<style>
+body:has(.consultation-page) .sidebar,
+body:has(.consultation-page) .topbar {
+    display: none !important;
+}
+body:has(.consultation-page),
+body:has(.consultation-page) .app-shell,
+body:has(.consultation-page) .content {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #eaf7fd;
+}
+.consultation-page {
+    min-height: 100vh;
+    padding: 22px;
+    background: linear-gradient(135deg,#eaf9ff,#f7fcff,#e8f6fc);
+}
+.consultation-room {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0,1.65fr) minmax(330px,.95fr);
+    overflow: hidden;
+    border: 1px solid #cbdfea;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 32px #1e4b691c;
+}
+.consultation-room.audio-room,
+.consultation-room.chat-only-room {
+    grid-template-columns: 1fr;
+}
+.consultation-room.audio-room {
+    max-width: 900px;
+}
+.consultation-room.chat-only-room {
+    max-width: 850px;
+}
+.media-section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #111719;
+}
+.media-topbar {
+    min-height: 68px;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+.remote-info,
+.media-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.remote-small-avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #72513b;
+}
+.remote-info strong {
+    display: block;
+    font-size: 14px;
+}
+.remote-info small {
+    color: #cbd4d8;
+}
+.media-top-action {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #252c2f;
+    color: white;
+    text-decoration: none;
+}
+.media-top-action:hover {
+    color: white;
+    background: #374044;
+}
+.media-stage {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%,#45555c,#28343a 40%,#141a1d);
+}
+.audio-stage {
+    background: radial-gradient(circle at 50% 35%,#344c57,#202f35 45%,#111719);
+}
+.remote-placeholder {
+    text-align: center;
+    color: white;
+}
+.remote-big-avatar {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #ffffff22;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#607985,#2b414b);
+    font-size: 65px;
+}
+.remote-placeholder h2 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 23px;
+}
+.remote-placeholder p {
+    color: #c9d3d7;
+    font-size: 12px;
+}
+.mode-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #ffffff1c;
+    color: white;
+    font-size: 12px;
+}
+.local-preview {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    width: 170px;
+    height: 125px;
+    display: grid;
+    place-items: center;
+    border: 3px solid white;
+    border-radius: 10px;
+    background: #33484f;
+    color: white;
+    text-align: center;
+}
+.local-preview i {
+    display: block;
+    font-size: 42px;
+}
+.call-controls {
+    min-height: 100px;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.call-button {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 18px;
+    background: #272f32;
+    color: white;
+    font-size: 23px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.call-button:hover {
+    background: #374145;
+    color: white;
+}
+.call-button.off {
+    background: #9e3f45;
+}
+.call-button.end {
+    width: 72px;
+    background: #ef3541;
+}
+.chat-section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #d9e4ea;
+    background: white;
+}
+.chat-only-room .chat-section {
+    border-left: 0;
+}
+.chat-header {
+    min-height: 68px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e0e8ed;
+}
+.chat-header h2 {
+    margin: 0;
+    color: #18568e;
+    font-size: 19px;
+    font-weight: 800;
+}
+.chat-header small {
+    color: #687985;
+}
+.chat-messages {
+    height: 545px;
+    padding: 18px;
+    overflow-y: auto;
+}
+.chat-only-room .chat-messages {
+    height: 580px;
+}
+.chat-message {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 17px;
+}
+.chat-message.mine {
+    justify-content: flex-end;
+}
+.message-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e2eef4;
+}
+.message-content {
+    max-width: 82%;
+}
+.message-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 11px;
+}
+.message-meta span {
+    color: #8a979f;
+}
+.message-bubble {
+    padding: 10px 12px;
+    border-radius: 5px 12px 12px;
+    background: #f2f5f7;
+    color: #344955;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.chat-message.mine .message-bubble {
+    background: #ccecff;
+}
+.empty-chat {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #9aa8b0;
+    font-size: 12px;
+}
+.empty-chat i {
+    display: block;
+    font-size: 30px;
+}
+.chat-input-area {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #e0e8ed;
+}
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 10px;
+    border: 1px solid #d4e0e7;
+    border-radius: 8px;
+}
+.send-button {
+    width: 45px;
+    border: 0;
+    border-radius: 9px;
+    background: #d9f1ff;
+    color: #147ac6;
+}
+.patient-snapshot,
+.clinical-panel,
+.patient-prescription {
+    max-width: 1250px;
+    margin: 18px auto 0;
+    padding: 22px;
+    border: 1px solid #d6e4ec;
+    border-radius: 11px;
+    background: white;
+}
+.patient-snapshot h3,
+.clinical-panel h3,
+.patient-prescription h3 {
+    margin-bottom: 17px;
+    color: #223f53;
+    font-size: 18px;
+    font-weight: 800;
+}
+.snapshot-grid,
+.clinical-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+}
+.snapshot-box {
+    padding: 14px;
+    border: 1px solid #e0e8ed;
+    border-radius: 7px;
+    background: #f9fcfd;
+}
+.snapshot-box strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #31516a;
+    font-size: 11px;
+}
+.snapshot-box p {
+    margin: 0;
+    color: #526a79;
+    font-size: 13px;
+}
+.clinical-panel h4 {
+    margin: 20px 0 12px;
+    color: #31536b;
+    font-size: 15px;
+}
+.clinical-field {
+    margin-bottom: 14px;
+}
+.clinical-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #435b6b;
+    font-size: 12px;
+    font-weight: 700;
+}
+.clinical-input,
+.clinical-textarea,
+.clinical-select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cedae2;
+    border-radius: 6px;
+    background: white;
+    color: #334a59;
+    font-size: 12px;
+}
+.clinical-textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+.rx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.rx-row {
+    display: grid;
+    grid-template-columns: 1.1fr .75fr .75fr 1.1fr 1fr .85fr 1.1fr 40px;
+    gap: 7px;
+}
+.remove-rx {
+    border: 1px solid #dfa0a5;
+    border-radius: 6px;
+    background: white;
+    color: #c33c46;
+    font-size: 19px;
+}
+.add-rx {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border: 1px solid #348fd0;
+    border-radius: 6px;
+    background: white;
+    color: #267dbb;
+}
+.complete-button {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #0fa264;
+    color: white;
+    font-weight: 700;
+}
+.prescription-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.prescription-action {
+    padding: 11px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+.prescription-action.primary {
+    background: #0875df;
+    color: white;
+}
+.prescription-action.secondary {
+    border: 1px solid #348fd0;
+    color: #267dbb;
+}
+@media(max-width:950px) {
+    .consultation-room {
+        grid-template-columns: 1fr;
+    }
+    .chat-section {
+        border-left: 0;
+        border-top: 1px solid #d9e4ea;
+    }
+    .rx-row {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:650px) {
+    .consultation-page {
+        padding: 0;
+    }
+    .consultation-room {
+        border-radius: 0;
+    }
+    .media-stage {
+        min-height: 380px;
+    }
+    .snapshot-grid,
+    .clinical-grid,
+    .rx-row {
+        grid-template-columns: 1fr;
+    }
+    .patient-snapshot,
+    .clinical-panel,
+    .patient-prescription {
+        border-radius: 0;
+    }
+}
+</style>
+{% endblock %}
+{% block content %}
+{% set consultation_mode = (a.mode or 'Chat')|lower|trim %}
+<div class="consultation-page"
+     id="consultationData"
+     data-appointment-id="{{ a.id }}"
+     data-current-user-id="{{ current_user.id }}"
+     data-consultation-mode="{{ consultation_mode }}">
+    <div class="consultation-room
+        {% if consultation_mode == 'audio' %}audio-room{% endif %}
+        {% if consultation_mode == 'chat' %}chat-only-room{% endif %}">
+        {% if consultation_mode in ['video','audio'] %}
+        <section class="media-section">
+            <div class="media-topbar">
+                <div class="remote-info">
+                    <div class="remote-small-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div>
+                        <strong>
+                            {% if current_user.role == 'doctor' %}
+                                {{ patient.name }}
+                            {% else %}
+                                Your Doctor
+                            {% endif %}
+                        </strong>
+                        <small id="callTimer">00:00</small>
+                    </div>
+                </div>
+                <div class="media-top-actions">
+                    <span class="media-top-action" title="Private browser call"><i class="bi bi-shield-check"></i></span>
+                    <span class="media-top-action"
+                          title="{{ consultation_mode|capitalize }} consultation">
+                        <i class="bi bi-info-circle"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="media-stage {% if consultation_mode == 'audio' %}audio-stage{% endif %}">
+                <video id="remoteVideo" autoplay playsinline style="display:none;width:100%;height:100%;object-fit:contain;background:#101820;"></video>
+                <audio id="remoteAudio" autoplay></audio>
+                <video id="localVideo" autoplay muted playsinline style="display:none;position:absolute;right:14px;bottom:14px;width:25%;max-width:210px;border-radius:10px;z-index:5;background:#15202b;"></video>
+                <div class="remote-placeholder">
+                    <div class="remote-big-avatar">
+                        {% if consultation_mode == 'audio' %}
+                            <i class="bi bi-telephone-fill"></i>
+                        {% else %}
+                            <i class="bi bi-person-fill"></i>
+                        {% endif %}
+                    </div>
+                    <h2>
+                        {% if current_user.role == 'doctor' %}
+                            {{ patient.name }}
+                        {% else %}
+                            Doctor Consultation
+                        {% endif %}
+                    </h2>
+                    <p>Secure Nabha {{ consultation_mode }} consultation room</p>
+                    <span class="mode-badge">
+                        {% if consultation_mode == 'audio' %}
+                            <i class="bi bi-telephone-fill"></i> Audio Consultation
+                        {% else %}
+                            <i class="bi bi-camera-video-fill"></i> Video Consultation
+                        {% endif %}
+                    </span>
+                </div>
+                {% if consultation_mode == 'video' %}
+                <div class="local-preview">
+                    <div>
+                        <i class="bi bi-person-circle"></i>
+                        You
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <p id="callStatus" role="status" style="font-size:13px;padding:6px 14px;color:#155e75;">Click the phone button to start your private call. Both participants must join.</p>
+            <div class="call-controls">
+                <button type="button"
+                        class="call-button"
+                        id="micButton"
+                        title="Microphone">
+                    <i id="micIcon" class="bi bi-mic-fill"></i>
+                </button>
+                {% if consultation_mode == 'video' %}
+                <button type="button"
+                        class="call-button"
+                        id="cameraButton"
+                        title="Camera">
+                    <i id="cameraIcon" class="bi bi-camera-video-fill"></i>
+                </button>
+                {% endif %}
+                <button type="button" class="call-button" id="startCallButton" title="Start audio/video call"><i class="bi bi-telephone-fill"></i></button>
+                {% if consultation_mode == 'video' %}
+                <button type="button"
+                        class="call-button"
+                        id="chatFocusButton"
+                        title="Open chat">
+                    <i class="bi bi-chat-square-text-fill"></i>
+                </button>
+                {% endif %}
+                <button type="button"
+                        class="call-button end"
+                        id="endCallButton"
+                        title="Leave consultation">
+                    <i class="bi bi-telephone-x-fill"></i>
+                </button>
+            </div>
+        </section>
+        {% endif %}
+        {% if consultation_mode in ['video','audio','chat'] %}
+        <aside class="chat-section">
+            <div class="chat-header">
+                <h2>
+                    {% if current_user.role == 'doctor' %}
+                        Chat with {{ patient.name }}{% if patient.is_asha_managed %} (via ASHA Worker){% endif %}
+                    {% else %}
+                        Chat with {{ users[a.doctor_id].name if a.doctor_id in users else 'Doctor' }}
+                    {% endif %}
+                </h2>
+                <small>
+                    <i class="bi bi-chat-dots-fill"></i>
+                    <span id="chatClock"></span>
+                </small>
+            </div>
+            <div class="chat-messages" id="messages">
+                {% if msgs %}
+                    {% for m in msgs %}
+                    <div class="chat-message {% if m.sender_id == current_user.id %}mine{% endif %}">
+                        {% if m.sender_id != current_user.id %}
+                        <div class="message-avatar">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        {% endif %}
+                        <div class="message-content">
+                            <div class="message-meta">
+                                <strong>
+                                    {% if m.sender_id == current_user.id %}
+                                        You
+                                    {% else %}
+                                        {{ users[m.sender_id].name }}
+                                    {% endif %}
+                                </strong>
+                                <span>{{ m.created.strftime('%I:%M %p') }}</span>
+                            </div>
+                            <div class="message-bubble">{{ m.text }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="empty-chat" id="emptyChat">
+                    <div>
+                        <i class="bi bi-chat-dots"></i>
+                        No messages yet.
+                        <p>Start the consultation chat.</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <div class="chat-input-area">
+                <input type="text"
+                       class="chat-input"
+                       id="msg"
+                       placeholder="Type a message..."
+                       autocomplete="off">
+                <button type="button"
+                        class="send-button"
+                        id="send"
+                        title="Send message">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+        </aside>
+        {% endif %}
+    </div>
+    {% if current_user.role == 'doctor' %}
+    <section class="patient-snapshot">
+        <h3>Patient Snapshot</h3>
+        <div class="snapshot-grid">
+            <div class="snapshot-box">
+                <strong>Patient</strong>
+                <p>{{ patient.name }}</p>
+            </div>
+            <div class="snapshot-box">
+                <strong>Reason for Consultation</strong>
+                <p>{{ a.reason }}</p>
+            </div>
+            <div class="snapshot-box">
+                <strong>Consultation Type</strong>
+                <p>{{ a.mode }}</p>
+            </div>
+            <div class="snapshot-box">
+                <strong>Latest Vitals</strong>
+                <p>
+                    {% if vitals %}
+                        Temp {{ vitals.temperature }} °F
+                        • BP {{ vitals.bp }}
+                        • SpO₂ {{ vitals.spo2 }}%
+                        • Pulse {{ vitals.pulse }} bpm
+                    {% else %}
+                        No vitals recorded
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </section>
+    <form method="post" class="clinical-panel">
+        <h3>Clinical Notes & Prescription</h3>
+        <div class="clinical-grid">
+            <div class="clinical-field">
+                <label for="diagnosis">Diagnosis / Assessment</label>
+                <textarea id="diagnosis"
+                          name="diagnosis"
+                          class="clinical-textarea"
+                          placeholder="Enter diagnosis...">{{ a.diagnosis or '' }}</textarea>
+            </div>
+            <div class="clinical-field">
+                <label for="notes">Consultation Notes</label>
+                <textarea id="notes"
+                          name="notes"
+                          class="clinical-textarea"
+                          placeholder="Enter notes...">{{ a.notes or '' }}</textarea>
+            </div>
+        </div>
+        <h4>Rx — Medicines</h4>
+        <div id="rx" class="rx-list">
+            <div class="rx-row">
+                <input class="clinical-input"
+                       name="med_name[]"
+                       placeholder="Medicine">
+                <input class="clinical-input"
+                       name="strength[]"
+                       placeholder="Strength">
+                <input class="clinical-input"
+                       name="dosage[]"
+                       placeholder="Dose">
+                <select class="clinical-select" name="timing[]">
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Night</option>
+                    <option>Morning & Night</option>
+                    <option>3 times daily</option>
+                    <option>As needed</option>
+                </select>
+                <select class="clinical-select" name="food[]">
+                    <option>After food</option>
+                    <option>Before food</option>
+                    <option>With food</option>
+                    <option>Any time</option>
+                </select>
+                <input class="clinical-input"
+                       name="duration[]"
+                       placeholder="Duration">
+                <input class="clinical-input"
+                       name="instructions[]"
+                       placeholder="Instructions">
+                <button type="button"
+                        class="remove-rx"
+                        title="Remove medicine">×</button>
+            </div>
+        </div>
+        <button type="button"
+                class="add-rx"
+                id="addMedicineButton">
+            + Add Medicine
+        </button>
+        <h4>Advice & Follow-Up</h4>
+        <div class="clinical-grid">
+            <div class="clinical-field">
+                <label for="advice">Advice / Instructions</label>
+                <textarea id="advice"
+                          name="advice"
+                          class="clinical-textarea"
+                          placeholder="Diet, rest, precautions...">{{ a.advice or '' }}</textarea>
+            </div>
+            <div>
+                <div class="clinical-field">
+                    <label for="followup">Follow-Up</label>
+                    <input id="followup"
+                           class="clinical-input"
+                           name="followup"
+                           value="{{ a.followup or '' }}"
+                           placeholder="Example: After 7 days">
+                </div>
+                <div class="clinical-field">
+                    <label for="appointmentStatus">Consultation Status</label>
+                    <select id="appointmentStatus"
+                            name="status"
+                            class="clinical-select">
+                        <option value="Booked"
+                            {% if a.status == 'Booked' %}selected{% endif %}
+                            Booked
+                        </option>
+                        <option value="Completed"
+                            {% if a.status == 'Completed' %}selected{% endif %}
+                            Completed
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="complete-button">
+            <i class="bi bi-check-circle-fill"></i>
+            Save Consultation
+        </button>
+    </form>
+    {% if a.prescription %}
+    <section class="patient-prescription">
+        <h3>Prescription</h3>
+        <div class="prescription-actions">
+            <a href="{{ url_for('prescription_view', aid=a.id) }}"
+               class="prescription-action primary">
+                <i class="bi bi-eye-fill"></i> View Prescription
+            </a>
+            <a href="{{ url_for('prescription_pdf', aid=a.id) }}"
+               target="_blank"
+               class="prescription-action secondary">
+                <i class="bi bi-file-earmark-pdf"></i> Download PDF
+            </a>
+        </div>
+    </section>
+    {% endif %}
+    {% endif %}
+    {% if current_user.role == 'patient' and a.prescription %}
+    <section class="patient-prescription">
+        <h3>Your Prescription</h3>
+        <div class="prescription-actions">
+            <a href="{{ url_for('prescription_view', aid=a.id) }}"
+               class="prescription-action primary">
+                View Prescription
+            </a>
+            <a href="{{ url_for('prescription_pdf', aid=a.id) }}"
+               target="_blank"
+               class="prescription-action secondary">
+                Download PDF
+            </a>
+        </div>
+    </section>
+    {% endif %}
+</div>
+<script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const root = document.getElementById("consultationData");
+    const appointmentId = Number(root.dataset.appointmentId);
+    const userId = Number(root.dataset.currentUserId);
+    const mode = root.dataset.consultationMode;
+    const timer = document.getElementById("callTimer");
+    let elapsed = 0;
+    if (timer) {
+        setInterval(function () {
+            elapsed++;
+            const m = String(Math.floor(elapsed / 60)).padStart(2, "0");
+            const s = String(elapsed % 60).padStart(2, "0");
+            timer.textContent = m + ":" + s;
+        }, 1000);
+    }
+    const clock = document.getElementById("chatClock");
+    if (clock) {
+        function updateClock() {
+            clock.textContent = new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+    }
+    const micButton = document.getElementById("micButton");
+    const micIcon = document.getElementById("micIcon");
+    const cameraButton = document.getElementById("cameraButton");
+    const cameraIcon = document.getElementById("cameraIcon");
+    let micEnabled = true, cameraEnabled = true;
+    const chatFocus = document.getElementById("chatFocusButton");
+    const input = document.getElementById("msg");
+    if (chatFocus && input) {
+        chatFocus.addEventListener("click", function () {
+            input.focus();
+        });
+    }
+    const endButton = document.getElementById("endCallButton");
+    if (endButton) {
+        endButton.addEventListener("click", function () {
+            if (confirm("Do you want to leave this consultation?")) {
+                window.history.back();
+            }
+        });
+    }
+    let callSocket = null;
+    // Chat is available for Video, Audio, and Chat consultations.
+    {
+        const messages = document.getElementById("messages");
+        const send = document.getElementById("send");
+        const socket = typeof io !== "undefined" ? io({reconnection: true}) : null;
+        callSocket = socket;
+        const input = document.getElementById("msg");
+        let joined = false;
+        const status = document.createElement("div");
+        status.setAttribute("role", "status");
+        status.style.cssText = "font-size:12px;padding:6px 14px;color:#9a3412;";
+        const entry = document.querySelector(".chat-input-area");
+        if (entry && entry.parentNode) entry.parentNode.insertBefore(status, entry);
+        function setStatus(text) { status.textContent = text || ""; }
+        if (!socket) setStatus("Chat library could not load. Check your connection and refresh.");
+        if (socket) {
+            socket.on("connect", function () {
+                joined = false;
+                setStatus("Connecting to consultation chat...");
+                socket.emit("join", { appointment_id: appointmentId }, function (result) {
+                    joined = !!(result && result.ok);
+                    setStatus(joined ? "" : ((result && result.error) || "Could not join chat."));
+                    if (joined && window.nabhaMediaReady) window.nabhaMediaReady();
+                });
+            });
+            socket.on("disconnect", function () { joined = false; setStatus("Chat disconnected. Reconnecting..."); });
+            socket.on("connect_error", function () { joined = false; setStatus("Chat connection failed. Check the server and network."); });
+            socket.on("chat_error", function (data) { setStatus((data && data.message) || "Chat error."); });
+            socket.on("message", function (data) {
+                if (Number(data.sender_id) === userId) return;
+                appendMessage(data.text, false, data.sender_name || data.sender || "Participant");
+            });
+        }
+        function appendMessage(text, mine, senderName) {
+            if (!messages) return;
+            const empty = document.getElementById("emptyChat");
+            if (empty) empty.remove();
+            const wrapper = document.createElement("div");
+            wrapper.className = "chat-message" + (mine ? " mine" : "");
+            if (!mine) {
+                const avatar = document.createElement("div");
+                avatar.className = "message-avatar";
+                avatar.innerHTML = '<i class="bi bi-person-fill"></i>';
+                wrapper.appendChild(avatar);
+            }
+            const content = document.createElement("div");
+            content.className = "message-content";
+            const meta = document.createElement("div");
+            meta.className = "message-meta";
+            const name = document.createElement("strong");
+            name.textContent = mine ? "You" : senderName;
+            const time = document.createElement("span");
+            time.textContent = new Date().toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+            meta.appendChild(name);
+            meta.appendChild(time);
+            const bubble = document.createElement("div");
+            bubble.className = "message-bubble";
+            bubble.textContent = text;
+            content.appendChild(meta);
+            content.appendChild(bubble);
+            wrapper.appendChild(content);
+            messages.appendChild(wrapper);
+            messages.scrollTop = messages.scrollHeight;
+        }
+        function sendMessage() {
+            if (!input || !send) return;
+            const text = input.value.trim();
+            if (!text) return;
+            if (!socket || !socket.connected || !joined) {
+                setStatus("Chat is not connected yet. Wait a moment and try again.");
+                return;
+            }
+            send.disabled = true;
+            setStatus("Sending...");
+            socket.timeout(10000).emit("message", {
+                appointment_id: appointmentId, text: text
+            }, function (error, result) {
+                send.disabled = false;
+                if (error || !result || !result.ok) {
+                    setStatus((result && result.error) || "Message not confirmed. Please try again.");
+                    return;
+                }
+                appendMessage(text, true, "You");
+                if (input.value.trim() === text) input.value = "";
+                setStatus("");
+                input.focus();
+            });
+        }
+        if (send) {
+            send.addEventListener("click", sendMessage);
+        }
+        if (input) {
+            input.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+        if (messages) {
+            messages.scrollTop = messages.scrollHeight;
+        }
+    }
+    // Doctor prescription rows.
+    const rx = document.getElementById("rx");
+    const addMedicine = document.getElementById("addMedicineButton");
+    function wireRemove(button) {
+        button.addEventListener("click", function () {
+            const row = button.closest(".rx-row");
+            const rows = rx.querySelectorAll(".rx-row");
+            if (rows.length > 1) {
+                row.remove();
+            } else {
+                row.querySelectorAll("input").forEach(function (field) {
+                    field.value = "";
+                });
+            }
+        });
+    }
+    if (rx) {
+        rx.querySelectorAll(".remove-rx").forEach(wireRemove);
+    }
+    if (rx && addMedicine) {
+        addMedicine.addEventListener("click", function () {
+            const first = rx.querySelector(".rx-row");
+            const clone = first.cloneNode(true);
+            clone.querySelectorAll("input").forEach(function (field) {
+                field.value = "";
+            });
+            clone.querySelectorAll("select").forEach(function (field) {
+                field.selectedIndex = 0;
+            });
+            rx.appendChild(clone);
+            wireRemove(clone.querySelector(".remove-rx"));
+        });
+    }
+    // One-to-one WebRTC media. Socket.IO only carries signaling, not audio/video.
+    if (mode === "audio" || mode === "video") {
+        const callStatus = document.getElementById("callStatus");
+        const startButton = document.getElementById("startCallButton");
+        const remoteVideo = document.getElementById("remoteVideo");
+        const remoteAudio = document.getElementById("remoteAudio");
+        const localVideo = document.getElementById("localVideo");
+        const placeholder = document.querySelector(".remote-placeholder");
+        const preview = document.querySelector(".local-preview");
+        const isDoctor = {{ 'true' if current_user.role == 'doctor' else 'false' }};
+        let localStream = null, peer = null, active = false, remoteReady = false;
+        let pendingCandidates = [];
+        const config = {iceServers: [{urls: "stun:stun.l.google.com:19302"}]};
+        function notice(value) { if (callStatus) callStatus.textContent = value; }
+        function signal(type, payload) {
+            if (!callSocket || !callSocket.connected) { notice("Signaling disconnected. Reconnect and retry."); return; }
+            callSocket.emit("webrtc_signal", {appointment_id: appointmentId, type: type, payload: payload || null}, function (result) {
+                if (result && !result.ok) notice(result.error || "Signaling was rejected.");
+            });
+        }
+        function makePeer() {
+            if (peer) return peer;
+            peer = new RTCPeerConnection(config);
+            localStream.getTracks().forEach(track => peer.addTrack(track, localStream));
+            peer.onicecandidate = e => { if (e.candidate) signal("candidate", e.candidate.toJSON()); };
+            peer.ontrack = e => {
+                const stream = e.streams[0] || new MediaStream([e.track]);
+                if (mode === "video") { remoteVideo.srcObject = stream; remoteVideo.style.display = "block"; }
+                else { remoteAudio.srcObject = stream; }
+                if (placeholder) placeholder.style.display = "none";
+                notice("Remote participant connected.");
+            };
+            peer.onconnectionstatechange = () => {
+                if (!peer) return;
+                if (peer.connectionState === "failed") notice("Call connection failed. A TURN server may be needed on this network.");
+                if (peer.connectionState === "disconnected") notice("Other participant disconnected. Waiting for reconnection...");
+                if (peer.connectionState === "connected") notice("Call connected.");
+            };
+            return peer;
+        }
+        async function flushCandidates() {
+            if (!peer || !peer.remoteDescription) return;
+            const queue = pendingCandidates.splice(0);
+            for (const candidate of queue) { try { await peer.addIceCandidate(candidate); } catch (e) { console.warn("ICE candidate", e); } }
+        }
+        async function offer() {
+            if (!active || !remoteReady || !isDoctor) return;
+            try {
+                const pc = makePeer();
+                if (pc.signalingState !== "stable") return;
+                const desc = await pc.createOffer();
+                await pc.setLocalDescription(desc);
+                signal("offer", {type: desc.type, sdp: desc.sdp});
+                notice("Calling patient...");
+            } catch (e) { notice("Could not start call: " + e.message); }
+        }
+        async function startMedia() {
+            if (active) { signal("ready"); await offer(); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                notice("Camera/microphone requires localhost or HTTPS and a supported browser."); return;
+            }
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({audio: true, video: mode === "video"});
+                active = true;
+                if (mode === "video") { localVideo.srcObject = localStream; localVideo.style.display = "block"; if (preview) preview.style.display = "none"; }
+                makePeer();
+                notice("Microphone ready. Waiting for the other participant...");
+                signal("ready");
+                await offer();
+            } catch (e) { notice("Media permission/device error: " + e.message); }
+        }
+        function stopMedia() {
+            if (active) signal("leave");
+            active = false; remoteReady = false;
+            if (peer) { peer.close(); peer = null; }
+            if (localStream) { localStream.getTracks().forEach(track => track.stop()); localStream = null; }
+            remoteVideo.srcObject = null; remoteAudio.srcObject = null; localVideo.srcObject = null;
+        }
+        if (startButton) startButton.addEventListener("click", startMedia);
+        if (micButton) micButton.addEventListener("click", () => {
+            if (!localStream) { notice("Start the call first."); return; }
+            micEnabled = !micEnabled;
+            localStream.getAudioTracks().forEach(track => track.enabled = micEnabled);
+            micButton.classList.toggle("off", !micEnabled);
+            if (micIcon) micIcon.className = micEnabled ? "bi bi-mic-fill" : "bi bi-mic-mute-fill";
+        });
+        if (cameraButton) cameraButton.addEventListener("click", () => {
+            if (!localStream) { notice("Start the call first."); return; }
+            cameraEnabled = !cameraEnabled;
+            localStream.getVideoTracks().forEach(track => track.enabled = cameraEnabled);
+            cameraButton.classList.toggle("off", !cameraEnabled);
+            if (cameraIcon) cameraIcon.className = cameraEnabled ? "bi bi-camera-video-fill" : "bi bi-camera-video-off-fill";
+        });
+        if (callSocket) {
+            callSocket.on("webrtc_signal", async data => {
+                if (Number(data.appointment_id) !== appointmentId || Number(data.sender_id) === userId) return;
+                try {
+                    if (data.type === "ready") {
+                        const remoteReadyPreviously = remoteReady;
+
+                        remoteReady = true;
+                        if (active) { if (!remoteReadyPreviously) signal("ready"); await offer(); }
+                    } else if (data.type === "offer" && !isDoctor && active) {
+                        const pc = makePeer();
+                        await pc.setRemoteDescription(data.payload);
+                        await flushCandidates();
+                        const answer = await pc.createAnswer();
+                        await pc.setLocalDescription(answer);
+                        signal("answer", {type: answer.type, sdp: answer.sdp});
+                    } else if (data.type === "answer" && isDoctor && peer) {
+                        await peer.setRemoteDescription(data.payload);
+                        await flushCandidates();
+                    } else if (data.type === "candidate" && active) {
+                        if (peer && peer.remoteDescription) await peer.addIceCandidate(data.payload);
+                        else pendingCandidates.push(data.payload);
+                    } else if (data.type === "leave") {
+                        remoteReady = false;
+                        if (peer) { peer.close(); peer = null; }
+                        if (placeholder) placeholder.style.display = "";
+                        remoteVideo.style.display = "none";
+                        notice("Other participant left. Click the phone button to reconnect.");
+                    }
+                } catch (e) { notice("Call signaling error: " + e.message); console.error(e); }
+            });
+            callSocket.on("disconnect", () => notice("Connection lost. Waiting to reconnect..."));
+            callSocket.on("connect", () => { if (active) notice("Reconnected. Waiting for the consultation room..."); });
+        }
+        window.nabhaMediaReady = () => { if (active) signal("ready"); };
+        if (endButton) endButton.addEventListener("click", stopMedia);
+        window.addEventListener("beforeunload", stopMedia);
+    }
+});
+</script>
+{% endblock %}

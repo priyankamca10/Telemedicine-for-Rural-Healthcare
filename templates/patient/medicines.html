@@ -1,0 +1,784 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ t('Medicine Availability | Nabha Telemedicine') }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+.medicine-page {
+    width: 100%;
+    color: #253d4c;
+}
+
+.medicine-page-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.medicine-page-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #15a879, #0877dc);
+    color: white;
+    font-size: 21px;
+    box-shadow: 0 4px 10px #0a6fb426;
+}
+
+.medicine-page-header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.medicine-page-header p {
+    margin: 3px 0 0;
+    color: #788995;
+    font-size: 12px;
+}
+
+.medicine-main-card {
+    padding: 22px;
+    border: 1px solid #d8e6ed;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 6px 20px #1f4d6912;
+}
+
+.medicine-search-wrapper {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.medicine-search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #526b7b;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.medicine-search {
+    width: 100%;
+    height: 48px;
+    padding: 10px 15px 10px 46px;
+    border: 1px solid #cad9e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.medicine-search:focus {
+    border-color: #3693d5;
+    box-shadow: 0 0 0 3px #1c82c917;
+}
+
+.medicine-content-grid {
+    display: grid;
+    grid-template-columns: minmax(330px, .95fr) minmax(420px, 1.35fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.pharmacy-results,
+.medicine-map-section {
+    min-width: 0;
+}
+
+.medicine-map-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.pharmacy-results-header,
+.map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.pharmacy-results-header strong,
+.map-header strong {
+    font-size: 12px;
+    color: #344d5c;
+}
+
+.pharmacy-result-count,
+.map-header span {
+    font-size: 10px;
+    color: #82919a;
+}
+
+.pharmacy-list {
+    border: 1px solid #d8e3e9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.pharmacy-card {
+    padding: 17px 15px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 13px;
+    border-bottom: 1px solid #e1e7eb;
+    cursor: pointer;
+}
+
+.pharmacy-card:last-child {
+    border-bottom: 0;
+}
+
+.pharmacy-card:hover {
+    background: #fbfdfe;
+}
+
+.pharmacy-pin {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dff7ea;
+    color: #13a260;
+    font-size: 20px;
+}
+
+.pharmacy-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #253d4c;
+}
+
+.pharmacy-location {
+    margin: 3px 0;
+    color: #71828c;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pharmacy-location i {
+    color: #688495;
+    margin-right: 5px;
+}
+
+.medicine-stock-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.medicine-stock-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 7px 9px;
+    border: 1px solid #e5edf1;
+    border-radius: 6px;
+    background: #f9fbfc;
+    font-size: 11px;
+}
+
+.medicine-stock-row[hidden] {
+    display: none !important;
+}
+
+.medicine-stock-row strong {
+    font-weight: 600;
+}
+
+.medicine-stock-row small {
+    color: #748795;
+}
+
+.stock-status {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.stock-status.available {
+    border: 1px solid #99dcb8;
+    background: #eaf9f1;
+    color: #198853;
+}
+
+.stock-status.low {
+    border: 1px solid #e8c975;
+    background: #fff8e5;
+    color: #a87513;
+}
+
+.stock-status.unavailable {
+    border: 1px solid #eda9b2;
+    background: #fff0f2;
+    color: #c93c50;
+}
+
+.pharmacy-actions {
+    grid-column: 2 / 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.direction-button,
+.pharmacy-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 10px;
+}
+
+.direction-button {
+    border: 1px solid #7eb4d5;
+    color: #2678ad;
+}
+
+.pharmacy-phone {
+    background: #f5f8fa;
+    color: #667d8b;
+}
+
+.no-medicine-results {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: #82919a;
+    font-size: 13px;
+}
+
+.no-medicine-results i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#medicineMap {
+    width: 100%;
+    min-height: 500px;
+    flex: 1;
+    border: 1px solid #d5e1e7;
+    border-radius: 8px;
+    background: #eef4f6;
+}
+
+.stock-legend {
+    margin-top: 12px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    border: 1px solid #e0e8ec;
+    border-radius: 6px;
+    background: #fafcfd;
+    font-size: 10px;
+    color: #6e808b;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.green { background: #19a566; }
+.yellow { background: #dda01f; }
+.red { background: #db4054; }
+
+.map-popup-name {
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.map-popup-medicine {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+@media (max-width: 1000px) {
+    .medicine-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #medicineMap {
+        min-height: 430px;
+    }
+}
+
+@media (max-width: 650px) {
+    .medicine-main-card {
+        padding: 13px;
+    }
+
+    .pharmacy-card {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .pharmacy-pin {
+        width: 39px;
+        height: 39px;
+    }
+
+    .pharmacy-actions {
+        grid-column: 2;
+    }
+
+    .medicine-page-header h1 {
+        font-size: 20px;
+    }
+
+    #medicineMap {
+        min-height: 350px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="medicine-page">
+
+    <div class="medicine-page-header">
+        <div class="medicine-page-icon">
+            <i class="bi bi-capsule-pill"></i>
+        </div>
+
+        <div>
+            <h1>{{ t('Check Medicine Availability') }}</h1>
+            <p>{{ t('Search local pharmacies before you travel') }}</p>
+        </div>
+    </div>
+
+    <section class="medicine-main-card">
+
+        <div class="medicine-search-wrapper">
+            <i class="bi bi-search medicine-search-icon"></i>
+
+            <input
+                id="medicineSearch"
+                class="medicine-search"
+                type="search"
+                placeholder="{{ t('Search medicine, pharmacy or village...') }}"
+                autocomplete="off"
+                aria-label="{{ t('Search medicine, pharmacy or village') }}"
+            >
+        </div>
+
+        <div class="medicine-content-grid">
+
+            <section class="pharmacy-results">
+
+                <div class="pharmacy-results-header">
+                    <strong>{{ t('Nearby Pharmacies') }}</strong>
+                    <span id="medicineResultCount" class="pharmacy-result-count"></span>
+                </div>
+
+                <div id="pharmacyList" class="pharmacy-list">
+
+                    {% for pharmacy, items in medicines|groupby('pharmacy') %}
+
+                    {% set first = items[0] %}
+                    {# Display-only compatibility for legacy demo pharmacy names.
+                       Existing inventory and admin database records are unchanged. #}
+                    {% set display_names = {
+                        'Jan Aushadhi Kendra': 'Shree Sai Medical & General Stores',
+                        'Seva Pharmacy': 'Aarogya Medical Store',
+                        'Village Medical Store': 'Sanjeevani Pharmacy'
+                    } %}
+                    {% set display_name = display_names.get(pharmacy, pharmacy) %}
+
+                    <article
+                        class="pharmacy-card"
+                        data-pharmacy="{{ display_name }}"
+                        data-village="{{ first.village or '' }}"
+                        data-address="{{ first.address or '' }}"
+                        data-lat="{{ first.lat if first.lat is not none else '' }}"
+                        data-lng="{{ first.lng if first.lng is not none else '' }}"
+                    >
+
+                        <div class="pharmacy-pin">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+
+                        <div class="pharmacy-information">
+
+                            <h3 class="pharmacy-name">
+                                {{ display_name }}
+                            </h3>
+
+                            <p class="pharmacy-location">
+                                <i class="bi bi-geo-alt"></i>
+                                {{ first.address or '' }}
+                                {% if first.address and first.village %}, {% endif %}
+                                {{ first.village or '' }}
+                            </p>
+
+                            <div class="medicine-stock-list">
+
+                                {% for m in items %}
+
+                                <div
+                                    class="medicine-stock-row"
+                                    data-medicine="{{ m.name }}"
+                                >
+
+                                    <div>
+                                        <strong>{{ m.name }}</strong>
+                                        <br>
+                                        <small>
+                                            {{ m.stock }} {{ t('unit') }}{% if m.stock != 1 %}s{% endif %}
+                                        </small>
+                                    </div>
+
+                                    {% if m.stock > 5 %}
+
+                                    <span class="stock-status available">
+                                        {{ t('Available') }}
+                                    </span>
+
+                                    {% elif m.stock > 0 %}
+
+                                    <span class="stock-status low">
+                                        {{ t('Low Stock') }}
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="stock-status unavailable">
+                                        {{ t('Out of Stock') }}
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                        <div></div>
+
+                        <div class="pharmacy-actions">
+
+                            {% if first.lat is not none and first.lng is not none %}
+
+                            <a
+                                class="direction-button"
+                                href="https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=;{{ first.lat }},{{ first.lng }}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                <i class="bi bi-sign-turn-right-fill"></i>
+                                {{ t('Get Directions') }}
+                            </a>
+
+                            {% endif %}
+
+                            {% if first.phone %}
+
+                            <a
+                                class="pharmacy-phone"
+                                href="tel:{{ first.phone }}"
+                            >
+                                <i class="bi bi-telephone-fill"></i>
+                                {{ first.phone }}
+                            </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+                <div id="noMedicineResults" class="no-medicine-results">
+                    <i class="bi bi-search"></i>
+                    <strong>{{ t('No matching pharmacies found') }}</strong>
+                    <p>{{ t('Try a different medicine, pharmacy or village.') }}</p>
+                </div>
+
+            </section>
+
+            <section class="medicine-map-section">
+
+                <div class="map-header">
+                    <strong>{{ t('Pharmacy Map') }}</strong>
+                    <span>{{ t('Select a marker for details') }}</span>
+                </div>
+
+                <div id="medicineMap"></div>
+
+                <div class="stock-legend">
+                    <strong>{{ t('Stock:') }}</strong>
+                    <span><i class="legend-dot green"></i>{{ t('Available') }}</span>
+                    <span><i class="legend-dot yellow"></i>{{ t('Low Stock') }}</span>
+                    <span><i class="legend-dot red"></i>{{ t('Out of Stock') }}</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const input = document.getElementById('medicineSearch');
+    const cards = Array.from(
+        document.querySelectorAll('.pharmacy-card')
+    );
+
+    const count = document.getElementById('medicineResultCount');
+    const empty = document.getElementById('noMedicineResults');
+    const list = document.getElementById('pharmacyList');
+
+    const map = L.map('medicineMap').setView([20.99, 74.314], 13);
+
+    L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }
+    ).addTo(map);
+
+    const markers = [];
+
+    cards.forEach(function (card) {
+
+        const lat = Number(card.dataset.lat);
+        const lng = Number(card.dataset.lng);
+
+        if (
+            card.dataset.lat === '' ||
+            card.dataset.lng === '' ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            Math.abs(lat) > 90 ||
+            Math.abs(lng) > 180
+        ) {
+            return;
+        }
+
+        const marker = L.marker([lat, lng]).addTo(map);
+
+        markers.push({
+            card: card,
+            marker: marker
+        });
+
+        card.addEventListener('click', function (event) {
+
+            if (event.target.closest('a')) {
+                return;
+            }
+
+            map.setView(marker.getLatLng(), 16);
+            marker.openPopup();
+
+        });
+
+    });
+
+    function updatePopup(card, marker) {
+
+        const popup = document.createElement('div');
+
+        const name = document.createElement('div');
+        name.className = 'map-popup-name';
+        name.textContent = card.dataset.pharmacy;
+
+        popup.appendChild(name);
+
+        card.querySelectorAll('.medicine-stock-row').forEach(
+            function (row) {
+
+                if (row.hidden) {
+                    return;
+                }
+
+                const line = document.createElement('div');
+                line.className = 'map-popup-medicine';
+
+                const status = row.querySelector('.stock-status');
+
+                line.textContent =
+                    row.dataset.medicine +
+                    ' — ' +
+                    status.textContent.trim();
+
+                popup.appendChild(line);
+
+            }
+        );
+
+        marker.bindPopup(popup);
+    }
+
+    function fitVisibleMarkers() {
+
+        const visible = markers.filter(function (item) {
+            return map.hasLayer(item.marker);
+        });
+
+        if (visible.length > 1) {
+
+            const group = L.featureGroup(
+                visible.map(function (item) {
+                    return item.marker;
+                })
+            );
+
+            map.fitBounds(group.getBounds(), {
+                padding: [30, 30],
+                maxZoom: 15
+            });
+
+        } else if (visible.length === 1) {
+
+            map.setView(
+                visible[0].marker.getLatLng(),
+                14
+            );
+
+        }
+    }
+
+    function filterMedicines() {
+
+        const query = input.value.trim().toLowerCase();
+
+        let total = 0;
+
+        cards.forEach(function (card) {
+
+            const locationText = [
+                card.dataset.pharmacy,
+                card.dataset.village,
+                card.dataset.address
+            ].join(' ').toLowerCase();
+
+            const locationMatches =
+                query !== '' && locationText.includes(query);
+
+            let matchingMedicines = 0;
+
+            card.querySelectorAll('.medicine-stock-row').forEach(
+                function (row) {
+
+                    const medicineName =
+                        row.dataset.medicine.toLowerCase();
+
+                    const medicineMatches =
+                        medicineName.includes(query);
+
+                    // Show medicine stock only after a medicine search.
+                    // Empty search and pharmacy/location searches keep stock rows hidden.
+                    const showRow =
+                        query !== '' &&
+                        !locationMatches &&
+                        medicineMatches;
+
+                    row.hidden = !showRow;
+
+                    if (showRow) {
+                        matchingMedicines++;
+                    }
+
+                }
+            );
+
+            const showCard =
+                query === '' ||
+                locationMatches ||
+                matchingMedicines > 0;
+
+            card.style.display = showCard ? 'grid' : 'none';
+
+            if (showCard) {
+                total++;
+            }
+
+        });
+
+        count.textContent =
+            total + (total === 1 ? ' pharmacy' : ' pharmacies');
+
+        empty.style.display = total ? 'none' : 'block';
+        list.style.display = total ? 'block' : 'none';
+
+        markers.forEach(function (item) {
+
+            const card = item.card;
+            const marker = item.marker;
+
+            if (card.style.display === 'none') {
+
+                map.removeLayer(marker);
+
+            } else {
+
+                if (!map.hasLayer(marker)) {
+                    marker.addTo(map);
+                }
+
+                updatePopup(card, marker);
+
+            }
+
+        });
+
+        if (query !== '') {
+            fitVisibleMarkers();
+        }
+
+    }
+
+    input.addEventListener('input', filterMedicines);
+
+    filterMedicines();
+
+    fitVisibleMarkers();
+
+    setTimeout(function () {
+        map.invalidateSize();
+    }, 250);
+
+});
+</script>
+
+{% endblock %}

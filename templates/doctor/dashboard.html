@@ -1,0 +1,1068 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t('Doctor Dashboard | Nabha Telemedicine') }}{% endblock %}
+
+{% block head %}
+<style>
+body:has(.doctor-dashboard-page){background:#f5f7fb}
+.doctor-dashboard-page{min-height:100vh;padding:28px 32px 60px;background:radial-gradient(circle at 95% 5%,rgba(255,220,232,.45),transparent 25%),linear-gradient(180deg,#fafbfe 0%,#f4f7fa 100%)}
+.doctor-dashboard-container{width:100%;max-width:1250px;margin:auto}
+
+.doctor-header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.doctor-header h1{margin:0;color:#b34472;font-size:28px;font-weight:800}
+.doctor-header p{margin:5px 0 0;color:#75838c;font-size:13px}
+
+.availability-button{padding:8px 15px;display:inline-flex;align-items:center;gap:7px;border-radius:22px;text-decoration:none;font-size:12px;font-weight:800}
+.availability-button.available{border:1px solid #9eddb7;background:#e8f8ef;color:#23834d}
+.availability-button.unavailable{border:1px solid #d4d9dd;background:#f0f2f4;color:#6e7980}
+.availability-dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+
+.doctor-quick-nav{margin-bottom:22px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.doctor-nav-card{min-height:80px;padding:12px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid #dde2e8;border-radius:8px;background:#fff;color:#53636d;text-decoration:none;text-align:center;font-size:11px;font-weight:700;transition:.18s}
+.doctor-nav-card i{color:#b34472;font-size:21px}
+.doctor-nav-card:hover{border-color:#daa5ba;background:#fff9fb;color:#a13c67;transform:translateY(-2px)}
+
+.doctor-stat-grid{margin-bottom:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.doctor-stat{padding:17px 18px;border:1px solid #dce3e8;border-radius:9px;background:#fff;box-shadow:0 2px 9px rgba(40,55,75,.05)}
+.doctor-stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.doctor-stat small{color:#73818a;font-size:11px;font-weight:700}
+.doctor-stat i{color:#b34472;font-size:17px}
+.doctor-stat strong{display:block;color:#344955;font-size:24px;font-weight:800}
+
+.doctor-panel{margin-bottom:20px;padding:23px;border:1px solid #dce2e8;border-radius:9px;background:#fff;box-shadow:0 3px 12px rgba(40,55,75,.05)}
+.doctor-panel-title{margin:0 0 18px;display:flex;align-items:center;gap:8px;color:#344955;font-size:17px;font-weight:800}
+.doctor-panel-title i{color:#b34472}
+
+.doctor-table-wrapper{overflow-x:auto}
+.doctor-table{width:100%;border-collapse:collapse}
+.doctor-table th{padding:11px 12px;border-bottom:1px solid #dde4e9;background:#f7f8fa;color:#64737c;font-size:11px;font-weight:800;text-align:left;white-space:nowrap}
+.doctor-table td{padding:13px 12px;border-bottom:1px solid #e9eef1;color:#3d515d;font-size:12px;vertical-align:middle}
+.doctor-table tbody tr:last-child td{border-bottom:0}
+
+.doctor-patient{display:flex;align-items:center;gap:9px;font-weight:700}
+.doctor-patient-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#f7e7ee;color:#ae416e;font-weight:800}
+
+.doctor-status{padding:5px 10px;display:inline-flex;border-radius:20px;font-size:10px;font-weight:800}
+.status-completed{background:#e2f5e8;color:#2d8250}
+.status-waiting{background:#fff1d6;color:#9b721c}
+.status-upcoming{background:#e7f2fc;color:#3477a5}
+.status-cancelled{background:#f5e5e5;color:#a44b4b}
+
+.doctor-action{padding:6px 14px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:5px;background:#0879d7;color:#fff;text-decoration:none;font-size:11px;font-weight:700;cursor:pointer}
+.doctor-action:hover{background:#0667b7;color:#fff}
+.doctor-action-outline{background:#fff;color:#1675bb;border:1px solid #9ccbe9}
+.doctor-action-outline:hover{background:#edf7fd;color:#1267a4}
+
+.doctor-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+.followup-card{padding:13px 0;display:flex;align-items:center;gap:11px;border-bottom:1px solid #e9eef1}
+.followup-card:last-child{border-bottom:0}
+.followup-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:50%;background:#fde9e5;color:#ca624e}
+.followup-details{min-width:0;flex:1}
+.followup-details strong{display:block;color:#374d59;font-size:12px}
+.followup-details span{display:block;margin-top:2px;color:#7b8991;font-size:11px}
+
+.prescription-info{padding:17px;border:1px solid #e1e5ea;border-radius:7px;background:#fafbfd}
+.prescription-info p{margin:0 0 14px;color:#71808a;font-size:12px;line-height:1.6}
+
+.doctor-empty{padding:25px 10px;color:#87949c;text-align:center;font-size:12px}
+
+/* AVAILABILITY MANAGER */
+.availability-master{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 18px;margin-bottom:20px;border:1px solid #e1e6e9;border-radius:8px;background:#fafcfd}
+.availability-master strong{display:block;color:#3b505b;font-size:13px}
+.availability-master p{margin:4px 0 0;color:#788790;font-size:11px}
+
+.slot-layout{display:grid;grid-template-columns:360px 1fr;gap:20px}
+.slot-form-card{padding:20px;border:1px solid #e0e5e9;border-radius:9px;background:#fafbfd}
+.slot-form-card h6{margin:0 0 5px;color:#3b505b;font-weight:800}
+.slot-form-card>p{margin:0 0 18px;color:#7b8991;font-size:11px;line-height:1.5}
+.slot-label{display:block;margin:0 0 6px;color:#52636d;font-size:11px;font-weight:800}
+.slot-input{width:100%;height:42px;padding:8px 11px;margin-bottom:14px;border:1px solid #ccd6dc;border-radius:6px;background:#fff;color:#344955;font-size:12px;outline:none}
+.slot-input:focus{border-color:#b34472;box-shadow:0 0 0 3px rgba(179,68,114,.08)}
+.add-slot-btn{width:100%;height:42px;border:0;border-radius:6px;background:#b34472;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.add-slot-btn:hover{background:#9e3762}
+
+.slot-list-card{border:1px solid #e0e5e9;border-radius:9px;overflow:hidden;background:#fff}
+.slot-list-header{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid #e6ebee;background:#fafbfd}
+.slot-list-header strong{color:#3b505b;font-size:12px}
+.slot-count{padding:4px 9px;border-radius:20px;background:#f4e6ec;color:#a53d68;font-size:10px;font-weight:800}
+.slot-table{width:100%;border-collapse:collapse}
+.slot-table th{padding:10px 13px;background:#f7f9fa;border-bottom:1px solid #e4e9ec;color:#71808a;font-size:10px;text-align:left}
+.slot-table td{padding:12px 13px;border-bottom:1px solid #edf0f2;color:#40545f;font-size:11px}
+.slot-table tr:last-child td{border-bottom:0}
+.slot-badge{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:9px;font-weight:800}
+.slot-available{background:#e4f6ea;color:#287d4b}
+.slot-booked{background:#fff0d8;color:#996b15}
+.slot-delete{padding:5px 9px;border:1px solid #e2b5b5;border-radius:5px;background:#fff;color:#b44c4c;font-size:10px;font-weight:700;cursor:pointer}
+.slot-delete:hover{background:#fff2f2}
+.slot-delete:disabled{opacity:.45;cursor:not-allowed}
+
+.doctor-message{padding:12px 0;display:flex;gap:11px;border-bottom:1px solid #e9eef1}
+.doctor-message:last-child{border-bottom:0}
+.doctor-message-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:#e8f3fb;color:#357ca9}
+.doctor-message strong{display:block;color:#3c505b;font-size:12px}
+.doctor-message p{margin:3px 0 0;color:#798790;font-size:11px}
+
+@media(max-width:1050px){
+    .doctor-quick-nav{grid-template-columns:repeat(3,1fr)}
+    .doctor-stat-grid{grid-template-columns:repeat(2,1fr)}
+    .doctor-bottom-grid,.slot-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+    .doctor-dashboard-page{padding:22px 14px 45px}
+    .doctor-header,.availability-master{align-items:flex-start;flex-direction:column}
+    .doctor-header h1{font-size:23px}
+    .doctor-quick-nav,.doctor-stat-grid{grid-template-columns:repeat(2,1fr)}
+    .doctor-panel{padding:18px 15px}
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="doctor-dashboard-page">
+<div class="doctor-dashboard-container">
+
+    <!-- HEADER -->
+    <div class="doctor-header">
+        <div>
+            <h1>{{ t('Doctor Dashboard') }}</h1>
+            <p>{{ t('Manage appointments, consultations, availability and follow-ups') }}</p>
+        </div>
+
+        <a
+            href="{{ url_for('toggle_availability') }}"
+            class="availability-button {% if current_user.available %}available{% else %}unavailable{% endif %}"
+        >
+            <span class="availability-dot"></span>
+
+            {% if current_user.available %}
+                {{ t('Available') }}
+            {% else %}
+                {{ t('Unavailable') }}
+            {% endif %}
+        </a>
+    </div>
+
+
+    <!-- QUICK NAVIGATION -->
+    <div class="doctor-quick-nav">
+
+        <a class="doctor-nav-card" href="#appointments">
+            <i class="bi bi-calendar-check"></i>
+            <span>{{ t('Appointments') }}</span>
+        </a>
+
+        <a class="doctor-nav-card" href="{{ url_for('doctor_patients') }}">
+            <i class="bi bi-people"></i>
+            <span>{{ t('Patient Records') }}</span>
+        </a>
+
+        <a class="doctor-nav-card" href="#prescriptions">
+            <i class="bi bi-capsule"></i>
+            <span>{{ t('Prescriptions') }}</span>
+        </a>
+
+        <a class="doctor-nav-card" href="#followups">
+            <i class="bi bi-arrow-repeat"></i>
+            <span>{{ t('Follow-Ups') }}</span>
+        </a>
+
+        <a class="doctor-nav-card" href="#availability-section">
+            <i class="bi bi-clock"></i>
+            <span>{{ t('Availability') }}</span>
+        </a>
+
+        <a class="doctor-nav-card" href="#messages">
+            <i class="bi bi-chat-dots"></i>
+            <span>{{ t('Messages') }}</span>
+        </a>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="doctor-stat-grid">
+
+        <div class="doctor-stat">
+            <div class="doctor-stat-top">
+                <small>{{ t('Total Appointments') }}</small>
+                <i class="bi bi-calendar2-check"></i>
+            </div>
+            <strong>{{ appointments|length }}</strong>
+        </div>
+
+        <div class="doctor-stat">
+            <div class="doctor-stat-top">
+                <small>{{ t('Booked') }}</small>
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <strong>
+                {{ appointments|selectattr('status', 'equalto', 'Booked')|list|length }}
+            </strong>
+        </div>
+
+        <div class="doctor-stat">
+            <div class="doctor-stat-top">
+                <small>{{ t('Completed') }}</small>
+                <i class="bi bi-check-circle"></i>
+            </div>
+
+            <strong>
+                {{ appointments|selectattr('status', 'equalto', 'Completed')|list|length }}
+            </strong>
+        </div>
+
+        <div class="doctor-stat">
+            <div class="doctor-stat-top">
+                <small>{{ t('Available Slots') }}</small>
+                <i class="bi bi-calendar-plus"></i>
+            </div>
+
+            <strong>
+                {{ availability_slots|rejectattr('is_booked')|list|length }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <!-- APPOINTMENTS -->
+    <section id="appointments" class="doctor-panel">
+
+        <h2 class="doctor-panel-title">
+            <i class="bi bi-calendar-check"></i>
+            {{ t('Appointments') }}
+        </h2>
+
+        {% if appointments %}
+
+            <div class="doctor-table-wrapper">
+
+                <table class="doctor-table">
+
+                    <thead>
+                        <tr>
+                            <th>{{ t('Patient') }}</th>
+                            <th>{{ t('Date & Time') }}</th>
+                            <th>{{ t('Reason') }}</th>
+                            <th>{{ t('Mode') }}</th>
+                            <th>{{ t('Status') }}</th>
+                            <th>{{ t('Action') }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for a in appointments %}
+
+                            {% set patient = users.get(a.patient_id) %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="doctor-patient">
+
+                                        <div class="doctor-patient-avatar">
+                                            {{ patient.name[:1]|upper if patient else 'P' }}
+                                        </div>
+
+                                        <div>
+                                            {{ patient.name if patient else 'Patient' }}
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ a.when|replace('T', ' ') if a.when else 'Not set' }}
+                                </td>
+
+                                <td>
+                                    {{ a.reason or 'Not specified' }}
+                                </td>
+
+                                <td>
+                                    {{ a.mode or 'Video' }}
+                                </td>
+
+                                <td>
+
+                                    {% if a.status == 'Completed' %}
+
+                                        <span class="doctor-status status-completed">
+                                            {{ t('Completed') }}
+                                        </span>
+
+                                    {% elif a.status == 'Cancelled' %}
+
+                                        <span class="doctor-status status-cancelled">
+                                            {{ t('Cancelled') }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="doctor-status status-upcoming">
+                                            {{ a.status or 'Booked' }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if a.status != 'Cancelled' %}
+
+                                        <a
+                                            class="doctor-action"
+                                            href="{{ url_for('consult', aid=a.id) }}"
+                                        >
+                                            <i class="bi bi-camera-video"></i>
+
+                                            {% if a.status == 'Completed' %}
+                                                {{ t('View') }}
+                                            {% else %}
+                                                {{ t('Consult') }}
+                                            {% endif %}
+                                        </a>
+
+                                    {% else %}
+
+                                        <span style="color:#929da4;font-size:11px;">
+                                            {{ t('Cancelled') }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="doctor-empty">
+                <i class="bi bi-calendar-x" style="font-size:25px;"></i>
+                <div style="margin-top:7px;">
+                    {{ t('No appointments yet.') }}
+                </div>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- AVAILABILITY -->
+    <section id="availability-section" class="doctor-panel">
+
+        <h2 class="doctor-panel-title">
+            <i class="bi bi-calendar2-week"></i>
+            {{ t('Consultation Availability') }}
+        </h2>
+
+        <div class="availability-master">
+
+            <div>
+                <strong>{{ t('Patient Booking Status') }}</strong>
+
+                {% if current_user.available %}
+                    <p>
+                        {{ t('Your profile is currently available for patient bookings.\n                        Patients can book any open slots you create below.') }}
+                    </p>
+                {% else %}
+                    <p>
+                        {{ t('Your profile is currently unavailable.\n                        Existing slots remain saved, but patients cannot book them.') }}
+                    </p>
+                {% endif %}
+            </div>
+
+            <a
+                href="{{ url_for('toggle_availability') }}"
+                class="availability-button {% if current_user.available %}available{% else %}unavailable{% endif %}"
+            >
+                <span class="availability-dot"></span>
+
+                {% if current_user.available %}
+                    {{ t('Available') }}
+                {% else %}
+                    {{ t('Unavailable') }}
+                {% endif %}
+            </a>
+
+        </div>
+
+
+        <div class="slot-layout">
+
+            <!-- ADD SLOT -->
+            <div class="slot-form-card">
+
+                <h6>{{ t('Add Available Slot') }}</h6>
+
+                <p>
+                    {{ t('Select a future date and time when you are available\n                    for a consultation.') }}
+                </p>
+
+                <form
+                    method="post"
+                    action="{{ url_for('add_availability_slot') }}"
+                >
+
+                    <label class="slot-label" for="slot-date">
+                        {{ t('Date') }}
+                    </label>
+
+                    <input
+                        id="slot-date"
+                        class="slot-input"
+                        type="date"
+                        name="date"
+                        required
+                    >
+
+                    <label class="slot-label" for="slot-time">
+                        {{ t('Time') }}
+                    </label>
+
+                    <input
+                        id="slot-time"
+                        class="slot-input"
+                        type="time"
+                        name="time"
+                        required
+                    >
+
+                    <button class="add-slot-btn" type="submit">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        {{ t('Add Availability Slot') }}
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SLOT LIST -->
+            <div class="slot-list-card">
+
+                <div class="slot-list-header">
+
+                    <strong>
+                        {{ t('Your Availability Slots') }}
+                    </strong>
+
+                    <span class="slot-count">
+                        {{ availability_slots|length }} {{ t('Total') }}
+                    </span>
+
+                </div>
+
+                {% if availability_slots %}
+
+                    <div class="doctor-table-wrapper">
+
+                        <table class="slot-table">
+
+                            <thead>
+                                <tr>
+                                    <th>{{ t('Date') }}</th>
+                                    <th>{{ t('Time') }}</th>
+                                    <th>{{ t('Status') }}</th>
+                                    <th>{{ t('Action') }}</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for slot in availability_slots %}
+
+                                    <tr>
+
+                                        <td>
+                                            {{ slot.date }}
+                                        </td>
+
+                                        <td>
+                                            {{ slot.time }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if slot.is_booked %}
+
+                                                <span class="slot-badge slot-booked">
+                                                    {{ t('Booked') }}
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="slot-badge slot-available">
+                                                    {{ t('Available') }}
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if slot.is_booked %}
+
+                                                <button
+                                                    type="button"
+                                                    class="slot-delete"
+                                                    disabled
+                                                    title="{{ t('Booked slots cannot be removed') }}"
+                                                >
+                                                    <i class="bi bi-lock"></i>
+                                                    {{ t('Booked') }}
+                                                </button>
+
+                                            {% else %}
+
+                                                <form
+                                                    method="post"
+                                                    action="{{ url_for('delete_availability_slot', slot_id=slot.id) }}"
+                                                    style="margin:0;"
+                                                >
+                                                    <button
+                                                        type="submit"
+                                                        class="slot-delete"
+                                                    >
+                                                        <i class="bi bi-trash"></i>
+                                                        {{ t('Remove') }}
+                                                    </button>
+                                                </form>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="doctor-empty">
+
+                        <i
+                            class="bi bi-calendar-plus"
+                            style="font-size:26px;"
+                        ></i>
+
+                        <div style="margin-top:7px;">
+                            {{ t('You have not created any appointment slots yet.') }}
+                        </div>
+
+                        <div style="margin-top:3px;">
+                            {{ t('Add a date and time using the form.') }}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- =====================================================
+     END OF PART 1
+     PASTE PART 2 DIRECTLY BELOW THIS LINE
+===================================================== -->
+    <!-- FOLLOW-UPS + PRESCRIPTIONS -->
+    <div class="doctor-bottom-grid">
+
+        <!-- FOLLOW-UPS -->
+        <section id="followups" class="doctor-panel">
+
+            <h2 class="doctor-panel-title">
+                <i class="bi bi-arrow-repeat"></i>
+                {{ t('Follow-Up Patients') }}
+            </h2>
+
+            {% set followup_appointments = appointments|selectattr('followup')|list %}
+
+            {% if followup_appointments %}
+
+                {% for a in followup_appointments %}
+
+                    {% set patient = users.get(a.patient_id) %}
+
+                    <div class="followup-card">
+
+                        <div class="followup-icon">
+                            <i class="bi bi-calendar-heart"></i>
+                        </div>
+
+                        <div class="followup-details">
+
+                            <strong>
+                                {{ patient.name if patient else 'Patient' }}
+                            </strong>
+
+                            <span>
+                                {{ t('Follow-up:') }}
+                                {{ a.followup }}
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="{{ url_for('consult', aid=a.id) }}"
+                            class="doctor-action doctor-action-outline"
+                        >
+                            {{ t('View') }}
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="doctor-empty">
+                    <i
+                        class="bi bi-calendar2-check"
+                        style="font-size:25px;"
+                    ></i>
+
+                    <div style="margin-top:7px;">
+                        {{ t('No follow-up patients currently.') }}
+                    </div>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PRESCRIPTIONS -->
+        <section id="prescriptions" class="doctor-panel">
+
+            <h2 class="doctor-panel-title">
+                <i class="bi bi-capsule"></i>
+                {{ t('Prescriptions') }}
+            </h2>
+
+            {% set completed_appointments = appointments|selectattr('status', 'equalto', 'Completed')|list %}
+
+            {% if completed_appointments %}
+
+                {% for a in completed_appointments[:5] %}
+
+                    {% set patient = users.get(a.patient_id) %}
+
+                    <div class="followup-card">
+
+                        <div
+                            class="followup-icon"
+                            style="background:#e9f3fb;color:#3477a5;"
+                        >
+                            <i class="bi bi-file-medical"></i>
+                        </div>
+
+                        <div class="followup-details">
+
+                            <strong>
+                                {{ patient.name if patient else 'Patient' }}
+                            </strong>
+
+                            <span>
+                                {{ t('Appointment #') }}{{ a.id }}
+                                {% if a.diagnosis %}
+                                    · {{ a.diagnosis }}
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                        <a
+                            href="{{ url_for('prescription_view', aid=a.id) }}"
+                            class="doctor-action doctor-action-outline"
+                        >
+                            <i class="bi bi-eye"></i>
+                            {{ t('View') }}
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="prescription-info">
+
+                    <p>
+                        {{ t('Prescriptions created after completed consultations\n                        will appear here.') }}
+                    </p>
+
+                    <a
+                        href="#appointments"
+                        class="doctor-action doctor-action-outline"
+                    >
+                        <i class="bi bi-calendar-check"></i>
+                        {{ t('View Appointments') }}
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- PATIENT RECORDS -->
+    <section id="patients" class="doctor-panel">
+
+        <h2 class="doctor-panel-title">
+            <i class="bi bi-person-vcard"></i>
+            {{ t('Patient Records') }}
+        </h2>
+
+        {% if appointments %}
+
+            {% set patient_ids = [] %}
+
+            <div class="doctor-table-wrapper">
+
+                <table class="doctor-table">
+
+                    <thead>
+                        <tr>
+                            <th>{{ t('Patient') }}</th>
+                            <th>{{ t('Latest Reason') }}</th>
+                            <th>{{ t('Appointment') }}</th>
+                            <th>{{ t('Status') }}</th>
+                            <th>{{ t('Record') }}</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for a in appointments %}
+
+                            {% if a.patient_id not in patient_ids %}
+
+                                {% set _ = patient_ids.append(a.patient_id) %}
+                                {% set patient = users.get(a.patient_id) %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="doctor-patient">
+
+                                            <div class="doctor-patient-avatar">
+                                                {{ patient.name[:1]|upper if patient else 'P' }}
+                                            </div>
+
+                                            <div>
+                                                {{ patient.name if patient else 'Patient' }}
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+                                        {{ a.reason or 'Not specified' }}
+                                    </td>
+
+                                    <td>
+                                        {{ a.when|replace('T', ' ') if a.when else 'Not set' }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if a.status == 'Completed' %}
+
+                                            <span class="doctor-status status-completed">
+                                                {{ t('Completed') }}
+                                            </span>
+
+                                        {% elif a.status == 'Cancelled' %}
+
+                                            <span class="doctor-status status-cancelled">
+                                                {{ t('Cancelled') }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="doctor-status status-upcoming">
+                                                {{ a.status or 'Booked' }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="{{ url_for('doctor_patients') }}"
+                                            class="doctor-action doctor-action-outline"
+                                        >
+                                            <i class="bi bi-folder2-open"></i>
+                                            {{ t('Records') }}
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="doctor-empty">
+                {{ t('No patient records are available yet.') }}
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- MESSAGES -->
+    <section id="messages" class="doctor-panel">
+
+        <h2 class="doctor-panel-title">
+            <i class="bi bi-chat-dots"></i>
+            {{ t('Messages & Consultation Chat') }}
+        </h2>
+
+        {% set active_appointments = appointments|rejectattr('status', 'equalto', 'Cancelled')|list %}
+
+        {% if active_appointments %}
+
+            {% for a in active_appointments[:5] %}
+
+                {% set patient = users.get(a.patient_id) %}
+
+                <div class="doctor-message">
+
+                    <div class="doctor-message-icon">
+                        <i class="bi bi-chat-left-text"></i>
+                    </div>
+
+                    <div style="flex:1;">
+
+                        <strong>
+                            {{ patient.name if patient else 'Patient' }}
+                        </strong>
+
+                        <p>
+                            {{ t('Appointment #') }}{{ a.id }}
+                            · {{ a.reason or 'Consultation' }}
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="{{ url_for('consult', aid=a.id) }}"
+                        class="doctor-action doctor-action-outline"
+                    >
+                        <i class="bi bi-chat"></i>
+                        {{ t('Open') }}
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="doctor-empty">
+
+                <i
+                    class="bi bi-chat-square-text"
+                    style="font-size:25px;"
+                ></i>
+
+                <div style="margin-top:7px;">
+                    {{ t('No active consultation messages.') }}
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /*
+     * ------------------------------------------------------
+     * Prevent doctor from selecting a past date.
+     * ------------------------------------------------------
+     */
+    const dateInput = document.getElementById('slot-date');
+
+    if (dateInput) {
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+
+        const month = String(
+            now.getMonth() + 1
+        ).padStart(2, '0');
+
+        const day = String(
+            now.getDate()
+        ).padStart(2, '0');
+
+        dateInput.min = `${year}-${month}-${day}`;
+    }
+
+
+    /*
+     * ------------------------------------------------------
+     * Smooth scrolling for dashboard navigation.
+     * ------------------------------------------------------
+     */
+    const navigationLinks = document.querySelectorAll(
+        '.doctor-nav-card[href^="#"]'
+    );
+
+    navigationLinks.forEach(function (link) {
+
+        link.addEventListener(
+            'click',
+            function (event) {
+
+                const targetId = this.getAttribute(
+                    'href'
+                );
+
+                if (
+                    !targetId
+                    || targetId === '#'
+                ) {
+                    return;
+                }
+
+                const target = document.querySelector(
+                    targetId
+                );
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                history.replaceState(
+                    null,
+                    '',
+                    targetId
+                );
+            }
+        );
+
+    });
+
+
+    /*
+     * ------------------------------------------------------
+     * Scroll to section when page loads with a hash.
+     * Useful after adding/removing availability slots.
+     * ------------------------------------------------------
+     */
+    if (window.location.hash) {
+
+        const hashTarget = document.querySelector(
+            window.location.hash
+        );
+
+        if (hashTarget) {
+
+            setTimeout(
+                function () {
+
+                    hashTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                },
+                150
+            );
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------
+     * Confirm before removing an availability slot.
+     * ------------------------------------------------------
+     */
+    const deleteForms = document.querySelectorAll(
+        'form[action*="/doctor/availability/slot/"]'
+    );
+
+    deleteForms.forEach(function (form) {
+
+        form.addEventListener(
+            'submit',
+            function (event) {
+
+                const confirmed = window.confirm(
+                    'Remove this availability slot?'
+                );
+
+                if (!confirmed) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+    });
+
+});
+</script>
+
+{% endblock %}

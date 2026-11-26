@@ -1,0 +1,1098 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Health Worker / ASHA Dashboard | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+<style>
+    body:has(.asha-dashboard) {
+        background: #f4f7fb;
+    }
+
+    .asha-dashboard {
+        min-height: 100vh;
+        padding: 28px 32px 60px;
+        background:
+            radial-gradient(circle at 90% 5%, rgba(226, 216, 255, .45), transparent 27%),
+            linear-gradient(180deg, #f8f9fc 0%, #f3f7fa 100%);
+    }
+
+    .asha-container {
+        width: 100%;
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    /* ========================================
+       HEADER
+    ======================================== */
+
+    .asha-header {
+        margin-bottom: 24px;
+    }
+
+    .asha-header h1 {
+        margin: 0;
+        color: #6750a4;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .asha-header p {
+        margin: 6px 0 0;
+        color: #71808c;
+        font-size: 14px;
+    }
+
+    /* ========================================
+       QUICK NAVIGATION
+    ======================================== */
+
+    .asha-quick-nav {
+        margin-bottom: 25px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .asha-nav-card {
+        min-height: 82px;
+        padding: 13px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid #d9ddea;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #52606b;
+        text-align: center;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(40, 55, 80, .05);
+        transition: .18s ease;
+    }
+
+    .asha-nav-card i {
+        color: #6954ac;
+        font-size: 22px;
+    }
+
+    .asha-nav-card:hover {
+        border-color: #a99ad5;
+        background: #faf9ff;
+        color: #5c4997;
+        transform: translateY(-2px);
+    }
+
+    /* ========================================
+       GENERAL PANEL
+    ======================================== */
+
+    .asha-panel {
+        padding: 24px;
+        border: 1px solid #d9dfea;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 3px 12px rgba(40, 55, 80, .06);
+    }
+
+    .asha-panel-title {
+        margin: 0 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #2f3e49;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .asha-panel-title i {
+        color: #6d56b2;
+    }
+
+    /* ========================================
+       DASHBOARD GRID
+    ======================================== */
+
+    .asha-main-grid {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .asha-column {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* ========================================
+       FORM
+    ======================================== */
+
+    .asha-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .asha-field {
+        min-width: 0;
+    }
+
+    .asha-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .asha-field label {
+        display: block;
+        margin-bottom: 6px;
+        color: #596a75;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .asha-input,
+    .asha-select,
+    .asha-textarea {
+        width: 100%;
+        min-height: 41px;
+        padding: 9px 11px;
+        border: 1px solid #ced9e1;
+        border-radius: 6px;
+        outline: none;
+        background: #fbfcfd;
+        color: #344854;
+        font-size: 13px;
+        transition: .15s ease;
+    }
+
+    .asha-textarea {
+        min-height: 75px;
+        resize: vertical;
+    }
+
+    .asha-input:focus,
+    .asha-select:focus,
+    .asha-textarea:focus {
+        border-color: #826bc1;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(108, 83, 177, .10);
+    }
+
+    .asha-primary-button {
+        width: 100%;
+        min-height: 43px;
+        margin-top: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 0;
+        border-radius: 6px;
+        background: #0879d7;
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .18s ease;
+    }
+
+    .asha-primary-button:hover {
+        background: #0668ba;
+        transform: translateY(-1px);
+    }
+
+    /* ========================================
+       SEARCH
+    ======================================== */
+
+    .asha-search-box {
+        position: relative;
+        margin-bottom: 17px;
+    }
+
+    .asha-search-box i {
+        position: absolute;
+        top: 50%;
+        left: 13px;
+        color: #8796a0;
+        transform: translateY(-50%);
+    }
+
+    .asha-search-box input {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 12px 9px 39px;
+        border: 1px solid #ced9e1;
+        border-radius: 6px;
+        outline: none;
+        background: #fbfcfd;
+        font-size: 13px;
+    }
+
+    .asha-search-box input:focus {
+        border-color: #826bc1;
+        box-shadow: 0 0 0 3px rgba(108, 83, 177, .10);
+    }
+
+    /* ========================================
+       TABLE
+    ======================================== */
+
+    .asha-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .asha-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+    .asha-table th {
+        padding: 11px 10px;
+        border-bottom: 1px solid #dce5eb;
+        background: #f6f8fa;
+        color: #64747f;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .asha-table td {
+        padding: 13px 10px;
+        border-bottom: 1px solid #e8eef2;
+        color: #3f525e;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .asha-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .asha-patient-name {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+    }
+
+    .asha-avatar {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #eee9fb;
+        color: #6953aa;
+        font-weight: 800;
+    }
+
+    .asha-table-button {
+        padding: 6px 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        background: #3ba2e5;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .asha-table-button:hover {
+        background: #238ccc;
+        color: #ffffff;
+    }
+
+    /* ========================================
+       STATUS
+    ======================================== */
+
+    .asha-status {
+        padding: 5px 10px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .asha-status-followup {
+        background: #dcf7e9;
+        color: #23825b;
+    }
+
+    .asha-status-consult {
+        background: #e2f2fc;
+        color: #2777a7;
+    }
+
+    .asha-status-complete {
+        background: #e3f6e8;
+        color: #398052;
+    }
+
+    /* ========================================
+       VITALS
+    ======================================== */
+
+    .vitals-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .vital-field {
+        padding: 12px;
+        border: 1px solid #dce4ea;
+        border-radius: 7px;
+        background: #fafcfd;
+    }
+
+    .vital-field label {
+        display: block;
+        margin-bottom: 6px;
+        color: #697984;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .vital-field input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #344954;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .vital-input-wrap { display:flex; align-items:center; gap:6px; }
+    .vital-unit { color:#71828c; font-weight:700; font-size:13px; white-space:nowrap; }
+    /* ========================================
+       RECENT VITALS
+    ======================================== */
+
+    .recent-vital-card {
+        padding: 13px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid #e8eef2;
+    }
+
+    .recent-vital-card:last-child {
+        border-bottom: 0;
+    }
+
+    .recent-vital-icon {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e5f6ed;
+        color: #26845a;
+        font-size: 18px;
+    }
+
+    .recent-vital-info {
+        min-width: 0;
+    }
+
+    .recent-vital-info strong {
+        display: block;
+        margin-bottom: 3px;
+        color: #344a57;
+        font-size: 13px;
+    }
+
+    .recent-vital-info span {
+        display: block;
+        color: #71828c;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* ========================================
+       BOOK CONSULTATION
+    ======================================== */
+
+    .consultation-note {
+        margin: -8px 0 16px;
+        color: #788892;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* ========================================
+       MESSAGES
+    ======================================== */
+
+    .asha-message-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .asha-message {
+        padding: 13px 0;
+        display: flex;
+        gap: 11px;
+        border-bottom: 1px solid #e8eef2;
+    }
+
+    .asha-message:last-child {
+        border-bottom: 0;
+    }
+
+    .asha-message-icon {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #eaf3fb;
+        color: #327baa;
+    }
+
+    .asha-message-content strong {
+        display: block;
+        color: #344a57;
+        font-size: 12px;
+    }
+
+    .asha-message-content p {
+        margin: 3px 0 0;
+        color: #71818c;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* ========================================
+       EMPTY STATE
+    ======================================== */
+
+    .asha-empty {
+        padding: 25px 15px;
+        color: #87949d;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .asha-empty i {
+        display: block;
+        margin-bottom: 7px;
+        color: #a3b0b8;
+        font-size: 27px;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+
+    @media (max-width: 1050px) {
+        .asha-quick-nav {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .asha-main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .asha-dashboard {
+            padding: 22px 14px 45px;
+        }
+
+        .asha-header h1 {
+            font-size: 23px;
+        }
+
+        .asha-quick-nav {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .asha-panel {
+            padding: 19px 16px;
+        }
+
+        .asha-form-grid,
+        .vitals-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .asha-field-full {
+            grid-column: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="asha-dashboard">
+
+    <div class="asha-container">
+
+        <!-- HEADER -->
+
+        <div class="asha-header">
+
+            <h1>
+                {{ t('Health Worker / ASHA Dashboard') }}
+            </h1>
+
+            <p>
+                {{ t('Help rural patients access digital healthcare') }}
+            </p>
+
+        </div>
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="asha-quick-nav">
+
+            <a href="#register" class="asha-nav-card">
+                <i class="bi bi-person-plus-fill"></i>
+                {{ t('Register Patient') }}
+            </a>
+
+            <a href="#search-patient" class="asha-nav-card">
+                <i class="bi bi-search"></i>
+                {{ t('Search Patient') }}
+            </a>
+
+            <a href="#vitals" class="asha-nav-card">
+                <i class="bi bi-heart-pulse-fill"></i>
+                {{ t('Record Vitals') }}
+            </a>
+
+            <a href="#assigned" class="asha-nav-card">
+                <i class="bi bi-people-fill"></i>
+                {{ t('Assigned Patients') }}
+            </a>
+
+        </div>
+
+
+        <div class="asha-main-grid">
+
+            <!-- =====================================
+                 LEFT COLUMN
+            ====================================== -->
+
+            <div class="asha-column">
+
+
+                <!-- REGISTER PATIENT -->
+
+                <section
+                    id="register"
+                    class="asha-panel"
+                >
+
+                    <h2 class="asha-panel-title">
+                        <i class="bi bi-person-plus-fill"></i>
+                        {{ t('Register New Patient') }}
+                    </h2>
+
+
+                    <form
+                        method="post"
+                        action="{{ url_for('worker_register_patient') }}"
+                    >
+
+                        <div class="asha-form-grid">
+
+                            <div class="asha-field">
+
+                                <label for="patient-name">
+                                    {{ t('Full Name') }}
+                                </label>
+
+                                <input
+                                    id="patient-name"
+                                    minlength="2" maxlength="100" pattern="[A-Za-z][A-Za-z .\x27-]{1,99}" title="{{ t('Enter a valid full name') }}"
+                                    class="asha-input"
+                                    name="name"
+                                    placeholder="{{ t('Enter patient name') }}"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="asha-field">
+
+                                <label for="patient-phone">
+                                    {{ t('Mobile Number') }}
+                                </label>
+
+                                <input
+                                    id="patient-phone"
+                                    type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" required title="{{ t('Enter a 10-digit Indian mobile number') }}"
+                                    class="asha-input"
+                                    name="phone"
+                                    placeholder="{{ t('Mobile number') }}"
+                                >
+
+                            </div>
+
+
+                            <div class="asha-field">
+
+                                <label for="patient-village">
+                                    {{ t('Village') }}
+                                </label>
+
+                                <input
+                                    id="patient-village"
+                                    minlength="2" maxlength="100" required
+                                    class="asha-input"
+                                    name="village"
+                                    placeholder="{{ t('Village') }}"
+                                >
+
+                            </div>
+
+
+                            <div class="asha-field">
+
+                                <label for="patient-language">
+                                    {{ t('Preferred Language') }}
+                                </label>
+
+                                <select
+                                    id="patient-language"
+                                    class="asha-select"
+                                    name="language"
+                                >
+                                    <option>{{ t('English') }}</option>
+                                    <option>{{ t('Hindi') }}</option>
+                                    <option>{{ t('Marathi') }}</option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="asha-field asha-field-full">
+
+                                <label for="patient-email">
+                                    {{ t('Email (optional)') }}
+                                </label>
+
+                                <input
+                                    id="patient-email"
+                                    maxlength="120"
+                                    class="asha-input"
+                                    type="email"
+                                    name="email"
+                                    placeholder="{{ t('Optional (ASHA-managed patient)') }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="asha-primary-button"
+                        >
+                            <i class="bi bi-person-check-fill"></i>
+                            {{ t('Register Patient') }}
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- RECORD VITALS -->
+
+                <section
+                    id="vitals"
+                    class="asha-panel"
+                >
+
+                    <h2 class="asha-panel-title">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                        {{ t('Record Patient Vitals') }}
+                    </h2>
+
+
+                    <form method="post">
+
+                        <div class="asha-field" style="margin-bottom:15px;">
+
+                            <label for="vitals-patient">
+                                {{ t('Patient') }}
+                            </label>
+
+                            <select
+                                id="vitals-patient"
+                                class="asha-select"
+                                name="patient_id"
+                            >
+
+                                {% for p in patients %}
+
+                                <option value="{{ p.id }}">
+                                    {{ p.name }} — {{ p.village }}
+                                </option>
+
+                                {% else %}
+
+                                <option>
+                                    {{ t('Select patient') }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="vitals-grid">
+
+                            <div class="vital-field">
+
+                                <label for="temperature">
+                                    {{ t('Temperature') }}
+                                </label>
+
+                                <div class="vital-input-wrap"><input id="temperature" name="temperature" placeholder="98.6" inputmode="decimal" required autocomplete="off" type="number" min="90" max="110" step="0.1"><span class="vital-unit">°F</span></div>
+
+                            </div>
+
+
+                            <div class="vital-field">
+
+                                <label for="blood-pressure">
+                                    {{ t('Blood Pressure') }}
+                                </label>
+
+                                <div class="vital-input-wrap"><input id="blood-pressure" name="bp" placeholder="12060" inputmode="numeric" required autocomplete="off" type="text" pattern="[0-9]{3}/[0-9]{2,3}" maxlength="7" title="{{ t('Enter blood pressure as 120/60') }}"></div>
+
+                            </div>
+
+
+                            <div class="vital-field">
+
+                                <label for="spo2">
+                                    {{ t('SpO₂') }}
+                                </label>
+
+                                <div class="vital-input-wrap"><input id="spo2" name="spo2" placeholder="98" inputmode="numeric" required autocomplete="off" type="number" min="50" max="100"><span class="vital-unit">%</span></div>
+
+                            </div>
+
+
+                            <div class="vital-field">
+
+                                <label for="pulse">
+                                    {{ t('Pulse') }}
+                                </label>
+
+                                <div class="vital-input-wrap"><input id="pulse" name="pulse" placeholder="72" inputmode="numeric" required autocomplete="off" type="number" min="30" max="250"><span class="vital-unit">{{ t('bpm') }}</span></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="asha-field"
+                            style="margin-top:15px;"
+                        >
+
+                            <label for="vital-note">
+                                {{ t('Notes') }}
+                            </label>
+
+                            <textarea
+                                id="vital-note"
+                                class="asha-textarea"
+                                name="note"
+                                placeholder="{{ t('Add observations or notes...') }}"
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="asha-primary-button"
+                        >
+                            <i class="bi bi-check-circle-fill"></i>
+                            {{ t('Save Vitals') }}
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- =====================================
+                 RIGHT COLUMN
+            ====================================== -->
+
+            <div class="asha-column">
+
+
+                <!-- SEARCH / PATIENT LIST -->
+
+                <section
+                    id="search-patient"
+                    class="asha-panel"
+                >
+
+                    <h2 class="asha-panel-title">
+                        <i class="bi bi-people-fill"></i>
+                        {{ t('Health Worker Patient List') }}
+                    </h2>
+
+
+                    <div class="asha-search-box">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            id="psearch"
+                            type="text"
+                            placeholder="{{ t('Search patient or village') }}"
+                            aria-label="{{ t('Search patient or village') }}"
+                        >
+
+                    </div>
+
+
+                    <div class="asha-table-wrapper">
+
+                        <table class="asha-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>{{ t('Name') }}</th>
+                                    <th>{{ t('Village') }}</th>
+                                    <th>{{ t('Language') }}</th>
+                                    <th>{{ t('Status') }}</th>
+                                    <th>{{ t('Action') }}</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for p in patients %}
+
+                                <tr
+                                    class="prow"
+                                    data-search="{{ p.name }} {{ p.village }} {{ p.language }}"
+                                >
+
+                                    <td>
+
+                                        <div class="asha-patient-name">
+
+                                            <span class="asha-avatar">
+                                                {{ p.name[:1] }}
+                                            </span>
+
+                                            <span>
+                                                {{ p.name }}
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <td>
+                                        {{ p.village }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ p.language }}
+                                    </td>
+
+
+                                    <td>
+
+                                        {% set last = latest_appointments.get(p.id) %}
+                                        <span class="asha-status asha-status-consult">
+                                            {{ last.status if last else 'Registered' }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {% set last = latest_appointments.get(p.id) %}
+                                        {% if last %}
+                                        <a class="asha-table-button" href="{{ url_for('worker_appointment_records', appointment_id=last.id) }}">{{ t('View Records') }}</a>
+                                        {% endif %}
+                                        {% if not last or last.status in ['Completed', 'Cancelled'] %}
+                                        <a class="asha-table-button" href="{{ url_for('worker_book', patient_id=p.id) }}">{{ 'Book Again' if last else 'Book' }}</a>
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                                {% else %}<tr><td colspan="5" class="asha-empty">{{ t('No registered patients yet.') }}</td></tr>{% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ASSIGNED PATIENTS -->
+
+                <section
+                    id="assigned"
+                    class="asha-panel"
+                >
+
+                    <h2 class="asha-panel-title"><i class="bi bi-calendar2-check-fill"></i> {{ t('Assigned Patients & Appointments') }}</h2>
+                    {% for a in assigned_appointments %}
+                    {% set p = users.get(a.patient_id) %}
+                    {% set dr = users.get(a.doctor_id) %}
+                    {% set v = latest_vitals.get(a.patient_id) %}
+                    <div class="recent-vital-card" style="align-items:flex-start;gap:12px">
+                        <div class="recent-vital-icon"><i class="bi bi-person-check-fill"></i></div>
+                        <div class="recent-vital-info" style="min-width:0;overflow-wrap:anywhere">
+                            <strong>{{ p.name if p else 'Unknown patient' }}{% if p and p.village %} — {{ p.village }}{% endif %}</strong>
+                            <span><b>{{ t('Doctor:') }}</b> {{ dr.name if dr else 'Unknown doctor' }}</span>
+                            <span><b>{{ t('Appointment:') }}</b> {{ (a.when or '')|replace('T',' at ') }} • {{ a.mode }} • {{ a.status }}</span>
+                            <span><b>{{ t('Reason:') }}</b> {{ a.reason or 'Not specified' }}</span>
+                            {% if v %}<span><b>{{ t('Latest vitals:') }}</b> {{ v.temperature }} {{ t('• BP') }} {{ v.bp }} {{ t('• SpO₂') }} {{ v.spo2 }} {{ t('• Pulse') }} {{ v.pulse }}</span>
+                            {% else %}<span>{{ t('Vitals not recorded yet') }}</span>{% endif %}
+                            <a class="asha-table-button" style="display:inline-block;margin-top:8px;width:max-content" href="{{ url_for('worker_appointment_records', appointment_id=a.id) }}">{{ t('View Records & Prescription') }}</a>
+                            {% if a.status in ['Booked', 'Confirmed', 'In Progress'] %}
+                            <a class="asha-table-button" style="display:inline-flex;margin-top:8px;margin-left:6px;gap:6px;background:#25865b" href="{{ url_for('consult', aid=a.id) }}"><i class="bi bi-chat-dots-fill"></i> {{ t('Join Consultation') }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% else %}<div class="asha-empty">{{ t('No booked appointments yet.') }}</div>{% endfor %}
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const bpInput = document.getElementById('blood-pressure');
+        if (bpInput) {
+            bpInput.addEventListener('input', function () {
+                const digits = this.value.replace(/\D/g, '').slice(0, 6);
+                this.value = digits.length > 3 ? digits.slice(0, 3) + '/' + digits.slice(3) : digits;
+            });
+        }
+
+        const searchInput = document.getElementById('psearch');
+
+        if (searchInput) {
+
+            searchInput.addEventListener('input', function () {
+
+                const query = this.value.toLowerCase().trim();
+
+                document
+                    .querySelectorAll('.prow')
+                    .forEach(function (row) {
+
+                        const searchData =
+                            (row.dataset.search || '').toLowerCase();
+
+                        row.style.display =
+                            searchData.includes(query)
+                                ? 'table-row'
+                                : 'none';
+
+                    });
+
+            });
+
+        }
+
+
+
+        document
+            .querySelectorAll('.asha-quick-nav a')
+            .forEach(function (link) {
+
+                link.addEventListener('click', function (event) {
+
+                    const targetId =
+                        this.getAttribute('href');
+
+                    if (
+                        targetId &&
+                        targetId.startsWith('#')
+                    ) {
+
+                        const target =
+                            document.querySelector(targetId);
+
+                        if (target) {
+
+                            event.preventDefault();
+
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+
+                        }
+
+                    }
+
+                });
+
+            });
+
+    });
+</script>
+
+{% endblock %}

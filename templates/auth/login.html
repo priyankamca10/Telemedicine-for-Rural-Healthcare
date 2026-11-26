@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Login | Nabha Telemedicine') }}{% endblock %}
+{% block public_content %}
+<div class="login-page"><div class="login-card"><div class="login-header"><a href="{{ url_for('home') }}" class="login-brand"><span class="login-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span><span>{{ t('Nabha Telemedicine') }}</span></a><div class="login-profile-icon"><i class="bi bi-person-fill"></i></div></div>
+<div class="login-body"><a href="{{ url_for('home') }}" class="login-back"><i class="bi bi-arrow-left"></i></a><div class="login-title"><div class="login-shield"><i class="bi bi-shield-lock-fill"></i></div><h2>{{ t('Welcome Back') }}</h2><p>{{ t('Sign in to Nabha Telemedicine') }}</p></div>
+<form method="post"><div class="login-form-group"><label for="email">{{ t('Email *') }}</label><div class="login-input-box"><i class="bi bi-envelope"></i><input type="email" id="email" name="email" placeholder="{{ t('Enter your email') }}" autocomplete="email" required></div></div>
+<div class="login-form-group"><label for="password">{{ t('Password *') }}</label><div class="login-input-box"><i class="bi bi-lock"></i><input type="password" id="password" name="password" placeholder="{{ t('Enter your password') }}" autocomplete="current-password" required><span class="login-eye" onclick="togglePassword()" title="{{ t('Show or hide password') }}"><i id="loginEyeIcon" class="bi bi-eye"></i></span></div></div>
+<div style="text-align:right;margin:-4px 0 16px"><a href="{{ url_for('forgot_password') }}" style="color:#0876c9;font-size:14px">{{ t('Forgot Password?') }}</a></div>
+<button type="submit" class="login-button">{{ t('Login') }}</button></form><div class="login-create-account"><span>{{ t('New patient?') }}</span><a href="{{ url_for('register') }}">{{ t('Create Account') }}</a></div></div></div></div>
+<script>function togglePassword(){const p=document.getElementById('password'),i=document.getElementById('loginEyeIcon');p.type=p.type==='password'?'text':'password';i.className=p.type==='password'?'bi bi-eye':'bi bi-eye-slash'}</script>
+{% endblock %}

@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Feedback | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+<style>
+    /* =========================================
+       FEEDBACK PAGE
+    ========================================= */
+
+    body:has(.patient-feedback-page) {
+        background: #f4f8fb;
+    }
+
+    .patient-feedback-page {
+        min-height: calc(100vh - 70px);
+        padding: 42px 45px 70px;
+        background:
+            radial-gradient(
+                circle at 92% 8%,
+                rgba(214, 240, 255, 0.45),
+                transparent 27%
+            ),
+            linear-gradient(
+                180deg,
+                #f8fbfd 0%,
+                #f3f8fb 100%
+            );
+    }
+
+    .feedback-container {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
+
+    /* =========================================
+       PAGE HEADING
+    ========================================= */
+
+    .feedback-page-heading {
+        margin-bottom: 22px;
+    }
+
+    .feedback-page-heading h1 {
+        margin: 0 0 6px;
+        color: #185a96;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+    }
+
+    .feedback-page-heading p {
+        margin: 0;
+        color: #71818d;
+        font-size: 14px;
+    }
+
+
+    /* =========================================
+       MAIN CARD
+    ========================================= */
+
+    .feedback-card {
+        padding: 34px 38px 38px;
+        border: 1px solid #cbdde8;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow:
+            0 4px 16px
+            rgba(42, 80, 105, 0.08);
+    }
+
+    .feedback-card-title {
+        margin: 0;
+        color: #202f3a;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .feedback-card-subtitle {
+        margin: 6px 0 24px;
+        color: #7a8993;
+        font-size: 13px;
+    }
+
+
+    /* =========================================
+       STAR RATING
+    ========================================= */
+
+    .rating-section {
+        margin-bottom: 31px;
+        text-align: center;
+    }
+
+    .star-rating {
+        display: inline-flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 6px;
+    }
+
+    .star-rating input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .star-rating label {
+        margin: 0;
+        color: #d7dfe4;
+        cursor: pointer;
+        font-size: 39px;
+        line-height: 1;
+        transition:
+            color 0.15s ease,
+            transform 0.15s ease;
+    }
+
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+        color: #ffb400;
+    }
+
+    .star-rating label:hover {
+        transform: scale(1.08);
+    }
+
+
+    /* =========================================
+       QUESTIONS
+    ========================================= */
+
+    .feedback-question {
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        border-bottom: 1px solid #e8eef2;
+    }
+
+    .feedback-question:first-of-type {
+        border-top: 1px solid #e8eef2;
+    }
+
+    .feedback-question-text {
+        margin: 0;
+        color: #354955;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .feedback-radio-group {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .feedback-radio {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0;
+        color: #40535f;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .feedback-radio input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        cursor: pointer;
+        accent-color: #1678c2;
+    }
+
+
+    /* =========================================
+       COMMENTS
+    ========================================= */
+
+    .feedback-comments {
+        margin-top: 24px;
+    }
+
+    .feedback-comments label {
+        display: block;
+        margin-bottom: 8px;
+        color: #354955;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .feedback-comments textarea {
+        width: 100%;
+        min-height: 95px;
+        padding: 12px 14px;
+        resize: vertical;
+        border: 1px solid #cbdbe5;
+        border-radius: 6px;
+        outline: none;
+        background: #fbfdfe;
+        color: #344a58;
+        font-size: 13px;
+        transition:
+            border-color 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .feedback-comments textarea::placeholder {
+        color: #98a7b0;
+    }
+
+    .feedback-comments textarea:focus {
+        border-color: #5da4d7;
+        box-shadow:
+            0 0 0 3px
+            rgba(35, 131, 199, 0.10);
+        background: #ffffff;
+    }
+
+
+    /* =========================================
+       SUBMIT BUTTON
+    ========================================= */
+
+    .feedback-submit-button {
+        width: 100%;
+        min-height: 46px;
+        margin-top: 21px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 6px;
+        background: #0875d1;
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow:
+            0 3px 8px
+            rgba(0, 105, 190, 0.18);
+        transition:
+            background 0.18s ease,
+            transform 0.18s ease,
+            box-shadow 0.18s ease;
+    }
+
+    .feedback-submit-button:hover {
+        background: #0567b9;
+        transform: translateY(-1px);
+        box-shadow:
+            0 5px 12px
+            rgba(0, 105, 190, 0.22);
+    }
+
+    .feedback-submit-button:active {
+        transform: translateY(0);
+    }
+
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+        .patient-feedback-page {
+            padding: 30px 22px 55px;
+        }
+
+        .feedback-card {
+            padding: 28px 25px 31px;
+        }
+
+        .feedback-page-heading h1 {
+            font-size: 24px;
+        }
+    }
+
+
+    @media (max-width: 560px) {
+
+        .patient-feedback-page {
+            padding: 22px 14px 45px;
+        }
+
+        .feedback-card {
+            padding: 24px 18px 27px;
+        }
+
+        .feedback-card-title {
+            font-size: 19px;
+        }
+
+        .star-rating {
+            gap: 5px;
+        }
+
+        .star-rating label {
+            font-size: 34px;
+        }
+
+        .feedback-question {
+            padding: 15px 0;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .feedback-radio-group {
+            width: 100%;
+            gap: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="patient-feedback-page">
+
+    <div class="feedback-container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="feedback-page-heading">
+
+            <h1>
+                {{ t('Consultation Feedback') }}
+            </h1>
+
+            <p>
+                {{ t('Your feedback helps us improve your healthcare experience.') }}
+            </p>
+
+        </div>
+
+
+        <!-- FEEDBACK CARD -->
+
+        <div class="feedback-card">
+
+            <h2 class="feedback-card-title">
+                {{ t('How was your consultation?') }}
+            </h2>
+
+            <p class="feedback-card-subtitle">
+                {{ t('Tell us about your experience.') }}
+            </p>
+
+
+            <form method="post">
+
+
+                <!-- STAR RATING -->
+
+                <div class="rating-section">
+
+                    <div class="star-rating">
+
+                        <input
+                            type="radio"
+                            id="star5"
+                            name="rating"
+                            value="5"
+                        >
+
+                        <label
+                            for="star5"
+                            title="{{ t('5 stars') }}"
+                            aria-label="{{ t('5 stars') }}"
+                        >
+                            ★
+                        </label>
+
+
+                        <input
+                            type="radio"
+                            id="star4"
+                            name="rating"
+                            value="4"
+                            checked
+                        >
+
+                        <label
+                            for="star4"
+                            title="{{ t('4 stars') }}"
+                            aria-label="{{ t('4 stars') }}"
+                        >
+                            ★
+                        </label>
+
+
+                        <input
+                            type="radio"
+                            id="star3"
+                            name="rating"
+                            value="3"
+                        >
+
+                        <label
+                            for="star3"
+                            title="{{ t('3 stars') }}"
+                            aria-label="{{ t('3 stars') }}"
+                        >
+                            ★
+                        </label>
+
+
+                        <input
+                            type="radio"
+                            id="star2"
+                            name="rating"
+                            value="2"
+                        >
+
+                        <label
+                            for="star2"
+                            title="{{ t('2 stars') }}"
+                            aria-label="{{ t('2 stars') }}"
+                        >
+                            ★
+                        </label>
+
+
+                        <input
+                            type="radio"
+                            id="star1"
+                            name="rating"
+                            value="1"
+                        >
+
+                        <label
+                            for="star1"
+                            title="{{ t('1 star') }}"
+                            aria-label="{{ t('1 star') }}"
+                        >
+                            ★
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUESTION 1 -->
+
+                <div class="feedback-question">
+
+                    <p class="feedback-question-text">
+                        {{ t('Was the doctor helpful?') }}
+                    </p>
+
+                    <div class="feedback-radio-group">
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="helpful"
+                                value="Yes"
+                                checked
+                            >
+
+                            <span>{{ t('Yes') }}</span>
+
+                        </label>
+
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="helpful"
+                                value="No"
+                            >
+
+                            <span>{{ t('No') }}</span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUESTION 2 -->
+
+                <div class="feedback-question">
+
+                    <p class="feedback-question-text">
+                        {{ t('Was audio/video clear?') }}
+                    </p>
+
+                    <div class="feedback-radio-group">
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="clear"
+                                value="Yes"
+                                checked
+                            >
+
+                            <span>{{ t('Yes') }}</span>
+
+                        </label>
+
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="clear"
+                                value="No"
+                            >
+
+                            <span>{{ t('No') }}</span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUESTION 3 -->
+
+                <div class="feedback-question">
+
+                    <p class="feedback-question-text">
+                        {{ t('Did you find your medicine?') }}
+                    </p>
+
+                    <div class="feedback-radio-group">
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="medicine"
+                                value="Yes"
+                                checked
+                            >
+
+                            <span>{{ t('Yes') }}</span>
+
+                        </label>
+
+
+                        <label class="feedback-radio">
+
+                            <input
+                                type="radio"
+                                name="medicine"
+                                value="No"
+                            >
+
+                            <span>{{ t('No') }}</span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMMENTS -->
+
+                <div class="feedback-comments">
+
+                    <label for="feedback-comments">
+                        {{ t('Additional comments (optional)') }}
+                    </label>
+
+                    <textarea
+                        id="feedback-comments"
+                        name="comments"
+                        placeholder="{{ t('Share any additional comments...') }}"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="feedback-submit-button"
+                >
+                    <i class="bi bi-send-fill"></i>
+
+                    {{ t('Submit Feedback') }}
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

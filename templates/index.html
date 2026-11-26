@@ -1,0 +1,307 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ t('Nabha Telemedicine | Healthcare Beyond Boundaries') }}{% endblock %}
+
+{% block head %}
+<style>
+    /* ==========================================
+       NABHA TELEMEDICINE - LANDING PAGE
+       ========================================== */
+
+    .nabha-landing {
+        width: 100%;
+        min-height: calc(100vh - 75px);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background-color: #173c40;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(8, 35, 39, 0.94) 0%,
+                rgba(12, 47, 48, 0.83) 31%,
+                rgba(14, 54, 53, 0.45) 58%,
+                rgba(9, 34, 36, 0.08) 100%
+            ),
+            url("{{ url_for('static', filename='images/rural-farmer.jpeg') }}");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+
+    .nabha-landing::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            0deg,
+            rgba(8, 31, 33, 0.27),
+            transparent 40%
+        );
+        pointer-events: none;
+    }
+
+    .nabha-hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 90px 65px 110px;
+    }
+
+    .nabha-hero-text {
+        max-width: 650px;
+    }
+
+    .nabha-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 27px;
+        padding: 9px 17px;
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 50px;
+        background: rgba(255,255,255,.1);
+        backdrop-filter: blur(7px);
+        color: #e3f7ed;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+    }
+
+    .nabha-eyebrow i {
+        color: #b5f4d0;
+        font-size: 16px;
+    }
+
+    .nabha-hero-title {
+        margin: 0 0 25px;
+        color: #ffffff;
+        font-size: clamp(40px, 5.2vw, 70px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.12;
+        text-shadow: 0 3px 15px rgba(0,0,0,.13);
+    }
+
+    .nabha-hero-title span {
+        color: #b9f2d2;
+    }
+
+    .nabha-hero-description {
+        max-width: 500px;
+        margin: 0 0 37px;
+        color: #e5f0ef;
+        font-size: 17px;
+        line-height: 1.85;
+        font-weight: 400;
+    }
+
+    .nabha-hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nabha-hero-btn {
+        min-width: 155px;
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 27px;
+        border-radius: 9px;
+        font-size: 15px;
+        font-weight: 750;
+        text-decoration: none;
+        transition:
+            transform .2s ease,
+            background .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .nabha-hero-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .nabha-login-btn {
+        background: #ffffff;
+        border: 1px solid #ffffff;
+        color: #173d3e;
+        box-shadow: 0 6px 22px rgba(0,0,0,.1);
+    }
+
+    .nabha-login-btn:hover {
+        background: #e9f7f1;
+        color: #173d3e;
+    }
+
+    .nabha-register-btn {
+        background: rgba(255,255,255,.09);
+        border: 1.5px solid rgba(255,255,255,.8);
+        color: #ffffff;
+        backdrop-filter: blur(5px);
+    }
+
+    .nabha-register-btn:hover {
+        background: rgba(255,255,255,.2);
+        color: #ffffff;
+    }
+
+    .nabha-hero-footer {
+        position: absolute;
+        z-index: 2;
+        left: max(65px, calc((100% - 1120px) / 2));
+        bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: rgba(255,255,255,.78);
+        font-size: 12px;
+        letter-spacing: .3px;
+    }
+
+    .nabha-hero-footer i {
+        color: #b9f2d2;
+        font-size: 16px;
+    }
+
+    /* ==========================================
+       RESPONSIVE
+       ========================================== */
+
+    @media (max-width: 900px) {
+        .nabha-landing {
+            min-height: 78vh;
+            background-position: 62% center;
+            background-image:
+                linear-gradient(
+                    90deg,
+                    rgba(8,35,39,.93),
+                    rgba(8,35,39,.62) 70%,
+                    rgba(8,35,39,.3)
+                ),
+                url("{{ url_for('static', filename='images/rural-farmer.jpeg') }}");
+        }
+
+        .nabha-hero-content {
+            padding: 85px 35px 110px;
+        }
+
+        .nabha-hero-footer {
+            left: 35px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .nabha-landing {
+            min-height: calc(100svh - 65px);
+            background-position: 64% center;
+            background-image:
+                linear-gradient(
+                    90deg,
+                    rgba(8,35,39,.91),
+                    rgba(8,35,39,.7)
+                ),
+                url("{{ url_for('static', filename='images/rural-farmer.jpeg') }}");
+        }
+
+        .nabha-hero-content {
+            padding: 75px 24px 105px;
+        }
+
+        .nabha-eyebrow {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .nabha-hero-title {
+            font-size: clamp(37px, 9vw, 49px);
+            letter-spacing: -1px;
+        }
+
+        .nabha-hero-description {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .nabha-hero-actions {
+            gap: 11px;
+        }
+
+        .nabha-hero-btn {
+            min-width: 135px;
+            min-height: 47px;
+            padding: 11px 20px;
+            font-size: 14px;
+        }
+
+        .nabha-hero-footer {
+            left: 24px;
+            bottom: 24px;
+            font-size: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block public_content %}
+
+<section class="nabha-landing">
+
+    <div class="nabha-hero-content">
+
+        <div class="nabha-hero-text">
+
+            <div class="nabha-eyebrow">
+                <i class="bi bi-heart-pulse-fill"></i>
+                {{ t('Nabha Telemedicine') }}
+            </div>
+
+            <h1 class="nabha-hero-title">
+                {{ t('Healthcare') }}<br>
+                {{ t('Beyond') }} <span>{{ t('Boundaries.') }}</span>
+            </h1>
+
+            <p class="nabha-hero-description">
+                {{ t("Bringing trusted medical care closer to rural\n                communities through technology. Because quality\n                healthcare should be within everyone's reach.") }}
+            </p>
+
+            <div class="nabha-hero-actions">
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="nabha-hero-btn nabha-login-btn"
+                >
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    {{ t('Login') }}
+                </a>
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="nabha-hero-btn nabha-register-btn"
+                >
+                    <i class="bi bi-person-plus"></i>
+                    {{ t('Register') }}
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="nabha-hero-footer">
+        <i class="bi bi-heart-fill"></i>
+        {{ t('Connecting villages with better healthcare') }}
+    </div>
+
+</section>
+
+{% endblock %}

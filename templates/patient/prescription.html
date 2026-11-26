@@ -1,0 +1,1160 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t('Prescription | Nabha Telemedicine') }}{% endblock %}
+
+{% block head %}
+
+<style>
+
+/* =========================================================
+   PRESCRIPTION PAGE
+========================================================= */
+
+body:has(.prescription-page) > .topbar {
+    display: none;
+}
+
+body:has(.prescription-page) .sidebar {
+    display: none;
+}
+
+body:has(.prescription-page) .app-shell {
+    display: block;
+    min-height: 100vh;
+}
+
+body:has(.prescription-page) .content {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    background: #eaf8fd;
+}
+
+
+/* =========================================================
+   PAGE BACKGROUND
+========================================================= */
+
+.prescription-page {
+    min-height: 100vh;
+
+    padding: 35px 20px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7f8ff 0%,
+            #f8fcff 50%,
+            #e9f8fd 100%
+        );
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.prescription-card {
+    width: 100%;
+    max-width: 650px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #cee4ef;
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 32px
+        rgba(27, 80, 112, .12);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.prescription-header {
+    min-height: 72px;
+
+    padding: 0 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fbfeff,
+            #f0f9fd
+        );
+
+    border-bottom: 1px solid #d9e9f1;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.prescription-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #173b5a;
+}
+
+.prescription-logo {
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #15aa78,
+            #0877dc
+        );
+
+    color: #ffffff;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 3px 9px
+        rgba(10, 115, 170, .18);
+}
+
+.prescription-brand strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   USER ICON
+========================================================= */
+
+.prescription-user {
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #193d59;
+
+    box-shadow:
+        0 2px 8px
+        rgba(30, 70, 100, .10);
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.prescription-body {
+    padding: 30px 38px 34px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.prescription-title-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 28px;
+}
+
+.prescription-back {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    color: #47728e;
+
+    text-decoration: none;
+
+    font-size: 20px;
+}
+
+.prescription-back:hover {
+    color: #0874d8;
+}
+
+.prescription-title {
+    margin: 0;
+
+    color: #1b3449;
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   INFORMATION
+========================================================= */
+
+.prescription-information {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        1fr;
+
+    gap: 25px;
+
+    margin-bottom: 26px;
+}
+
+.prescription-info-item {
+    min-width: 0;
+}
+
+.prescription-info-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #7a8791;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.prescription-info-value {
+    display: block;
+
+    color: #263b4b;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   DIAGNOSIS
+========================================================= */
+
+.prescription-diagnosis {
+    margin-bottom: 22px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #dce7ed;
+    border-radius: 7px;
+
+    background: #f9fcfd;
+}
+
+.prescription-diagnosis-label {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #74838e;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.prescription-diagnosis-value {
+    margin: 0;
+
+    color: #334c5c;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.prescription-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin-bottom: 27px;
+
+    border: 1px solid #d9e2e8;
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.prescription-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+}
+
+.prescription-table th {
+    padding: 14px 13px;
+
+    text-align: left;
+
+    background: #f1f3f5;
+
+    color: #263844;
+
+    border-right: 1px solid #d9e0e4;
+    border-bottom: 1px solid #d9e0e4;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.prescription-table th:last-child {
+    border-right: 0;
+}
+
+.prescription-table td {
+    padding: 14px 13px;
+
+    color: #354b59;
+
+    border-right: 1px solid #e0e5e8;
+    border-bottom: 1px solid #e0e5e8;
+
+    vertical-align: top;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.prescription-table td:last-child {
+    border-right: 0;
+}
+
+.prescription-table tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   MEDICINE
+========================================================= */
+
+.medicine-name {
+    display: block;
+
+    color: #263d4c;
+
+    font-weight: 700;
+}
+
+.medicine-strength {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #85919a;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   DOSAGE
+========================================================= */
+
+.dosage-main {
+    display: block;
+
+    color: #354c5b;
+
+    font-weight: 600;
+}
+
+.dosage-extra {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #788995;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   EMPTY PRESCRIPTION
+========================================================= */
+
+.empty-prescription {
+    padding: 30px 15px !important;
+
+    text-align: center;
+
+    color: #84929b !important;
+}
+
+
+/* =========================================================
+   ADVICE
+========================================================= */
+
+.prescription-advice {
+    margin-bottom: 25px;
+
+    padding: 14px 16px;
+
+    border-left: 4px solid #32a4e5;
+    border-radius: 5px;
+
+    background: #f1f9fe;
+}
+
+.prescription-advice strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #31546a;
+
+    font-size: 12px;
+}
+
+.prescription-advice p {
+    margin: 0;
+
+    color: #526b7a;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOLLOW UP
+========================================================= */
+
+.followup-box {
+    margin-top: -10px;
+    margin-bottom: 25px;
+
+    padding: 11px 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    border: 1px solid #e0e7eb;
+    border-radius: 6px;
+
+    color: #516875;
+
+    font-size: 12px;
+}
+
+.followup-box i {
+    color: #0878dd;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.prescription-actions {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.prescription-download {
+    width: 100%;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0870dc,
+            #087fe7
+        );
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 10px
+        rgba(8, 111, 220, .20);
+
+    transition: .15s;
+}
+
+.prescription-download:hover {
+    color: #ffffff;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 14px
+        rgba(8, 111, 220, .24);
+}
+
+.prescription-medicine {
+    width: 100%;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 1px solid #79a9c6;
+    border-radius: 6px;
+
+    background: #ffffff;
+
+    color: #263e50;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: .15s;
+}
+
+.prescription-medicine:hover {
+    border-color: #0878df;
+
+    background: #f5fbff;
+
+    color: #0872d3;
+}
+
+
+/* =========================================================
+   APPOINTMENT NUMBER
+========================================================= */
+
+.prescription-number {
+    margin-top: 18px;
+
+    text-align: center;
+
+    color: #9aa5ac;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .prescription-page {
+        padding: 15px 10px;
+    }
+
+    .prescription-card {
+        border-radius: 9px;
+    }
+
+    .prescription-header {
+        min-height: 62px;
+
+        padding: 0 17px;
+    }
+
+    .prescription-brand strong {
+        font-size: 14px;
+    }
+
+    .prescription-body {
+        padding: 23px 20px 26px;
+    }
+
+    .prescription-title {
+        font-size: 21px;
+    }
+
+    .prescription-information {
+        gap: 14px;
+    }
+
+    .prescription-info-label {
+        font-size: 10px;
+    }
+
+    .prescription-info-value {
+        font-size: 12px;
+    }
+
+    .prescription-table {
+        min-width: 500px;
+    }
+
+}
+
+
+@media (max-width: 430px) {
+
+    .prescription-information {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .prescription-information
+    .prescription-info-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="prescription-page">
+
+
+    <div class="prescription-card">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="prescription-header">
+
+
+            <div class="prescription-brand">
+
+
+                <span class="prescription-logo">
+
+                    <i class="bi bi-heart-pulse-fill"></i>
+
+                </span>
+
+
+                <strong>
+
+                    {{ t('Nabha Telemedicine') }}
+
+                </strong>
+
+
+            </div>
+
+
+            <div class="prescription-user">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             BODY
+        ================================================== -->
+
+        <main class="prescription-body">
+
+
+            <!-- TITLE -->
+
+            <div class="prescription-title-row">
+
+
+                <a
+                    href="{{ url_for('records') }}"
+                    class="prescription-back"
+                    title="{{ t('Back to health records') }}"
+                    aria-label="{{ t('Back to health records') }}"
+                >
+
+                    <i class="bi bi-arrow-left"></i>
+
+                </a>
+
+
+                <h1 class="prescription-title">
+
+                    {{ t('Prescription') }}
+
+                </h1>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PATIENT / DATE / DOCTOR
+            ================================================== -->
+
+            <section class="prescription-information">
+
+
+                <div class="prescription-info-item">
+
+
+                    <span class="prescription-info-label">
+
+                        {{ t('Patient') }}
+
+                    </span>
+
+
+                    <span class="prescription-info-value">
+
+                        {{ patient.name }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="prescription-info-item">
+
+
+                    <span class="prescription-info-label">
+
+                        {{ t('Date') }}
+
+                    </span>
+
+
+                    <span class="prescription-info-value">
+
+                        {{ prescription_date }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="prescription-info-item">
+
+
+                    <span class="prescription-info-label">
+
+                        {{ t('Doctor') }}
+
+                    </span>
+
+
+                    <span class="prescription-info-value">
+
+                        {{ doctor.name }}
+
+                    </span>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DIAGNOSIS
+            ================================================== -->
+
+            {% if appointment.diagnosis %}
+
+            <section class="prescription-diagnosis">
+
+
+                <span class="prescription-diagnosis-label">
+
+                    {{ t('Diagnosis / Assessment') }}
+
+                </span>
+
+
+                <p class="prescription-diagnosis-value">
+
+                    {{ appointment.diagnosis }}
+
+                </p>
+
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 MEDICINE TABLE
+            ================================================== -->
+
+            <div class="prescription-table-wrapper">
+
+
+                <table class="prescription-table">
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                {{ t('Medicine') }}
+
+                            </th>
+
+
+                            <th>
+
+                                {{ t('Dosage') }}
+
+                            </th>
+
+
+                            <th>
+
+                                {{ t('Duration') }}
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% if medicines %}
+
+
+                            {% for medicine in medicines %}
+
+
+                                <tr>
+
+
+                                    <!-- MEDICINE -->
+
+                                    <td>
+
+
+                                        <span class="medicine-name">
+
+                                            {{ medicine.name }}
+
+                                        </span>
+
+
+                                        {% if medicine.strength %}
+
+                                            <span class="medicine-strength">
+
+                                                {{ medicine.strength }}
+
+                                            </span>
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+
+                                    <!-- DOSAGE -->
+
+                                    <td>
+
+
+                                        <span class="dosage-main">
+
+                                            {% if medicine.dosage %}
+
+                                                {{ medicine.dosage }}
+
+                                            {% else %}
+
+                                                {{ t('As advised') }}
+
+                                            {% endif %}
+
+                                        </span>
+
+
+
+                                        {% if medicine.timing %}
+
+                                            <span class="dosage-extra">
+
+                                                {{ medicine.timing }}
+
+                                            </span>
+
+                                        {% endif %}
+
+
+
+                                        {% if medicine.food %}
+
+                                            <span class="dosage-extra">
+
+                                                {{ medicine.food }}
+
+                                            </span>
+
+                                        {% endif %}
+
+
+
+                                        {% if medicine.instructions %}
+
+                                            <span class="dosage-extra">
+
+                                                {{ medicine.instructions }}
+
+                                            </span>
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+
+                                    <!-- DURATION -->
+
+                                    <td>
+
+
+                                        {% if medicine.duration %}
+
+                                            {{ medicine.duration }}
+
+                                        {% else %}
+
+                                            -
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        {% else %}
+
+
+                            <tr>
+
+
+                                <td
+                                    colspan="3"
+                                    class="empty-prescription"
+                                >
+
+                                    {{ t('No medicines were prescribed.') }}
+
+                                </td>
+
+
+                            </tr>
+
+
+                        {% endif %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ADVICE
+            ================================================== -->
+
+            {% if appointment.advice %}
+
+            <section class="prescription-advice">
+
+
+                <strong>
+
+                    {{ t("Doctor's Advice") }}
+
+                </strong>
+
+
+                <p>
+
+                    {{ appointment.advice }}
+
+                </p>
+
+
+            </section>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 FOLLOW-UP
+            ================================================== -->
+
+            {% if appointment.followup %}
+
+            <div class="followup-box">
+
+
+                <i class="bi bi-calendar2-check"></i>
+
+
+                <span>
+
+                    <strong>{{ t('Follow-up:') }}</strong>
+
+                    {{ appointment.followup }}
+
+                </span>
+
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 ACTION BUTTONS
+            ================================================== -->
+
+            <div class="prescription-actions">
+
+
+                <a
+                    href="{{ url_for('prescription_pdf', aid=appointment.id) }}"
+                    class="prescription-download"
+                >
+
+                    <i class="bi bi-download"></i>
+
+                    {{ t('Download Prescription (PDF)') }}
+
+                </a>
+
+
+
+                <a
+                    href="{{ url_for('medicines') }}"
+                    class="prescription-medicine"
+                >
+
+                    <i class="bi bi-capsule-pill"></i>
+
+                    {{ t('Check Medicine Availability') }}
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="prescription-number">
+
+                {{ t('Appointment ID:\n                APT-') }}{{ appointment.id }}
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1363 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Available Doctors | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+
+<style>
+
+/* =========================================================
+   DOCTOR LIST PAGE
+   Scoped styling - does not affect other pages
+========================================================= */
+
+body:has(.doctor-list-page) > .topbar {
+    display: none;
+}
+
+body:has(.doctor-list-page) {
+    background: #eef9ff;
+}
+
+
+/* =========================================================
+   APP SHELL
+========================================================= */
+
+body:has(.doctor-list-page) .app-shell {
+    min-height: 100vh;
+    display: flex;
+    background:
+        linear-gradient(
+            135deg,
+            #eaf9ff 0%,
+            #f7fcff 48%,
+            #eaf7ff 100%
+        );
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+body:has(.doctor-list-page) .sidebar {
+    width: 245px;
+    min-width: 245px;
+
+    min-height: 100vh;
+
+    padding: 18px 14px 22px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f8fdff 0%,
+            #edf8ff 100%
+        );
+
+    border-right: 1px solid #d7e9f4;
+
+    box-shadow:
+        3px 0 14px rgba(32, 79, 112, 0.04);
+}
+
+
+/* Hide old user role card for reference-style sidebar */
+
+body:has(.doctor-list-page) .sidebar .role-card {
+    display: none;
+}
+
+
+/* =========================================================
+   SIDEBAR BRAND
+========================================================= */
+
+.doctor-sidebar-brand {
+    height: 58px;
+
+    margin-bottom: 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 10px;
+
+    color: #173b61;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 800;
+}
+
+.doctor-sidebar-brand:hover {
+    color: #173b61;
+}
+
+.doctor-sidebar-logo {
+    width: 34px;
+    height: 34px;
+
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #18aa7a,
+            #0874db
+        );
+
+    color: #ffffff;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   EXISTING SIDEBAR NAV
+========================================================= */
+
+body:has(.doctor-list-page) .sidebar nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+body:has(.doctor-list-page) .sidebar nav a {
+    min-height: 45px;
+
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    border-radius: 7px;
+
+    color: #344d62;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+body:has(.doctor-list-page) .sidebar nav a i {
+    width: 20px;
+
+    color: #526f84;
+
+    font-size: 16px;
+
+    text-align: center;
+}
+
+body:has(.doctor-list-page) .sidebar nav a:hover {
+    background: #e6f4fd;
+
+    color: #176dbb;
+}
+
+
+/* Dashboard blue highlight like reference */
+
+body:has(.doctor-list-page) .sidebar nav a:first-child {
+    background: #bfe5fb;
+
+    color: #174f7d;
+}
+
+body:has(.doctor-list-page) .sidebar nav a:first-child i {
+    color: #176fc4;
+}
+
+
+/* Logout */
+
+body:has(.doctor-list-page) .sidebar nav a.logout {
+    margin-top: 4px;
+
+    color: #d7474e;
+}
+
+body:has(.doctor-list-page) .sidebar nav a.logout i {
+    color: #d7474e;
+}
+
+body:has(.doctor-list-page) .sidebar nav a.logout:hover {
+    background: #fff0f1;
+
+    color: #c7343d;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+body:has(.doctor-list-page) .content {
+    width: calc(100% - 245px);
+
+    min-height: 100vh;
+
+    padding: 0;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.doctor-list-page {
+    width: 100%;
+
+    min-height: 100vh;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.doctor-page-header {
+    min-height: 76px;
+
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    border-bottom: 1px solid #dce9f1;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fbfeff,
+            #eff9ff
+        );
+}
+
+.doctor-header-profile {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #183e64;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 2px 9px rgba(27, 71, 104, 0.09);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.doctor-page-main {
+    width: 100%;
+
+    max-width: 900px;
+
+    padding: 30px 34px 45px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.doctor-page-title {
+    margin: 0 0 17px;
+
+    color: #182f44;
+
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.doctor-search-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    margin-bottom: 18px;
+}
+
+.doctor-search-wrapper > i {
+    position: absolute;
+
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    color: #405c72;
+
+    font-size: 17px;
+}
+
+.doctor-search-input {
+    width: 100%;
+    height: 50px;
+
+    padding: 9px 16px 9px 48px;
+
+    border: 1px solid #cedbe5;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #263d52;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 2px 6px rgba(30, 75, 108, 0.03);
+
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+
+.doctor-search-input::placeholder {
+    color: #718292;
+}
+
+.doctor-search-input:focus {
+    border-color: #318bdc;
+
+    box-shadow:
+        0 0 0 3px rgba(24, 124, 216, 0.09);
+}
+
+
+/* =========================================================
+   DOCTOR LIST
+========================================================= */
+
+.doctor-reference-list {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* =========================================================
+   DOCTOR CARD
+========================================================= */
+
+.doctor-reference-card {
+    width: 100%;
+
+    min-height: 150px;
+
+    padding: 17px 18px;
+
+    display: grid;
+
+    grid-template-columns:
+        92px
+        minmax(200px, 1fr)
+        minmax(180px, auto);
+
+    align-items: center;
+
+    gap: 18px;
+
+    border: 1px solid #e1e8ed;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 3px 12px rgba(36, 76, 105, 0.06);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.doctor-reference-card:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 18px rgba(36, 76, 105, 0.09);
+}
+
+
+/* =========================================================
+   DOCTOR AVATAR
+========================================================= */
+
+.doctor-photo {
+    width: 88px;
+    height: 88px;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid #d8e3ea;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #eef5f8,
+            #dcebf3
+        );
+}
+
+.doctor-avatar-head {
+    position: absolute;
+
+    top: 17px;
+
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #f1c9aa;
+
+    color: #334a5c;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+.doctor-avatar-hair {
+    position: absolute;
+
+    top: 11px;
+
+    width: 38px;
+    height: 25px;
+
+    border-radius: 50% 50% 35% 35%;
+
+    background: #283b49;
+}
+
+.doctor-avatar-body {
+    position: absolute;
+
+    bottom: -4px;
+
+    width: 66px;
+    height: 42px;
+
+    border-radius: 28px 28px 0 0;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2e9;
+}
+
+.doctor-avatar-coat-left,
+.doctor-avatar-coat-right {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 27px;
+    height: 37px;
+
+    background: #f9fcfd;
+}
+
+.doctor-avatar-coat-left {
+    left: 16px;
+
+    transform: skew(-8deg);
+}
+
+.doctor-avatar-coat-right {
+    right: 16px;
+
+    transform: skew(8deg);
+}
+
+.doctor-avatar-shirt {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 20px;
+    height: 34px;
+
+    transform: translateX(-50%);
+
+    background: #64b9d9;
+}
+
+.doctor-avatar-stethoscope {
+    position: absolute;
+
+    left: 50%;
+    bottom: 11px;
+
+    width: 31px;
+    height: 22px;
+
+    transform: translateX(-50%);
+
+    border:
+        2px solid #486778;
+
+    border-top: 0;
+
+    border-radius:
+        0 0 20px 20px;
+}
+
+
+/* =========================================================
+   DOCTOR INFORMATION
+========================================================= */
+
+.doctor-information {
+    min-width: 0;
+}
+
+.doctor-name {
+    margin: 0 0 4px;
+
+    color: #182b3d;
+
+    font-size: 19px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+}
+
+.doctor-specialty {
+    margin: 0 0 4px;
+
+    color: #3b5367;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.doctor-language {
+    margin: 0 0 8px;
+
+    color: #566c7e;
+
+    font-size: 13px;
+}
+
+.doctor-rating-row {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: #536778;
+
+    font-size: 13px;
+}
+
+.doctor-rating-star {
+    color: #ffb414;
+
+    font-size: 18px;
+
+    line-height: 1;
+}
+
+.doctor-rating-number {
+    color: #e99c00;
+
+    font-weight: 800;
+}
+
+.doctor-review-count {
+    color: #647687;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.doctor-actions {
+    height: 100%;
+
+    min-width: 185px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 17px;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.doctor-availability {
+    min-height: 30px;
+
+    padding: 5px 10px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    border-radius: 18px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.doctor-availability.available {
+    background: #e5f8ec;
+
+    color: #238457;
+}
+
+.doctor-availability.available i {
+    color: #18a765;
+}
+
+.doctor-availability.unavailable {
+    background: #fff1f2;
+
+    color: #5f6670;
+}
+
+.doctor-availability.unavailable i {
+    color: #df4051;
+}
+
+
+/* =========================================================
+   BOOK BUTTON
+========================================================= */
+
+.doctor-book-button {
+    min-width: 185px;
+    min-height: 47px;
+
+    padding: 10px 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0870dc,
+            #0879ea
+        );
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 3px 8px rgba(8, 104, 233, 0.20);
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+.doctor-book-button:hover {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(
+            90deg,
+            #0764c7,
+            #086bd1
+        );
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.doctor-empty-state {
+    padding: 50px 20px;
+
+    border: 1px dashed #cfdae3;
+
+    border-radius: 10px;
+
+    color: #748695;
+
+    text-align: center;
+}
+
+.doctor-empty-state i {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #8aa8bd;
+
+    font-size: 32px;
+}
+
+.doctor-empty-state h3 {
+    margin: 0 0 5px;
+
+    color: #40596d;
+
+    font-size: 16px;
+}
+
+.doctor-empty-state p {
+    margin: 0;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   SEARCH - NO RESULT
+========================================================= */
+
+.doctor-search-empty {
+    display: none;
+
+    padding: 35px 15px;
+
+    color: #748695;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    body:has(.doctor-list-page) .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    body:has(.doctor-list-page) .content {
+        width: calc(100% - 210px);
+    }
+
+    .doctor-page-main {
+        padding:
+            26px 22px 40px;
+    }
+
+    .doctor-reference-card {
+        grid-template-columns:
+            80px
+            minmax(160px, 1fr)
+            minmax(155px, auto);
+
+        gap: 13px;
+
+        padding: 15px;
+    }
+
+    .doctor-photo {
+        width: 76px;
+        height: 76px;
+    }
+
+    .doctor-actions {
+        min-width: 155px;
+    }
+
+    .doctor-book-button {
+        min-width: 155px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+    body:has(.doctor-list-page) .app-shell {
+        display: block;
+    }
+
+    body:has(.doctor-list-page) .sidebar {
+        display: none;
+    }
+
+    body:has(.doctor-list-page) .content {
+        width: 100%;
+    }
+
+    .doctor-page-header {
+        min-height: 62px;
+
+        padding: 0 18px;
+    }
+
+    .doctor-page-main {
+        padding:
+            22px 17px 35px;
+    }
+
+    .doctor-page-title {
+        font-size: 22px;
+    }
+
+    .doctor-reference-card {
+        grid-template-columns:
+            72px
+            1fr;
+
+        align-items: start;
+
+        gap: 14px;
+
+        padding: 15px;
+    }
+
+    .doctor-photo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .doctor-actions {
+        grid-column: 1 / -1;
+
+        width: 100%;
+        height: auto;
+
+        min-width: 0;
+
+        flex-direction: row;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .doctor-book-button {
+        min-width: 0;
+
+        flex: 1;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .doctor-page-main {
+        padding:
+            19px 13px 30px;
+    }
+
+    .doctor-reference-card {
+        grid-template-columns:
+            62px
+            1fr;
+
+        gap: 11px;
+    }
+
+    .doctor-photo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .doctor-name {
+        font-size: 17px;
+    }
+
+    .doctor-specialty,
+    .doctor-language {
+        font-size: 12px;
+    }
+
+    .doctor-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .doctor-availability {
+        align-self: flex-start;
+    }
+
+    .doctor-book-button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="doctor-list-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="doctor-page-header">
+
+        <div class="doctor-header-profile">
+
+            <i class="bi bi-person-fill"></i>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="doctor-page-main">
+
+
+        <h1 class="doctor-page-title">
+
+            {{ t('Available Doctors') }}
+
+        </h1>
+
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <div class="doctor-search-wrapper">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                id="doctorSearch"
+                class="doctor-search-input"
+                placeholder="{{ t('Search by specialization, language...') }}"
+                autocomplete="off"
+            >
+
+        </div>
+
+
+
+        <!-- =================================================
+             DOCTOR LIST
+        ================================================== -->
+
+        <div
+            id="doctorList"
+            class="doctor-reference-list"
+        >
+
+
+            {% for d in doctors %}
+
+
+            <article
+                class="doctor-reference-card"
+                data-search="{{ d.name }} {{ d.specialty }} {{ d.language }} {{ d.village }}"
+            >
+
+
+                <!-- =========================================
+                     DOCTOR AVATAR
+                ========================================== -->
+
+                <div class="doctor-photo">
+
+                    <div class="doctor-avatar-hair"></div>
+
+                    <div class="doctor-avatar-head">
+
+                        {{ d.name.split()[-1][:1] }}
+
+                    </div>
+
+                    <div class="doctor-avatar-body"></div>
+
+                    <div class="doctor-avatar-coat-left"></div>
+
+                    <div class="doctor-avatar-coat-right"></div>
+
+                    <div class="doctor-avatar-shirt"></div>
+
+                    <div class="doctor-avatar-stethoscope"></div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     INFORMATION
+                ========================================== -->
+
+                <div class="doctor-information">
+
+
+                    <h2 class="doctor-name">
+
+                        {{ d.name }}
+
+                    </h2>
+
+
+                    <p class="doctor-specialty">
+
+                        {{ d.specialty }}
+
+                    </p>
+
+
+                    <p class="doctor-language">
+
+                        {{ d.language }}
+
+                        {% if d.village %}
+
+                            • {{ d.village }}
+
+                        {% endif %}
+
+                    </p>
+
+
+
+                    <!-- RATING -->
+
+                    <div class="doctor-rating-row">
+
+
+                        <span class="doctor-rating-star">
+
+                            ★
+
+                        </span>
+
+
+                        <span class="doctor-rating-number">
+
+                            4.{{ 8 - loop.index0 if loop.index0 < 4 else 5 }}
+
+                        </span>
+
+
+                        <span class="doctor-review-count">
+
+                            (
+                            {{ 120 - loop.index0 * 24 if loop.index0 < 5 else 35 }}
+                            {{ t('reviews\n                            )') }}
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================================
+                     AVAILABILITY + BOOK
+                ========================================== -->
+
+                <div class="doctor-actions">
+
+
+                    {% if d.available %}
+
+
+                    <span
+                        class="
+                            doctor-availability
+                            available
+                        "
+                    >
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        {{ t('Available') }}
+
+                    </span>
+
+
+                    {% else %}
+
+
+                    <span
+                        class="
+                            doctor-availability
+                            unavailable
+                        "
+                    >
+
+                        <i class="bi bi-clock-fill"></i>
+
+                        {{ t('Next available later') }}
+
+                    </span>
+
+
+                    {% endif %}
+
+
+
+                    <a
+                        href="{{ url_for('book', doctor_id=d.id) }}"
+                        class="doctor-book-button"
+                    >
+
+                        {{ t('Book Appointment') }}
+
+                    </a>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% else %}
+
+
+            <div class="doctor-empty-state">
+
+                <i class="bi bi-person-badge"></i>
+
+                <h3>
+                    {{ t('No doctors available') }}
+                </h3>
+
+                <p>
+                    {{ t('Please check again later.') }}
+                </p>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             NO SEARCH RESULT
+        ================================================== -->
+
+        <div
+            id="doctorSearchEmpty"
+            class="doctor-search-empty"
+        >
+
+            <i class="bi bi-search"></i>
+
+            {{ t('No doctors found matching your search.') }}
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+{% endblock %}
+
+
+
+{% block scripts %}
+
+<script>
+
+/* =========================================================
+   DOCTOR SEARCH
+========================================================= */
+
+const doctorSearch =
+    document.getElementById("doctorSearch");
+
+const doctorCards =
+    document.querySelectorAll(
+        ".doctor-reference-card"
+    );
+
+const doctorSearchEmpty =
+    document.getElementById(
+        "doctorSearchEmpty"
+    );
+
+
+if (doctorSearch) {
+
+    doctorSearch.addEventListener(
+        "input",
+        function() {
+
+            const query =
+                doctorSearch
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            let visibleDoctors = 0;
+
+
+            doctorCards.forEach(
+                function(card) {
+
+                    const searchData =
+                        card
+                            .dataset
+                            .search
+                            .toLowerCase();
+
+
+                    if (
+                        searchData.includes(query)
+                    ) {
+
+                        card.style.display = "grid";
+
+                        visibleDoctors++;
+
+                    } else {
+
+                        card.style.display = "none";
+
+                    }
+
+                }
+            );
+
+
+            if (
+                doctorSearchEmpty &&
+                doctorCards.length > 0
+            ) {
+
+                doctorSearchEmpty.style.display =
+                    visibleDoctors === 0
+                        ? "block"
+                        : "none";
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+{% endblock %}

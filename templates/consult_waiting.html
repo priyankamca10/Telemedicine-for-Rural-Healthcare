@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('Consultation Waiting | Nabha Telemedicine') }}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #17324d;
+      background: linear-gradient(145deg, #e8f9f3 0%, #edf5ff 52%, #f9fcff 100%);
+    }
+
+    .top {
+      padding: 22px max(24px, calc((100vw - 1050px)/2));
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, #13ad75, #1680d4);
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 32px 18px 70px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      padding: 39px 35px 33px;
+      text-align: center;
+      background: white;
+      border: 1px solid #d9e8ef;
+      border-radius: 22px;
+      box-shadow: 0 20px 55px rgba(24,70,99,.11);
+    }
+
+    .clock {
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      color: #138d80;
+      background: #e5f8f2;
+      border-radius: 50%;
+      font-size: 38px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 13px;
+      background: #fff6e4;
+      border-radius: 50px;
+      color: #986500;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    h1 {
+      font-size: clamp(23px, 4vw, 29px);
+      line-height: 1.3;
+      margin: 17px 0 12px;
+    }
+
+    .sub {
+      color: #657b8e;
+      line-height: 1.65;
+      font-size: 15px;
+      margin: 0 auto 26px;
+      max-width: 430px;
+    }
+
+    .details {
+      text-align: left;
+      background: #f5f9fc;
+      border: 1px solid #e2edf3;
+      border-radius: 14px;
+      padding: 17px 19px;
+    }
+
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      font-size: 14px;
+    }
+
+    .detail + .detail {
+      border-top: 1px solid #e4ebf1;
+    }
+
+    .detail span {
+      color: #708195;
+    }
+
+    .detail strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .countdown {
+      margin: 24px 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #647a8a;
+      font-weight: 700;
+    }
+
+    #timer {
+      font-size: 31px;
+      font-weight: 800;
+      color: #0d8b74;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #728598;
+      margin: 12px 0 25px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 11px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 49px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .locked {
+      background: #e8edf1;
+      color: #708090;
+      cursor: not-allowed;
+      border: 0;
+    }
+
+    .back {
+      color: #1675b6;
+      border: 1px solid #bcd5e5;
+      background: #fff;
+    }
+
+    .back:hover {
+      background: #f0f8fd;
+    }
+
+    @media (max-width: 520px) {
+      .top { padding: 18px; }
+      main { padding-top: 15px; }
+      .card { padding: 29px 19px; }
+      .detail { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top">
+    <span class="logo">
+      <i class="bi bi-heart-pulse-fill"></i>
+    </span>
+    {{ t('Nabha Telemedicine') }}
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="waiting-title">
+
+      <div class="clock">
+        <i class="bi bi-clock-history"></i>
+      </div>
+
+      <span class="pill">
+        <i class="bi bi-shield-lock-fill"></i>
+        {{ t('Appointment confirmed') }}
+      </span>
+
+      {% if current_user.role == 'doctor' %}
+
+        <h1 id="waiting-title">
+          {{ t("Your Consultation Hasn't Started Yet") }}
+        </h1>
+
+        <p class="sub">
+          {{ t("Your patient's appointment is scheduled.\n          The consultation room opens") }}
+          <strong>{{ t('5 minutes before') }}</strong>
+          {{ t('the appointment time.') }}
+        </p>
+
+      {% elif current_user.role == 'worker' %}
+
+        <h1 id="waiting-title">
+          {{ t("Patient Consultation Isn't Ready Yet") }}
+        </h1>
+
+        <p class="sub">
+          {{ t('The appointment for your assigned patient is confirmed.\n          You can assist the patient in joining') }}
+          <strong>{{ t('5 minutes before') }}</strong>
+          {{ t('the scheduled time.') }}
+        </p>
+
+      {% else %}
+
+        <h1 id="waiting-title">
+          {{ t("Your Consultation Isn't Ready Yet") }}
+        </h1>
+
+        <p class="sub">
+          {{ t('Your appointment is booked successfully.\n          The consultation room opens') }}
+          <strong>{{ t('5 minutes before') }}</strong>
+          {{ t('the scheduled time.') }}
+        </p>
+
+      {% endif %}
+
+      <div class="details">
+
+        <div class="detail">
+          <span>{{ t('Appointment') }}</span>
+          <strong>
+            {{ t('APT-') }}{{ '%05d'|format(appointment.id) }}
+          </strong>
+        </div>
+
+        {% if current_user.role != 'doctor' %}
+          <div class="detail">
+            <span>{{ t('Doctor') }}</span>
+            <strong>
+              {{ doctor.name if doctor else 'Assigned Doctor' }}
+            </strong>
+          </div>
+        {% endif %}
+
+        {% if current_user.role != 'patient' %}
+          <div class="detail">
+            <span>{{ t('Patient') }}</span>
+            <strong>
+              {{ patient.name if patient else 'Patient' }}
+            </strong>
+          </div>
+        {% endif %}
+
+        {% if current_user.role == 'doctor' %}
+          <div class="detail">
+            <span>{{ t('Your Role') }}</span>
+            <strong>{{ t('Consulting Doctor') }}</strong>
+          </div>
+        {% elif current_user.role == 'worker' %}
+          <div class="detail">
+            <span>{{ t('Your Role') }}</span>
+            <strong>{{ t('ASHA Health Worker') }}</strong>
+          </div>
+        {% endif %}
+
+        <div class="detail">
+          <span>{{ t('Date & Time') }}</span>
+          <strong id="appointment-date">
+            {{ appointment.when }}
+          </strong>
+        </div>
+
+        <div class="detail">
+          <span>{{ t('Consultation Mode') }}</span>
+          <strong>{{ appointment.mode }}</strong>
+        </div>
+
+      </div>
+
+      <p class="countdown">{{ t('Room opens in') }}</p>
+
+      <div id="timer" role="timer">
+        {{ t('Calculating…') }}
+      </div>
+
+      <p class="note" id="waiting-note">
+        {{ t("This page will automatically open the consultation when it's time.") }}
+      </p>
+
+      <div class="actions">
+
+        <button type="button" class="btn locked" disabled>
+          <i class="bi bi-lock-fill"></i>
+          {{ t('Join Consultation — Locked') }}
+        </button>
+
+        <a class="btn back" href="{{ url_for('dashboard') }}">
+          <i class="bi bi-arrow-left"></i>
+
+          {% if current_user.role == 'doctor' %}
+            {{ t('Back to Doctor Dashboard') }}
+          {% elif current_user.role == 'worker' %}
+            {{ t('Back to Worker Dashboard') }}
+          {% else %}
+            {{ t('Back to Patient Dashboard') }}
+          {% endif %}
+        </a>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const appointmentTime = new Date(
+        {{ appointment.when|tojson }}
+      );
+
+      const serverTime = new Date(
+        {{ server_now|tojson }}
+      );
+
+      const opensAt = new Date(
+        {{ join_open_at|tojson }}
+      );
+
+      const clockOffset = serverTime.getTime() - Date.now();
+
+      const timer = document.getElementById('timer');
+      const dateLabel = document.getElementById('appointment-date');
+      const note = document.getElementById('waiting-note');
+
+      if (!Number.isNaN(appointmentTime.getTime())) {
+        dateLabel.textContent = appointmentTime.toLocaleString(
+          'en-IN',
+          {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }
+        );
+      }
+
+      if (Number.isNaN(opensAt.getTime())) {
+        timer.textContent = 'Time unavailable';
+        return;
+      }
+
+      function tick() {
+        const remaining =
+          opensAt.getTime() - (Date.now() + clockOffset);
+
+        if (remaining <= 0) {
+          timer.textContent = 'Consultation is ready!';
+          note.textContent = 'Opening your consultation…';
+
+          window.location.replace(
+            {{ url_for('consult', aid=appointment.id)|tojson }}
+          );
+
+          return;
+        }
+
+        const seconds = Math.ceil(remaining / 1000);
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+
+        timer.textContent =
+          (days ? days + 'd ' : '') +
+          String(hours).padStart(2, '0') + ':' +
+          String(minutes).padStart(2, '0') + ':' +
+          String(secs).padStart(2, '0');
+      }
+
+      tick();
+      window.setInterval(tick, 1000);
+    })();
+  </script>
+
+</body>
+</html>

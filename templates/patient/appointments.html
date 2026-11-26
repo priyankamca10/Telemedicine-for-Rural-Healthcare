@@ -1,0 +1,935 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('My Appointments | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+<style>
+    .appointments-page{
+        padding:4px 0 40px;
+    }
+
+    .appointments-header{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:20px;
+        margin-bottom:26px;
+    }
+
+    .appointments-header h1{
+        margin:0 0 6px;
+        font-size:30px;
+        font-weight:800;
+        color:#172033;
+    }
+
+    .appointments-header p{
+        margin:0;
+        color:#718096;
+        font-size:15px;
+    }
+
+    .book-btn{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        padding:11px 18px;
+        border-radius:10px;
+        background:#0876c9;
+        color:#fff;
+        text-decoration:none;
+        font-weight:700;
+        white-space:nowrap;
+    }
+
+    .book-btn:hover{
+        background:#0665ad;
+        color:#fff;
+    }
+
+    .appointment-summary{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:16px;
+        margin-bottom:25px;
+    }
+
+    .summary-card{
+        background:#fff;
+        border:1px solid #e7edf3;
+        border-radius:14px;
+        padding:18px 20px;
+        box-shadow:0 3px 14px rgba(0,0,0,.04);
+    }
+
+    .summary-card small{
+        display:block;
+        color:#718096;
+        font-weight:600;
+        margin-bottom:7px;
+    }
+
+    .summary-card strong{
+        font-size:28px;
+        color:#172033;
+    }
+
+    .appointment-section{
+        background:#fff;
+        border:1px solid #e7edf3;
+        border-radius:16px;
+        padding:22px;
+        margin-bottom:22px;
+        box-shadow:0 3px 16px rgba(0,0,0,.04);
+    }
+
+    .section-title{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        margin-bottom:18px;
+    }
+
+    .section-title i{
+        width:38px;
+        height:38px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-radius:10px;
+        background:#eaf5ff;
+        color:#0876c9;
+        font-size:18px;
+    }
+
+    .section-title h2{
+        margin:0;
+        font-size:20px;
+        font-weight:800;
+        color:#172033;
+    }
+
+    .appointment-card{
+        border:1px solid #e7edf3;
+        border-radius:13px;
+        padding:18px;
+        margin-bottom:14px;
+    }
+
+    .appointment-card:last-child{
+        margin-bottom:0;
+    }
+
+    .appointment-top{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:15px;
+        margin-bottom:15px;
+    }
+
+    .doctor-info{
+        display:flex;
+        align-items:center;
+        gap:13px;
+    }
+
+    .doctor-avatar{
+        width:48px;
+        height:48px;
+        border-radius:50%;
+        background:#eaf5ff;
+        color:#0876c9;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:22px;
+        flex-shrink:0;
+    }
+
+    .doctor-info h3{
+        margin:0 0 3px;
+        font-size:17px;
+        font-weight:800;
+        color:#172033;
+    }
+
+    .doctor-info p{
+        margin:0;
+        color:#718096;
+        font-size:13px;
+    }
+
+    .status-badge{
+        display:inline-flex;
+        align-items:center;
+        padding:6px 11px;
+        border-radius:20px;
+        font-size:12px;
+        font-weight:800;
+    }
+
+    .status-booked{
+        background:#e8f4ff;
+        color:#0876c9;
+    }
+
+    .status-completed{
+        background:#e8f8ef;
+        color:#16854c;
+    }
+
+    .status-cancelled{
+        background:#fff0f0;
+        color:#c83e3e;
+    }
+
+    .appointment-details{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:14px;
+        padding:14px 0;
+        border-top:1px solid #edf1f5;
+        border-bottom:1px solid #edf1f5;
+    }
+
+    .detail-item{
+        display:flex;
+        gap:9px;
+        align-items:flex-start;
+    }
+
+    .detail-item i{
+        color:#0876c9;
+        font-size:16px;
+        margin-top:2px;
+    }
+
+    .detail-item small{
+        display:block;
+        color:#8993a4;
+        font-size:11px;
+        margin-bottom:2px;
+    }
+
+    .detail-item strong{
+        display:block;
+        color:#30394a;
+        font-size:13px;
+        font-weight:700;
+        word-break:break-word;
+    }
+
+    .appointment-reason{
+        margin-top:14px;
+        padding:12px 14px;
+        background:#f8fafc;
+        border-radius:9px;
+        color:#586174;
+        font-size:13px;
+    }
+
+    .appointment-reason strong{
+        color:#30394a;
+    }
+
+    .appointment-actions{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:15px;
+    }
+
+    .action-btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:7px;
+        padding:9px 14px;
+        border-radius:8px;
+        text-decoration:none;
+        font-size:13px;
+        font-weight:700;
+        border:1px solid transparent;
+    }
+
+    .join-btn{
+        background:#0876c9;
+        color:#fff;
+    }
+
+    .join-btn:hover{
+        background:#0665ad;
+        color:#fff;
+    }
+
+    .join-btn-locked{
+        background:#e8edf1;
+        color:#718096;
+        border-color:#dce3e9;
+        cursor:not-allowed;
+        opacity:1;
+    }
+
+    .join-btn-locked:hover{
+        background:#e8edf1;
+        color:#718096;
+    }
+
+    .join-availability-note{
+        width:100%;
+        margin:0;
+        font-size:12px;
+        color:#718096;
+    }
+
+    .cancel-btn{
+        background:#fff;
+        border-color:#efb5b5;
+        color:#c83e3e;
+    }
+
+    .cancel-btn:hover{
+        background:#fff3f3;
+        color:#b52e2e;
+    }
+
+    .record-btn{
+        background:#fff;
+        border-color:#cbd9e6;
+        color:#40556b;
+    }
+
+    .record-btn:hover{
+        background:#f5f8fb;
+        color:#27384a;
+    }
+
+    .empty-state{
+        text-align:center;
+        padding:45px 20px;
+    }
+
+    .empty-state i{
+        display:block;
+        font-size:46px;
+        color:#b9c7d5;
+        margin-bottom:12px;
+    }
+
+    .empty-state h3{
+        color:#30394a;
+        font-size:18px;
+        font-weight:800;
+        margin-bottom:6px;
+    }
+
+    .empty-state p{
+        color:#7d8898;
+        margin-bottom:18px;
+    }
+
+    @media(max-width:900px){
+        .appointment-summary{
+            grid-template-columns:1fr;
+        }
+
+        .appointment-details{
+            grid-template-columns:repeat(2,1fr);
+        }
+    }
+
+    @media(max-width:600px){
+        .appointments-header{
+            flex-direction:column;
+        }
+
+        .appointment-top{
+            flex-direction:column;
+        }
+
+        .appointment-details{
+            grid-template-columns:1fr;
+        }
+
+        .book-btn{
+            width:100%;
+            justify-content:center;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+{% set ns = namespace(booked=0, completed=0, cancelled=0) %}
+
+{% for a in appointments %}
+    {% if a.status == 'Booked' %}
+        {% set ns.booked = ns.booked + 1 %}
+    {% elif a.status == 'Completed' %}
+        {% set ns.completed = ns.completed + 1 %}
+    {% elif a.status == 'Cancelled' %}
+        {% set ns.cancelled = ns.cancelled + 1 %}
+    {% endif %}
+{% endfor %}
+
+
+<div class="appointments-page">
+
+    <div class="appointments-header">
+
+        <div>
+            <h1>{{ t('My Appointments') }}</h1>
+
+            <p>
+                {{ t('View and manage your consultations') }}
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('doctors') }}"
+            class="book-btn"
+        >
+            <i class="bi bi-plus-circle"></i>
+            {{ t('Book New Appointment') }}
+        </a>
+
+    </div>
+
+
+    <div class="appointment-summary">
+
+        <div class="summary-card">
+            <small>{{ t('Upcoming / Booked') }}</small>
+            <strong>{{ ns.booked }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <small>{{ t('Completed') }}</small>
+            <strong>{{ ns.completed }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <small>{{ t('Cancelled') }}</small>
+            <strong>{{ ns.cancelled }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         UPCOMING / BOOKED
+    ========================================= -->
+
+    <section class="appointment-section">
+
+        <div class="section-title">
+            <i class="bi bi-calendar2-check"></i>
+            <h2>{{ t('Upcoming Appointments') }}</h2>
+        </div>
+
+
+        {% set booked_found = namespace(value=false) %}
+
+        {% for a in appointments %}
+
+            {% if a.status == 'Booked' %}
+
+                {% set booked_found.value = true %}
+
+                {% set doctor = doctors.get(a.doctor_id) %}
+
+                <div class="appointment-card">
+
+                    <div class="appointment-top">
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+
+                            <div>
+                                <h3>
+                                    {{ doctor.name if doctor else 'Doctor' }}
+                                </h3>
+
+                                <p>
+                                    {{ doctor.specialty if doctor else 'Medical Consultation' }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <span class="status-badge status-booked">
+                            {{ t('Booked') }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="appointment-details">
+
+                        <div class="detail-item">
+                            <i class="bi bi-calendar3"></i>
+
+                            <div>
+                                <small>{{ t('Date') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[0] if a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+
+                            <div>
+                                <small>{{ t('Time') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[1] if a.when and 'T' in a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-camera-video"></i>
+
+                            <div>
+                                <small>{{ t('Consultation') }}</small>
+
+                                <strong>
+                                    {{ a.mode or 'Video' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-hash"></i>
+
+                            <div>
+                                <small>{{ t('Appointment ID') }}</small>
+
+                                <strong>
+                                    #{{ a.id }}
+                                </strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    {% if a.reason %}
+
+                    <div class="appointment-reason">
+                        <strong>{{ t('Reason:') }}</strong>
+                        {{ a.reason }}
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="appointment-actions">
+
+                        {% set can_join, join_message = consultation_join_state(a) %}
+
+                        {% if can_join %}
+                        <a
+                            href="{{ url_for('consult', aid=a.id) }}"
+                            class="action-btn join-btn"
+                        >
+                            {% if (a.mode or '')|lower == 'chat' %}
+                                <i class="bi bi-chat-dots-fill"></i>
+                                {{ t('Open Chat') }}
+                            {% elif (a.mode or '')|lower == 'audio' %}
+                                <i class="bi bi-mic-fill"></i>
+                                {{ t('Join Audio') }}
+                            {% else %}
+                                <i class="bi bi-camera-video-fill"></i>
+                                {{ t('Join Consultation') }}
+                            {% endif %}
+                        </a>
+                        {% else %}
+                        <button
+                            type="button"
+                            class="action-btn join-btn-locked"
+                            disabled
+                            title="{{ join_message }}"
+                        >
+                            <i class="bi bi-lock-fill"></i>
+                            {% if (a.mode or '')|lower == 'chat' %}
+                                {{ t('Open Chat — Locked') }}
+                            {% elif (a.mode or '')|lower == 'audio' %}
+                                {{ t('Join Audio — Locked') }}
+                            {% else %}
+                                {{ t('Join Consultation — Locked') }}
+                            {% endif %}
+                        </button>
+                        <p class="join-availability-note">
+                            {{ t('Available 5 minutes before your scheduled appointment.') }}
+                        </p>
+                        {% endif %}
+
+
+                        <a
+                            href="{{ url_for('cancel_appointment', aid=a.id) }}"
+                            class="action-btn cancel-btn"
+                            onclick="return confirm('Are you sure you want to cancel this appointment?');"
+                        >
+                            <i class="bi bi-x-circle"></i>
+                            {{ t('Cancel') }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not booked_found.value %}
+
+        <div class="empty-state">
+
+            <i class="bi bi-calendar2"></i>
+
+            <h3>{{ t('No upcoming appointments') }}</h3>
+
+            <p>
+                {{ t('You currently have no booked consultations.') }}
+            </p>
+
+            <a
+                href="{{ url_for('doctors') }}"
+                class="book-btn"
+            >
+                <i class="bi bi-plus-circle"></i>
+                {{ t('Book Appointment') }}
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- ========================================
+         COMPLETED
+    ========================================= -->
+
+    <section class="appointment-section">
+
+        <div class="section-title">
+            <i class="bi bi-check-circle"></i>
+            <h2>{{ t('Past Appointments') }}</h2>
+        </div>
+
+
+        {% set completed_found = namespace(value=false) %}
+
+        {% for a in appointments %}
+
+            {% if a.status == 'Completed' %}
+
+                {% set completed_found.value = true %}
+
+                {% set doctor = doctors.get(a.doctor_id) %}
+
+                <div class="appointment-card">
+
+                    <div class="appointment-top">
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+
+                            <div>
+                                <h3>
+                                    {{ doctor.name if doctor else 'Doctor' }}
+                                </h3>
+
+                                <p>
+                                    {{ doctor.specialty if doctor else 'Medical Consultation' }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <span class="status-badge status-completed">
+                            {{ t('Completed') }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="appointment-details">
+
+                        <div class="detail-item">
+                            <i class="bi bi-calendar3"></i>
+
+                            <div>
+                                <small>{{ t('Date') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[0] if a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+
+                            <div>
+                                <small>{{ t('Time') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[1] if a.when and 'T' in a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-camera-video"></i>
+
+                            <div>
+                                <small>{{ t('Consultation') }}</small>
+
+                                <strong>
+                                    {{ a.mode or '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-hash"></i>
+
+                            <div>
+                                <small>{{ t('Appointment ID') }}</small>
+
+                                <strong>
+                                    #{{ a.id }}
+                                </strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    {% if a.reason %}
+
+                    <div class="appointment-reason">
+                        <strong>{{ t('Reason:') }}</strong>
+                        {{ a.reason }}
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="appointment-actions">
+
+                        <a
+                            href="{{ url_for('records') }}"
+                            class="action-btn record-btn"
+                        >
+                            <i class="bi bi-file-medical"></i>
+                            {{ t('View Health Record') }}
+                        </a>
+
+
+                        {% if a.prescription and a.prescription != '[]' %}
+
+                        <a
+                            href="{{ url_for('prescription_view', aid=a.id) }}"
+                            class="action-btn record-btn"
+                        >
+                            <i class="bi bi-prescription2"></i>
+                            {{ t('View Prescription') }}
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if not completed_found.value %}
+
+        <div class="empty-state">
+
+            <i class="bi bi-clock-history"></i>
+
+            <h3>{{ t('No completed appointments') }}</h3>
+
+            <p>
+                {{ t('Completed consultations will appear here.') }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- ========================================
+         CANCELLED
+    ========================================= -->
+
+    {% set cancelled_found = namespace(value=false) %}
+
+    {% for a in appointments %}
+        {% if a.status == 'Cancelled' %}
+            {% set cancelled_found.value = true %}
+        {% endif %}
+    {% endfor %}
+
+
+    {% if cancelled_found.value %}
+
+    <section class="appointment-section">
+
+        <div class="section-title">
+            <i class="bi bi-x-circle"></i>
+            <h2>{{ t('Cancelled Appointments') }}</h2>
+        </div>
+
+
+        {% for a in appointments %}
+
+            {% if a.status == 'Cancelled' %}
+
+                {% set doctor = doctors.get(a.doctor_id) %}
+
+                <div class="appointment-card">
+
+                    <div class="appointment-top">
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+
+                            <div>
+                                <h3>
+                                    {{ doctor.name if doctor else 'Doctor' }}
+                                </h3>
+
+                                <p>
+                                    {{ doctor.specialty if doctor else 'Medical Consultation' }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <span class="status-badge status-cancelled">
+                            {{ t('Cancelled') }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="appointment-details">
+
+                        <div class="detail-item">
+                            <i class="bi bi-calendar3"></i>
+
+                            <div>
+                                <small>{{ t('Date') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[0] if a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-clock"></i>
+
+                            <div>
+                                <small>{{ t('Time') }}</small>
+
+                                <strong>
+                                    {{ a.when.split('T')[1] if a.when and 'T' in a.when else '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-camera-video"></i>
+
+                            <div>
+                                <small>{{ t('Consultation') }}</small>
+
+                                <strong>
+                                    {{ a.mode or '-' }}
+                                </strong>
+                            </div>
+                        </div>
+
+
+                        <div class="detail-item">
+                            <i class="bi bi-hash"></i>
+
+                            <div>
+                                <small>{{ t('Appointment ID') }}</small>
+
+                                <strong>
+                                    #{{ a.id }}
+                                </strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+    // Check the server periodically so locked buttons become available
+    // when the appointment enters its five-minute joining window.
+    if (document.querySelector('.join-btn-locked')) {
+        window.setTimeout(function () {
+            window.location.reload();
+        }, 60000);
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,872 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Appointment Confirmed | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+
+<style>
+
+/* =========================================================
+   APPOINTMENT CONFIRMATION
+========================================================= */
+
+body:has(.appointment-confirmation-page) > .topbar {
+    display: none;
+}
+
+body:has(.appointment-confirmation-page) {
+    background:
+        linear-gradient(
+            135deg,
+            #e9f9ff 0%,
+            #f8fcff 50%,
+            #eaf7ff 100%
+        );
+}
+
+
+/* =========================================================
+   REMOVE PATIENT SIDEBAR ON THIS SCREEN
+========================================================= */
+
+body:has(.appointment-confirmation-page) .sidebar {
+    display: none;
+}
+
+body:has(.appointment-confirmation-page) .app-shell {
+    display: block;
+    min-height: 100vh;
+    background: transparent;
+}
+
+body:has(.appointment-confirmation-page) .content {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    background: transparent;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.appointment-confirmation-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 32px 18px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.confirmation-card {
+    width: 100%;
+    max-width: 500px;
+
+    overflow: hidden;
+
+    border: 1px solid #cfe4f1;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 10px 32px rgba(34, 78, 109, 0.12);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.confirmation-header {
+    min-height: 64px;
+
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #dbe8f0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fbfeff,
+            #eff9ff
+        );
+}
+
+.confirmation-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #173b61;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+.confirmation-brand-logo {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19aa7a,
+            #0875dc
+        );
+
+    color: #ffffff;
+
+    font-size: 16px;
+}
+
+.confirmation-profile {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #183e64;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 2px 8px rgba(26, 68, 101, 0.08);
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.confirmation-body {
+    padding: 30px 30px 28px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.confirmation-success-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 17px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #13a266;
+
+    color: #ffffff;
+
+    font-size: 35px;
+
+    box-shadow:
+        0 5px 14px rgba(19, 162, 102, 0.18);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.confirmation-title {
+    margin: 0 0 24px;
+
+    color: #169352;
+
+    font-size: 24px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   DETAILS CARD
+========================================================= */
+
+.confirmation-details {
+    width: 100%;
+
+    margin-bottom: 28px;
+
+    padding: 14px 22px;
+
+    border: 1px solid #dce4e9;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 2px 7px rgba(37, 71, 94, 0.03);
+}
+
+.confirmation-detail-row {
+    min-height: 46px;
+
+    display: grid;
+
+    grid-template-columns:
+        145px
+        1fr;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-align: left;
+}
+
+.confirmation-detail-label {
+    color: #344454;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.confirmation-detail-value {
+    color: #293947;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.confirmation-actions {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* JOIN */
+
+.confirmation-join {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0ba461,
+            #08ad69
+        );
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 10px rgba(10, 165, 98, 0.18);
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+.confirmation-join:hover {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(
+            90deg,
+            #098f55,
+            #09985c
+        );
+
+    color: #ffffff;
+}
+
+
+/* RESCHEDULE */
+
+.confirmation-reschedule {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #cbd5dc;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #34495a;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.confirmation-reschedule:hover {
+    border-color: #aebcc6;
+
+    background: #f8fafb;
+
+    color: #34495a;
+}
+
+
+/* CANCEL */
+
+.confirmation-cancel {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #df7d85;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #c03d48;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.confirmation-cancel:hover {
+    border-color: #cb5963;
+
+    background: #fff5f6;
+
+    color: #b7323d;
+}
+
+
+/* =========================================================
+   EXTRA APPOINTMENT INFORMATION
+========================================================= */
+
+.confirmation-mode {
+    margin-top: 18px;
+
+    color: #788894;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 550px) {
+
+    .appointment-confirmation-page {
+        padding: 18px 12px;
+    }
+
+    .confirmation-body {
+        padding:
+            26px 20px 24px;
+    }
+
+    .confirmation-title {
+        font-size: 22px;
+    }
+
+    .confirmation-details {
+        padding:
+            12px 16px;
+    }
+
+    .confirmation-detail-row {
+        grid-template-columns:
+            120px
+            1fr;
+    }
+
+}
+
+
+@media (max-width: 390px) {
+
+    .confirmation-header {
+        padding:
+            0 15px;
+    }
+
+    .confirmation-brand {
+        font-size: 13px;
+    }
+
+    .confirmation-body {
+        padding:
+            24px 15px 22px;
+    }
+
+    .confirmation-detail-row {
+        grid-template-columns:
+            105px
+            1fr;
+    }
+
+    .confirmation-detail-label,
+    .confirmation-detail-value {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="appointment-confirmation-page">
+
+
+    <div class="confirmation-card">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <div class="confirmation-header">
+
+
+            <div class="confirmation-brand">
+
+
+                <span class="confirmation-brand-logo">
+
+                    <i class="bi bi-heart-pulse-fill"></i>
+
+                </span>
+
+
+                <span>
+
+                    {{ t('Nabha Telemedicine') }}
+
+                </span>
+
+
+            </div>
+
+
+            <div class="confirmation-profile">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             BODY
+        ================================================== -->
+
+        <div class="confirmation-body">
+
+
+            <!-- =============================================
+                 SUCCESS CHECK
+            ============================================== -->
+
+            <div class="confirmation-success-icon">
+
+                <i class="bi bi-check-lg"></i>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 TITLE
+            ============================================== -->
+
+            <h1 class="confirmation-title">
+
+                {{ t('Appointment Confirmed!') }}
+
+            </h1>
+
+
+
+            <!-- =============================================
+                 APPOINTMENT DETAILS
+            ============================================== -->
+
+            <div class="confirmation-details">
+
+
+                <!-- DOCTOR -->
+
+                <div class="confirmation-detail-row">
+
+
+                    <span class="confirmation-detail-label">
+
+                        {{ t('Doctor') }}
+
+                    </span>
+
+
+                    <span class="confirmation-detail-value">
+
+                        {{ doctor.name }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="confirmation-detail-row">
+
+
+                    <span class="confirmation-detail-label">
+
+                        {{ t('Date') }}
+
+                    </span>
+
+
+                    <span
+                        class="confirmation-detail-value"
+                        id="confirmationDate"
+                        data-datetime="{{ appointment.when }}"
+                    >
+
+                        {{ appointment.when }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- TIME -->
+
+                <div class="confirmation-detail-row">
+
+
+                    <span class="confirmation-detail-label">
+
+                        {{ t('Time') }}
+
+                    </span>
+
+
+                    <span
+                        class="confirmation-detail-value"
+                        id="confirmationTime"
+                        data-datetime="{{ appointment.when }}"
+                    >
+
+                        {{ appointment.when }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- APPOINTMENT ID -->
+
+                <div class="confirmation-detail-row">
+
+
+                    <span class="confirmation-detail-label">
+
+                        {{ t('Appointment ID') }}
+
+                    </span>
+
+
+                    <span class="confirmation-detail-value">
+
+                        {{ t('APT-') }}{{ "%05d"|format(appointment.id) }}
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =============================================
+                 ACTIONS
+            ============================================== -->
+
+            <div class="confirmation-actions">
+
+
+                <!-- JOIN CONSULTATION -->
+
+                <a
+                    href="{{ url_for('consult', aid=appointment.id) }}"
+                    class="confirmation-join"
+                >
+
+                    {{ t('Join Consultation') }}
+
+                </a>
+
+
+
+                <!-- RESCHEDULE
+                     Uses existing booking screen.
+                     A dedicated reschedule backend can
+                     be added later.
+                -->
+
+                <a
+                    href="{{ url_for('book', doctor_id=doctor.id) }}"
+                    class="confirmation-reschedule"
+                >
+
+                    {{ t('Reschedule') }}
+
+                </a>
+
+
+
+                <!-- CANCEL -->
+
+                <a
+                    href="{{ url_for('cancel_appointment', aid=appointment.id) }}"
+                    class="confirmation-cancel"
+                    onclick="return confirmAppointmentCancellation();"
+                >
+
+                    {{ t('Cancel') }}
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="confirmation-mode">
+
+                {{ t('Consultation type:') }}
+                {{ appointment.mode }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+{% endblock %}
+
+
+
+{% block scripts %}
+
+<script>
+
+/* =========================================================
+   FORMAT APPOINTMENT DATE AND TIME
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        const dateElement =
+            document.getElementById(
+                "confirmationDate"
+            );
+
+
+        const timeElement =
+            document.getElementById(
+                "confirmationTime"
+            );
+
+
+        if (
+            !dateElement ||
+            !timeElement
+        ) {
+
+            return;
+
+        }
+
+
+        const rawDateTime =
+            dateElement.dataset.datetime;
+
+
+        if (!rawDateTime) {
+
+            return;
+
+        }
+
+
+        const appointmentDate =
+            new Date(rawDateTime);
+
+
+        if (
+            Number.isNaN(
+                appointmentDate.getTime()
+            )
+        ) {
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           DATE:
+           15 October 2026
+        ================================================= */
+
+        const formattedDate =
+            appointmentDate.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+
+        dateElement.textContent =
+            formattedDate;
+
+
+
+        /* =================================================
+           TIME:
+           10:30 AM
+        ================================================= */
+
+        const formattedTime =
+            appointmentDate.toLocaleTimeString(
+                "en-US",
+                {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true
+                }
+            );
+
+
+        timeElement.textContent =
+            formattedTime;
+
+    }
+);
+
+
+
+/* =========================================================
+   CANCEL CONFIRMATION
+========================================================= */
+
+function confirmAppointmentCancellation() {
+
+    return window.confirm(
+        "Are you sure you want to cancel this appointment?"
+    );
+
+}
+
+</script>
+
+{% endblock %}

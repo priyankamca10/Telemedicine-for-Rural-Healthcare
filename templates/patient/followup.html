@@ -1,0 +1,524 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Follow-Up | Nabha Telemedicine') }}
+{% endblock %}
+
+{% block head %}
+<style>
+    body:has(.followup-page) {
+        background: #f4f8fb;
+    }
+
+    .followup-page {
+        min-height: 100vh;
+        padding: 42px 48px 70px;
+        background:
+            radial-gradient(circle at 90% 10%, rgba(213, 240, 255, .45), transparent 28%),
+            linear-gradient(180deg, #f7fbfd 0%, #f3f8fb 100%);
+    }
+
+    .followup-container {
+        width: 100%;
+        max-width: 1050px;
+        margin: 0 auto;
+    }
+
+    .followup-title {
+        margin: 0 0 28px;
+        color: #155895;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -.4px;
+    }
+
+    /* =========================================
+       UPCOMING FOLLOW-UP
+    ========================================= */
+
+    .upcoming-followup-card {
+        width: 100%;
+        min-height: 150px;
+        padding: 27px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        border: 1px solid #c9dce8;
+        border-radius: 9px;
+        background: #ffffff;
+        box-shadow: 0 3px 12px rgba(38, 78, 105, .08);
+    }
+
+    .upcoming-followup-left {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 23px;
+    }
+
+    .followup-doctor-icon {
+        width: 86px;
+        height: 86px;
+        flex: 0 0 86px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e4f2fb;
+        color: #2d6d9f;
+        font-size: 43px;
+    }
+
+    .followup-doctor-info {
+        min-width: 0;
+    }
+
+    .followup-doctor-info h2 {
+        margin: 0 0 8px;
+        color: #185a96;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .followup-date {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #4c5d69;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .followup-date i {
+        color: #387fb3;
+        font-size: 15px;
+    }
+
+    .book-followup-button {
+        min-width: 150px;
+        min-height: 42px;
+        padding: 10px 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid #6aa7d3;
+        border-radius: 5px;
+        background: #ffffff;
+        color: #166db0;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .18s ease;
+    }
+
+    .book-followup-button:hover {
+        border-color: #1879bd;
+        background: #edf8ff;
+        color: #105f99;
+        transform: translateY(-1px);
+    }
+
+    /* =========================================
+       NO FOLLOW-UP
+    ========================================= */
+
+    .no-followup-card {
+        width: 100%;
+        padding: 35px 28px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border: 1px solid #d4e2eb;
+        border-radius: 9px;
+        background: #ffffff;
+        box-shadow: 0 3px 12px rgba(38, 78, 105, .06);
+    }
+
+    .no-followup-icon {
+        width: 72px;
+        height: 72px;
+        flex: 0 0 72px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #edf6fb;
+        color: #6a91aa;
+        font-size: 32px;
+    }
+
+    .no-followup-text h2 {
+        margin: 0 0 5px;
+        color: #31566e;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .no-followup-text p {
+        margin: 0;
+        color: #71828d;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* =========================================
+       PAST APPOINTMENTS
+    ========================================= */
+
+    .past-section {
+        margin-top: 31px;
+    }
+
+    .past-section-header {
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .past-section-header h2 {
+        margin: 0;
+        color: #1c5f99;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .view-all-link {
+        color: #1873b7;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .view-all-link:hover {
+        color: #0d5d99;
+        text-decoration: underline;
+    }
+
+    .past-appointments-card {
+        overflow: hidden;
+        border: 1px solid #c9dce8;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 3px 12px rgba(38, 78, 105, .07);
+    }
+
+    .past-appointment-row {
+        min-height: 66px;
+        padding: 13px 21px;
+        display: grid;
+        grid-template-columns: minmax(130px, .85fr) minmax(220px, 1.7fr) auto;
+        align-items: center;
+        gap: 18px;
+        border-bottom: 1px solid #e4edf2;
+    }
+
+    .past-appointment-row:last-child {
+        border-bottom: 0;
+    }
+
+    .past-date {
+        color: #445965;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .past-doctor {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #2d4c60;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .past-doctor-icon {
+        width: 37px;
+        height: 37px;
+        flex: 0 0 37px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e8f3f9;
+        color: #457796;
+        font-size: 18px;
+    }
+
+    .completed-badge {
+        min-width: 80px;
+        padding: 6px 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: #c9f0e1;
+        color: #19795c;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .past-empty {
+        padding: 38px 20px;
+        text-align: center;
+        color: #82919a;
+        font-size: 13px;
+    }
+
+    .past-empty i {
+        display: block;
+        margin-bottom: 8px;
+        color: #a5b9c5;
+        font-size: 30px;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 850px) {
+        .followup-page {
+            padding: 30px 25px 55px;
+        }
+
+        .upcoming-followup-card {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .book-followup-button {
+            margin-left: 109px;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .followup-page {
+            padding: 24px 16px 45px;
+        }
+
+        .followup-title {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .upcoming-followup-card {
+            padding: 22px 18px;
+        }
+
+        .upcoming-followup-left {
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .followup-doctor-icon {
+            width: 64px;
+            height: 64px;
+            flex-basis: 64px;
+            font-size: 32px;
+        }
+
+        .book-followup-button {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .past-appointment-row {
+            grid-template-columns: 1fr auto;
+            gap: 8px 12px;
+        }
+
+        .past-date {
+            grid-column: 1 / -1;
+            color: #74858f;
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 430px) {
+        .followup-page {
+            padding: 20px 12px 40px;
+        }
+
+        .upcoming-followup-left {
+            width: 100%;
+        }
+
+        .followup-doctor-info h2 {
+            font-size: 16px;
+        }
+
+        .followup-date {
+            align-items: flex-start;
+            font-size: 12px;
+        }
+
+        .past-appointment-row {
+            padding: 13px 14px;
+        }
+
+        .past-doctor {
+            font-size: 12px;
+        }
+
+        .completed-badge {
+            min-width: 72px;
+            padding: 5px 9px;
+            font-size: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="followup-page">
+
+    <div class="followup-container">
+
+        <h1 class="followup-title">
+            {{ t('Upcoming Follow-Up') }}
+        </h1>
+
+
+        {% if upcoming_followup %}
+
+        <section class="upcoming-followup-card">
+
+            <div class="upcoming-followup-left">
+
+                <div class="followup-doctor-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="followup-doctor-info">
+
+                    <h2>
+                        {{ doctors.get(upcoming_followup.doctor_id).name
+                           if doctors.get(upcoming_followup.doctor_id)
+                           else 'Doctor' }}
+                    </h2>
+
+                    <p class="followup-date">
+                        <i class="bi bi-calendar3"></i>
+
+                        <span>
+                            {{ upcoming_followup.followup }}
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('book', doctor_id=upcoming_followup.doctor_id) }}"
+                class="book-followup-button"
+            >
+                <i class="bi bi-calendar2-plus"></i>
+                {{ t('Book Follow-Up') }}
+            </a>
+
+        </section>
+
+        {% else %}
+
+        <section class="no-followup-card">
+
+            <div class="no-followup-icon">
+                <i class="bi bi-calendar2-heart"></i>
+            </div>
+
+            <div class="no-followup-text">
+
+                <h2>
+                    {{ t('No follow-up scheduled') }}
+                </h2>
+
+                <p>
+                    {{ t("Your doctor's recommended follow-up will appear here\n                    after a completed consultation.") }}
+                </p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <section class="past-section">
+
+            <div class="past-section-header">
+
+                <h2>
+                    {{ t('Past Appointments') }}
+                </h2>
+
+                <a
+                    href="{{ url_for('patient_dashboard') }}#appointments"
+                    class="view-all-link"
+                >
+                    {{ t('View All') }}
+                </a>
+
+            </div>
+
+
+            <div class="past-appointments-card">
+
+                {% for appointment in past_appointments %}
+
+                <div class="past-appointment-row">
+
+                    <div class="past-date">
+                        {{ appointment.when }}
+                    </div>
+
+
+                    <div class="past-doctor">
+
+                        <div class="past-doctor-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <span>
+                            {{ doctors.get(appointment.doctor_id).name
+                               if doctors.get(appointment.doctor_id)
+                               else 'Doctor' }}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+                        <span class="completed-badge">
+                            {{ t('Completed') }}
+                        </span>
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="past-empty">
+
+                    <i class="bi bi-calendar2-check"></i>
+
+                    {{ t('No completed appointments yet.') }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

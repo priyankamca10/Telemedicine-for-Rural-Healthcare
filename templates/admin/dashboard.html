@@ -1,0 +1,1264 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Admin Dashboard | Nabha Telemedicine') }}
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+    body:has(.admin-dashboard-page) {
+        background: #f6f7fb;
+    }
+
+    .admin-dashboard-page {
+        min-height: 100vh;
+        padding: 28px 32px 60px;
+        background:
+            radial-gradient(circle at 92% 5%, rgba(255, 226, 159, .35), transparent 26%),
+            linear-gradient(180deg, #fbfbfd 0%, #f4f7fa 100%);
+    }
+
+    .admin-container {
+        width: 100%;
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    /* HEADER */
+
+    .admin-header {
+        margin-bottom: 23px;
+    }
+
+    .admin-header h1 {
+        margin: 0;
+        color: #c68418;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .admin-header p {
+        margin: 5px 0 0;
+        color: #75838c;
+        font-size: 13px;
+    }
+
+    /* QUICK NAV */
+
+    .admin-nav {
+        margin-bottom: 22px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 9px;
+    }
+
+    .admin-nav-card {
+        min-height: 78px;
+        padding: 10px 7px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #dce2e7;
+        border-radius: 8px;
+        background: #fff;
+        color: #576770;
+        text-align: center;
+        text-decoration: none;
+        font-size: 10px;
+        font-weight: 700;
+        transition: .18s ease;
+    }
+
+    .admin-nav-card i {
+        color: #ca891c;
+        font-size: 20px;
+    }
+
+    .admin-nav-card:hover {
+        border-color: #e3bd70;
+        background: #fffaf0;
+        color: #ad7415;
+        transform: translateY(-2px);
+    }
+
+    /* STATS */
+
+    .admin-stat-grid {
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+    }
+
+    .admin-stat {
+        padding: 16px;
+        border: 1px solid #dce3e8;
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 2px 9px rgba(40, 55, 75, .05);
+    }
+
+    .admin-stat small {
+        display: block;
+        margin-bottom: 5px;
+        color: #74818a;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .admin-stat strong {
+        color: #344955;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .admin-stat.completed strong {
+        color: #2d8a58;
+    }
+
+    .admin-stat.pending strong {
+        color: #b97918;
+    }
+
+    /* PANEL */
+
+    .admin-panel {
+        margin-bottom: 20px;
+        padding: 23px;
+        border: 1px solid #dce2e8;
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(40, 55, 75, .05);
+    }
+
+    .admin-panel-title {
+        margin: 0 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #344955;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .admin-panel-title i {
+        color: #c9891d;
+    }
+
+    /* ANALYTICS */
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .completion-card,
+    .symptoms-card {
+        padding: 18px;
+        border: 1px solid #e2e6e9;
+        border-radius: 8px;
+        background: #fafbfc;
+    }
+
+    .analytics-label {
+        margin-bottom: 12px;
+        color: #4a5c67;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .completion-number {
+        margin-bottom: 10px;
+        color: #2d8756;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .admin-progress {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #e7ecef;
+    }
+
+    .admin-progress span {
+        height: 100%;
+        display: block;
+        border-radius: inherit;
+        background: #32a76c;
+    }
+
+    .completion-text {
+        display: block;
+        margin-top: 8px;
+        color: #7a8991;
+        font-size: 10px;
+    }
+
+    .symptom-row {
+        margin-bottom: 12px;
+    }
+
+    .symptom-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .symptom-label {
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+        color: #596a74;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .symptom-progress {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: #e7ecef;
+    }
+
+    .symptom-progress span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #2797d4;
+    }
+
+    .symptom-row:nth-child(3) .symptom-progress span {
+        background: #31a9a7;
+    }
+
+    .symptom-row:nth-child(4) .symptom-progress span {
+        background: #e8a440;
+    }
+
+    .symptom-row:nth-child(5) .symptom-progress span {
+        background: #e36c67;
+    }
+
+    /* TABLE */
+
+    .admin-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .admin-table th {
+        padding: 11px;
+        border-bottom: 1px solid #dce4e9;
+        background: #f7f8fa;
+        color: #65747d;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .admin-table td {
+        padding: 13px 11px;
+        border-bottom: 1px solid #e9eef1;
+        color: #40535e;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .admin-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        flex: 0 0 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff2d8;
+        color: #ba7c16;
+        font-weight: 800;
+    }
+
+    .user-info strong {
+        display: block;
+        font-size: 12px;
+    }
+
+    .user-info small {
+        color: #87949b;
+        font-size: 10px;
+    }
+
+    .role-badge,
+    .active-badge {
+        padding: 5px 9px;
+        display: inline-flex;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .role-badge {
+        background: #edf3f8;
+        color: #52758c;
+    }
+
+    .active-badge {
+        background: #e2f5e9;
+        color: #318052;
+    }
+
+    /* SEARCH */
+
+    .admin-search {
+        position: relative;
+        width: 280px;
+        max-width: 100%;
+    }
+
+    .admin-search i {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        color: #88959d;
+        transform: translateY(-50%);
+    }
+
+    .admin-search input {
+        width: 100%;
+        min-height: 39px;
+        padding: 8px 11px 8px 37px;
+        border: 1px solid #d1dae0;
+        border-radius: 6px;
+        outline: none;
+        background: #fafcfd;
+        font-size: 12px;
+    }
+
+    .admin-search input:focus {
+        border-color: #d6a54f;
+        box-shadow: 0 0 0 3px rgba(201, 137, 29, .09);
+    }
+
+    .panel-top {
+        margin-bottom: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .panel-top .admin-panel-title {
+        margin: 0;
+    }
+
+    /* ROLE SECTIONS */
+
+    .management-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .management-card {
+        padding: 18px;
+        border: 1px solid #e0e5e9;
+        border-radius: 8px;
+        background: #fafbfd;
+    }
+
+    .management-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 10px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: #fff1d5;
+        color: #bd7e16;
+        font-size: 19px;
+    }
+
+    .management-card strong {
+        display: block;
+        color: #3c515c;
+        font-size: 12px;
+    }
+
+    .management-card p {
+        margin: 5px 0 0;
+        color: #7b8991;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .management-card {width:100%;text-align:left;cursor:pointer;transition:.2s}
+    .management-card:hover,.management-card:focus-visible {border-color:#d29124;background:#fffaf0;box-shadow:0 3px 12px #b87b1820}
+    .management-card .expand-hint {display:block;margin-top:12px;color:#a36a0e;font-size:11px;font-weight:700}
+    .management-details {margin-top:12px;border:1px solid #e0e5e9;border-radius:8px;padding:12px;background:white}
+    .management-details[hidden] {display:none}
+    .management-details table {width:100%;border-collapse:collapse;font-size:11px}
+    .management-details th,.management-details td {padding:9px 6px;border-bottom:1px solid #e7ecf0;text-align:left;overflow-wrap:anywhere}
+    .management-details th {color:#65747d}
+    .management-details .empty-note {color:#78868f;font-size:12px}
+    .location-tools {display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .location-tools button {border:1px solid #d29124;background:#fff9ec;color:#925f0f;padding:9px 12px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}
+    #pharmacyMap {height:320px;width:100%;border-radius:8px;border:1px solid #d6e0e7;z-index:0}
+    .location-status {font-size:11px;color:#667985;margin:7px 0}
+    /* PHARMACY */
+
+    .pharmacy-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .admin-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .admin-field label {
+        display: block;
+        margin-bottom: 5px;
+        color: #5d6d76;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .admin-input {
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 11px;
+        border: 1px solid #d1dae0;
+        border-radius: 6px;
+        outline: none;
+        background: #fafcfd;
+        color: #40535e;
+        font-size: 12px;
+    }
+
+    .admin-input:focus {
+        border-color: #d5a448;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(201, 137, 29, .08);
+    }
+
+    .admin-button {
+        width: 100%;
+        min-height: 42px;
+        border: 0;
+        border-radius: 6px;
+        background: #d29124;
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .admin-button:hover {
+        background: #b87b18;
+    }
+
+    /* SIMPLE INFORMATION SECTIONS */
+
+    .admin-info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .admin-info-card {
+        padding: 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        border: 1px solid #e2e6e9;
+        border-radius: 7px;
+        background: #fafbfd;
+    }
+
+    .admin-info-icon {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff1d6;
+        color: #bd7e16;
+    }
+
+    .admin-info-card strong {
+        display: block;
+        color: #3e525d;
+        font-size: 12px;
+    }
+
+    .admin-info-card p {
+        margin: 3px 0 0;
+        color: #7b8991;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 1100px) {
+        .admin-nav {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .admin-stat-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .management-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 750px) {
+        .admin-dashboard-page {
+            padding: 22px 14px 45px;
+        }
+
+        .admin-header h1 {
+            font-size: 23px;
+        }
+
+        .admin-nav {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .admin-stat-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .analytics-grid,
+        .management-grid,
+        .admin-info-grid,
+        .pharmacy-form {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-field-full {
+            grid-column: auto;
+        }
+
+        .panel-top {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .admin-search {
+            width: 100%;
+        }
+
+        .admin-panel {
+            padding: 18px 15px;
+        }
+    }
+
+    .admin-create {margin-top:15px;padding-top:15px;border-top:1px solid #e5e9ed}
+    .admin-create h3 {font-size:14px;font-weight:800;color:#344955;margin-bottom:12px}
+    .admin-create .pharmacy-form {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .admin-create .admin-button {margin-top:8px}
+    .frontend-note {font-size:11px;color:#86641e;background:#fff7e7;padding:9px;border-radius:6px;margin:10px 0}
+    @media(max-width:750px){.admin-create .pharmacy-form{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="admin-dashboard-page">
+
+<div class="admin-container">
+
+    <!-- HEADER -->
+
+    <div class="admin-header">
+        <h1>{{ t('Admin Dashboard') }}</h1>
+
+        <p>
+            {{ t('Platform overview, users, pharmacies and rural health analytics') }}
+        </p>
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="admin-nav">
+
+        <a href="#users" class="admin-nav-card">
+            <i class="bi bi-people-fill"></i>
+            {{ t('Manage Users') }}
+        </a>
+
+        <a href="#doctors" class="admin-nav-card">
+            <i class="bi bi-person-badge-fill"></i>
+            {{ t('Manage Doctors') }}
+        </a>
+
+        <a href="#workers" class="admin-nav-card">
+            <i class="bi bi-person-heart"></i>
+            {{ t('Manage Health Workers') }}
+        </a>
+
+        <a href="#pharmacies" class="admin-nav-card">
+            <i class="bi bi-capsule"></i>
+            {{ t('Manage Pharmacies') }}
+        </a>
+
+        <a href="#consultations" class="admin-nav-card">
+            <i class="bi bi-camera-video-fill"></i>
+            {{ t('Consultations') }}
+        </a>
+
+        <a href="#analytics" class="admin-nav-card">
+            <i class="bi bi-bar-chart-fill"></i>
+            {{ t('Reports & Analytics') }}
+        </a>
+
+        <a href="#languages" class="admin-nav-card">
+            <i class="bi bi-translate"></i>
+            {{ t('Manage Languages') }}
+        </a>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat">
+            <small>{{ t('Total Patients') }}</small>
+
+            <strong>
+                {{ users|selectattr('role','equalto','patient')|list|length }}
+            </strong>
+        </div>
+
+
+        <div class="admin-stat">
+            <small>{{ t('Doctors') }}</small>
+
+            <strong>
+                {{ users|selectattr('role','equalto','doctor')|list|length }}
+            </strong>
+        </div>
+
+
+        <div class="admin-stat">
+            <small>{{ t('Health Workers') }}</small>
+
+            <strong>
+                {{ users|selectattr('role','equalto','worker')|list|length }}
+            </strong>
+        </div>
+
+
+        <div class="admin-stat">
+            <small>{{ t('Consultations') }}</small>
+
+            <strong>
+                {{ appointments|length }}
+            </strong>
+        </div>
+
+
+        <div class="admin-stat completed">
+            <small>{{ t('Completed') }}</small>
+
+            <strong>
+                {{ appointments|selectattr('status','equalto','Completed')|list|length }}
+            </strong>
+        </div>
+
+
+        <div class="admin-stat pending">
+            <small>{{ t('Pending') }}</small>
+
+            <strong>
+                {{ appointments|rejectattr('status','equalto','Completed')|list|length }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics" class="admin-panel">
+
+        <h2 class="admin-panel-title">
+            <i class="bi bi-bar-chart-fill"></i>
+            {{ t('Reports & Analytics') }}
+        </h2>
+
+
+        <div class="analytics-grid">
+
+            <div class="completion-card">
+
+                <div class="analytics-label">
+                    {{ t('Completed Consultations') }}
+                </div>
+
+                <div class="completion-number">
+                    {{ appointments|selectattr('status','equalto','Completed')|list|length }}
+                </div>
+
+                <div class="admin-progress">
+                    <span style="width:72%"></span>
+                </div>
+
+                <small class="completion-text">
+                    {{ t('Consultation completion overview') }}
+                </small>
+
+            </div>
+
+
+            <div class="symptoms-card">
+
+                <div class="analytics-label">
+                    {{ t('Common Symptoms') }}
+                </div>
+
+
+                <div class="symptom-row">
+                    <div class="symptom-label">
+                        <span>{{ t('Fever') }}</span>
+                        <span>32%</span>
+                    </div>
+
+                    <div class="symptom-progress">
+                        <span style="width:32%"></span>
+                    </div>
+                </div>
+
+
+                <div class="symptom-row">
+                    <div class="symptom-label">
+                        <span>{{ t('Respiratory') }}</span>
+                        <span>21%</span>
+                    </div>
+
+                    <div class="symptom-progress">
+                        <span style="width:21%"></span>
+                    </div>
+                </div>
+
+
+                <div class="symptom-row">
+                    <div class="symptom-label">
+                        <span>{{ t('Stomach') }}</span>
+                        <span>16%</span>
+                    </div>
+
+                    <div class="symptom-progress">
+                        <span style="width:16%"></span>
+                    </div>
+                </div>
+
+
+                <div class="symptom-row">
+                    <div class="symptom-label">
+                        <span>{{ t('Others') }}</span>
+                        <span>31%</span>
+                    </div>
+
+                    <div class="symptom-progress">
+                        <span style="width:31%"></span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- USERS -->
+
+    <section id="users" class="admin-panel">
+
+        <div class="panel-top">
+
+            <h2 class="admin-panel-title">
+                <i class="bi bi-people-fill"></i>
+                {{ t('Manage Users') }}
+            </h2>
+
+
+            <div class="admin-search">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    id="adminUserSearch"
+                    type="text"
+                    placeholder="{{ t('Search users...') }}"
+                    aria-label="{{ t('Search users') }}"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>{{ t('User') }}</th>
+                        <th>{{ t('Role') }}</th>
+                        <th>{{ t('Village') }}</th>
+                        <th>{{ t('Language') }}</th>
+                        <th>{{ t('Status') }}</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for u in users %}
+
+                    <tr
+                        class="admin-user-row"
+                        data-search="{{ u.name }} {{ u.email }} {{ u.role }} {{ u.village }} {{ u.language }}"
+                    >
+
+                        <td>
+
+                            <div class="user-info">
+
+                                <span class="user-avatar">
+                                    {{ u.name[:1] }}
+                                </span>
+
+                                <div>
+                                    <strong>{{ u.name }}</strong>
+                                    <small>{{ u.email }}</small>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            <span class="role-badge">
+                                {{ u.role|title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ u.village }}
+                        </td>
+
+                        <td>
+                            {{ u.language }}
+                        </td>
+
+                        <td>
+                            <span class="active-badge">
+                                {{ t('Active') }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" style="text-align:center;color:#89969e;padding:25px;">
+                            {{ t('No users available.') }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOCTORS / WORKERS / CONSULTATIONS -->
+    <div class="management-grid">
+      <section id="doctors" class="admin-panel">
+        <h2 class="admin-panel-title"><i class="bi bi-person-badge-fill"></i> {{ t('Manage Doctors') }}</h2>
+        <button type="button" class="management-card" aria-expanded="false" aria-controls="doctorDetails" data-expand="doctorDetails">
+          <span class="management-icon"><i class="bi bi-person-badge"></i></span>
+          <strong>{{ users|selectattr('role','equalto','doctor')|list|length }} {{ t('Registered Doctors') }}</strong>
+          <p>{{ t('View doctors, specialties, villages and availability.') }}</p>
+          <span class="expand-hint">{{ t('View doctors') }} <i class="bi bi-chevron-down"></i></span>
+        </button>
+        <div class="management-details" id="doctorDetails" hidden>
+          <div class="admin-table-wrapper"><table><thead><tr><th>{{ t('Doctor') }}</th><th>{{ t('Specialty') }}</th><th>{{ t('Village') }}</th><th>{{ t('Availability') }}</th></tr></thead><tbody>
+          {% for u in users if u.role == 'doctor' %}
+          <tr><td>{{ u.name }}</td><td>{{ u.specialty or 'General' }}</td><td>{{ u.village or '—' }}</td><td>{{ 'Available' if u.available else 'Unavailable' }}</td></tr>
+          {% else %}<tr><td colspan="4">{{ t('No doctors registered.') }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </div>
+        <div class="admin-create">
+          <h3><i class="bi bi-person-plus"></i> {{ t('Add New Doctor') }}</h3>
+          {% if staff_notice and staff_notice.role == 'doctor' %}
+          <div role="alert" style="margin:10px 0;padding:12px;border-radius:7px;font-size:13px;font-weight:700;background:{{ '#e7f7ee' if staff_notice.ok else '#fff0f0' }};color:{{ '#19643c' if staff_notice.ok else '#a12626' }};">{{ staff_notice.message }}</div>
+          {% endif %}
+          <p class="staff-form-feedback" role="status" aria-live="polite" style="font-size:12px;color:#576770;margin:8px 0">Complete all fields, then select Add Doctor.</p>
+          <form class="staff-preview-form" data-role="doctor" action="{{ url_for('admin_create_staff') }}" method="POST">
+            <input type="hidden" name="role" value="doctor">
+            <input type="hidden" name="csrf_token" value="{{ staff_csrf }}">
+            <div class="pharmacy-form">
+              <div class="admin-field"><label for="doctorName">{{ t('Full Name *') }}</label><input id="doctorName" name="name" class="admin-input" required minlength="2" maxlength="100" placeholder="{{ t('Full name') }}"></div>
+              <div class="admin-field"><label for="doctorEmail">{{ t('Email *') }}</label><input id="doctorEmail" name="email" type="email" class="admin-input" required placeholder="{{ t('name@example.com') }}"></div>
+              <div class="admin-field"><label for="doctorPhone">{{ t('Mobile Number *') }}</label><input id="doctorPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="admin-input" required title="{{ t('Enter 10 digits') }}" placeholder="{{ t('10-digit number') }}"></div>
+              <div class="admin-field"><label for="doctorVillage">{{ t('Village / Location *') }}</label><input id="doctorVillage" name="village" class="admin-input" required placeholder="{{ t('Village or city') }}"></div>
+              <div class="admin-field"><label for="doctorSpecialty">{{ t('Specialization *') }}</label><input id="doctorSpecialty" class="admin-input" name="specialty" required placeholder="{{ t('e.g. General Physician') }}"></div>
+              <div class="admin-field"><label for="doctorPassword">{{ t('Initial Password *') }}</label><input id="doctorPassword" name="password" type="password" class="admin-input" required minlength="8" autocomplete="new-password" placeholder="{{ t('Minimum 8 characters') }}"></div>
+              <div class="admin-field admin-field-full"><button class="admin-button" type="submit"><i class="bi bi-person-plus-fill"></i> {{ t('Add Doctor') }}</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section id="workers" class="admin-panel">
+        <h2 class="admin-panel-title"><i class="bi bi-person-heart"></i> {{ t('Manage Health Workers') }}</h2>
+        <button type="button" class="management-card" aria-expanded="false" aria-controls="workerDetails" data-expand="workerDetails">
+          <span class="management-icon"><i class="bi bi-person-heart"></i></span>
+          <strong>{{ users|selectattr('role','equalto','worker')|list|length }} {{ t('ASHA / Health Workers') }}</strong>
+          <p>{{ t('View workers, their villages and contact numbers.') }}</p>
+          <span class="expand-hint">{{ t('View workers') }} <i class="bi bi-chevron-down"></i></span>
+        </button>
+        <div class="management-details" id="workerDetails" hidden>
+          <div class="admin-table-wrapper"><table><thead><tr><th>{{ t('Name') }}</th><th>{{ t('Village') }}</th><th>{{ t('Phone') }}</th></tr></thead><tbody>
+          {% for u in users if u.role == 'worker' %}
+          <tr><td>{{ u.name }}</td><td>{{ u.village or '—' }}</td><td>{{ u.phone or 'Not provided' }}</td></tr>
+          {% else %}<tr><td colspan="3">{{ t('No health workers registered.') }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </div>
+        <div class="admin-create">
+          <h3><i class="bi bi-person-plus"></i> {{ t('Add New Health Worker') }}</h3>
+          {% if staff_notice and staff_notice.role == 'worker' %}
+          <div role="alert" style="margin:10px 0;padding:12px;border-radius:7px;font-size:13px;font-weight:700;background:{{ '#e7f7ee' if staff_notice.ok else '#fff0f0' }};color:{{ '#19643c' if staff_notice.ok else '#a12626' }};">{{ staff_notice.message }}</div>
+          {% endif %}
+          <p class="staff-form-feedback" role="status" aria-live="polite" style="font-size:12px;color:#576770;margin:8px 0">Complete all fields, then select Add Health Worker.</p>
+          <form class="staff-preview-form" data-role="worker" action="{{ url_for('admin_create_staff') }}" method="POST">
+            <input type="hidden" name="role" value="worker">
+            <input type="hidden" name="csrf_token" value="{{ staff_csrf }}">
+            <div class="pharmacy-form">
+              <div class="admin-field"><label for="workerName">{{ t('Full Name *') }}</label><input id="workerName" name="name" class="admin-input" required minlength="2" maxlength="100" placeholder="{{ t('Full name') }}"></div>
+              <div class="admin-field"><label for="workerEmail">{{ t('Email *') }}</label><input id="workerEmail" name="email" type="email" class="admin-input" required placeholder="{{ t('name@example.com') }}"></div>
+              <div class="admin-field"><label for="workerPhone">{{ t('Mobile Number *') }}</label><input id="workerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" class="admin-input" required title="{{ t('Enter 10 digits') }}" placeholder="{{ t('10-digit number') }}"></div>
+              <div class="admin-field"><label for="workerVillage">{{ t('Village / Location *') }}</label><input id="workerVillage" name="village" class="admin-input" required placeholder="{{ t('Village or city') }}"></div>
+              
+              <div class="admin-field"><label for="workerPassword">{{ t('Initial Password *') }}</label><input id="workerPassword" name="password" type="password" class="admin-input" required minlength="8" autocomplete="new-password" placeholder="{{ t('Minimum 8 characters') }}"></div>
+              <div class="admin-field admin-field-full"><button class="admin-button" type="submit"><i class="bi bi-person-plus-fill"></i> {{ t('Add Health Worker') }}</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section id="consultations" class="admin-panel">
+        <h2 class="admin-panel-title"><i class="bi bi-camera-video-fill"></i> {{ t('Consultations') }}</h2>
+        <button type="button" class="management-card" aria-expanded="false" aria-controls="consultationDetails" data-expand="consultationDetails">
+          <span class="management-icon"><i class="bi bi-calendar2-check"></i></span>
+          <strong>{{ appointments|length }} {{ t('Consultations') }}</strong>
+          <p>{{ t('View appointment dates, modes and statuses.') }}</p>
+          <span class="expand-hint">{{ t('View consultations') }} <i class="bi bi-chevron-down"></i></span>
+        </button>
+        <div class="management-details" id="consultationDetails" hidden>
+          <div class="admin-table-wrapper"><table><thead><tr><th>{{ t('ID') }}</th><th>{{ t('Patient') }}</th><th>{{ t('Doctor') }}</th><th>{{ t('Date') }}</th><th>{{ t('Mode') }}</th><th>{{ t('Status') }}</th></tr></thead><tbody>
+          {% for a in appointments %}
+          <tr><td>#{{ a.id }}</td>
+            <td>{% for u in users if u.id == a.patient_id %}{{ u.name }}{% else %}—{% endfor %}</td>
+            <td>{% for u in users if u.id == a.doctor_id %}{{ u.name }}{% else %}—{% endfor %}</td>
+            <td>{{ a.when or '—' }}</td><td>{{ a.mode }}</td><td>{{ a.status }}</td></tr>
+          {% else %}<tr><td colspan="6">{{ t('No consultations yet.') }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHARMACIES -->
+
+    <section id="pharmacies" class="admin-panel">
+      <h2 class="admin-panel-title"><i class="bi bi-capsule"></i> {{ t('Manage Pharmacies') }}</h2>
+      <p>{{ t('Manage pharmacy details, locations and inventory. Existing 585 records are preserved unless you explicitly remove them. Stock is simulated for this college project.') }}</p>
+      <style>
+      .ph-manage{display:grid;gap:16px}.ph-card{border:1px solid #d9e3e9;border-radius:12px;padding:18px;background:#fff}.ph-card summary{cursor:pointer;font-weight:800;color:#263e50}.ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.ph-grid label{display:grid;gap:5px;font-size:12px;font-weight:700}.ph-grid input{width:100%;border:1px solid #d0dce4;border-radius:7px;padding:9px}.ph-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.ph-actions button,.ph-actions a{border:0;background:#d66a24;color:white;padding:9px 13px;border-radius:7px;font-weight:700;text-decoration:none;cursor:pointer}.ph-actions .danger{background:#b33442}.ph-small{font-size:12px;color:#647886}.ph-stock-table{width:100%;border-collapse:collapse;font-size:12px;max-width:100%}.ph-stock-table th,.ph-stock-table td{padding:7px;border-bottom:1px solid #e4eaef;text-align:left}.ph-scroll{max-height:250px;overflow:auto}.ph-card details{margin-top:12px}.ph-card input[type=file]{max-width:100%}@media(max-width:700px){.ph-grid{grid-template-columns:1fr}}
+      </style>
+      <div class="ph-manage">
+        <details class="ph-card"><summary><i class="bi bi-plus-circle"></i> {{ t('Add new pharmacy') }}</summary>
+          <form method="post" action="{{ url_for('pharmacy_create') }}">
+            <input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}">
+            <div class="ph-grid">
+              <label>{{ t('Shop name') }}<input name="name" required maxlength="120"></label>
+              <label>{{ t('Village') }}<input name="village" required maxlength="100" value="Sakri"></label>
+              <label>{{ t('Address') }}<input name="address" required maxlength="220"></label>
+              <label>{{ t('Phone (optional)') }}<input name="phone" maxlength="30"></label>
+              <label>{{ t('Latitude') }}<input name="lat" type="number" step="any" min="-90" max="90" value="20.990" required></label>
+              <label>{{ t('Longitude') }}<input name="lng" type="number" step="any" min="-180" max="180" value="74.314" required></label>
+            </div>
+            <p class="ph-small">{{ t('Enter coordinates from OpenStreetMap. A new shop appears on the patient page after you add at least one medicine.') }}</p>
+            <div class="ph-actions"><button type="submit">{{ t('Create pharmacy') }}</button></div>
+          </form>
+        </details>
+        {% for shop in pharmacies %}
+        <div class="ph-card">
+          <h3 style="margin:0 0 6px;font-size:17px">{{ shop.name }}</h3>
+          <p class="ph-small">{{ shop.address }}, {{ shop.village }} | {{ shop.phone or 'No phone' }} | {{ shop.lat }}, {{ shop.lng }}</p>
+          {% set stock_rows = medicines|selectattr('pharmacy','equalto',shop.name)|list %}
+          <p class="ph-small"><strong>{{ stock_rows|length }} {{ t('medicine records') }}</strong></p>
+          <details><summary>{{ t('Edit shop details and map location') }}</summary>
+            <form method="post" action="{{ url_for('pharmacy_edit',pid=shop.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}">
+              <div class="ph-grid">
+                <label>{{ t('Shop name') }}<input name="name" value="{{ shop.name }}" required maxlength="120"></label>
+                <label>{{ t('Village') }}<input name="village" value="{{ shop.village }}" required maxlength="100"></label>
+                <label>{{ t('Address') }}<input name="address" value="{{ shop.address }}" required maxlength="220"></label>
+                <label>{{ t('Phone') }}<input name="phone" value="{{ shop.phone }}" maxlength="30"></label>
+                <label>{{ t('Latitude') }}<input name="lat" type="number" step="any" min="-90" max="90" value="{{ shop.lat }}" required></label>
+                <label>{{ t('Longitude') }}<input name="lng" type="number" step="any" min="-180" max="180" value="{{ shop.lng }}" required></label>
+              </div>
+              <div class="ph-actions"><button type="submit">{{ t('Save shop details') }}</button><a href="https://www.openstreetmap.org/#map=15/{{ shop.lat }}/{{ shop.lng }}" target="_blank" rel="noopener" style="background:#3579a5">{{ t('View on map') }}</a></div>
+            </form>
+          </details>
+          <details><summary>{{ t('Add medicine / update stock') }}</summary>
+            <form method="post" action="{{ url_for('pharmacy_stock_save',pid=shop.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}">
+              <div class="ph-grid"><label>{{ t('Medicine name') }}<input name="medicine" required maxlength="100" placeholder="{{ t('Enter exact medicine name') }}"></label><label>{{ t('Stock quantity') }}<input name="stock" type="number" min="0" max="1000000" required></label></div>
+              <div class="ph-actions"><button type="submit">{{ t('Save medicine stock') }}</button></div>
+              <p class="ph-small">{{ t('If this medicine already exists at this shop, its quantity is updated; otherwise it is added.') }}</p>
+            </form>
+          </details>
+          <details><summary>{{ t('Bulk upload stock CSV') }}</summary>
+            <p class="ph-small">{{ t('Upload a CSV with columns') }} <code>{{ t('medicine,stock') }}</code>{{ t('. Matching medicines are updated; others are added. Unlisted medicines remain unchanged.') }}</p>
+            <form method="post" action="{{ url_for('pharmacy_csv',pid=shop.id) }}" enctype="multipart/form-data">
+              <input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}">
+              <input type="file" name="csv_file" accept=".csv,text/csv" required>
+              <div class="ph-actions"><button type="submit">{{ t('Import CSV to this shop') }}</button><a href="{{ url_for('pharmacy_csv_template') }}" style="background:#3579a5">{{ t('Download CSV template') }}</a></div>
+            </form>
+          </details>
+          <details><summary>{{ t('View / remove individual medicines (') }}{{ stock_rows|length }})</summary>
+            <div class="ph-scroll"><table class="ph-stock-table"><thead><tr><th>{{ t('Medicine') }}</th><th>{{ t('Stock') }}</th><th>{{ t('Action') }}</th></tr></thead><tbody>
+            {% for m in stock_rows|sort(attribute='name') %}<tr><td>{{ m.name }}</td><td>{{ m.stock }}</td><td><form method="post" action="{{ url_for('pharmacy_stock_delete',mid=m.id) }}" onsubmit="return confirm('Remove this medicine from this pharmacy?')"><input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}"><input type="hidden" name="confirm" value="yes"><button type="submit" style="border:0;background:transparent;color:#b33442;cursor:pointer">{{ t('Remove') }}</button></form></td></tr>
+            {% else %}<tr><td colspan="3">{{ t('No medicines yet.') }}</td></tr>{% endfor %}
+            </tbody></table></div>
+          </details>
+          <details><summary style="color:#b33442">{{ t('Delete this pharmacy') }}</summary>
+            <p class="ph-small">{{ t('This permanently deletes the shop and all its medicine stock. Type its exact name to confirm.') }}</p>
+            <form method="post" action="{{ url_for('pharmacy_delete',pid=shop.id) }}" onsubmit="return confirm('Permanently delete this pharmacy and its inventory?')">
+              <input type="hidden" name="csrf_token" value="{{ pharmacy_csrf }}"><div class="ph-grid"><label>{{ t('Confirm exact pharmacy name') }}<input name="confirm_name" required autocomplete="off"></label></div>
+              <div class="ph-actions"><button class="danger" type="submit">{{ t('Delete pharmacy and stock') }}</button></div>
+            </form>
+          </details>
+        </div>
+        {% else %}<p>{{ t('No pharmacies yet. Add one above.') }}</p>{% endfor %}
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section id="languages" class="admin-panel">
+        <h2 class="admin-panel-title"><i class="bi bi-translate"></i> {{ t('Manage Languages') }}</h2>
+        <p style="color:#64748b;font-size:13px">{{ t('Choose which languages Patients, Doctors, Health Workers and public visitors can select. Admin remains in English.') }}</p>
+        <form method="post" action="{{ url_for('update_languages') }}">
+            <input type="hidden" name="csrf_token" value="{{ language_csrf }}">
+            <div class="admin-info-grid">
+                <div class="admin-info-card">
+                    <div class="admin-info-icon"><i class="bi bi-translate"></i></div>
+                    <div class="flex-grow-1"><strong>{{ t('English') }}</strong><p>{{ t('Default language, always available') }}</p></div>
+                    <span class="badge bg-success">{{ t('Always ON') }}</span>
+                </div>
+                {% for language in configurable_languages %}
+                <div class="admin-info-card">
+                    <div class="admin-info-icon"><i class="bi bi-translate"></i></div>
+                    <div class="flex-grow-1"><strong>{{ language.name }}</strong><p>{{ language.code }} {{ t('language option') }}</p></div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" name="enabled_languages" value="{{ language.code }}"
+                               id="enable{{ language.code }}" {% if language.enabled %}checked{% endif %}>
+                        <label class="form-check-label" for="enable{{ language.code }}">{{ t('Enabled') }}</label>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="admin-button mt-3" style="max-width:220px">{{ t('Save Languages') }}</button>
+        </form>
+        <div class="admin-create">
+            <h3><i class="bi bi-plus-circle"></i> {{ t('Add Language') }}</h3>
+            <p class="frontend-note">{{ t('Adding a language makes it available to enable. Full interface translations must be supplied separately; otherwise English text is shown.') }}</p>
+            <form method="post" action="{{ url_for('add_language') }}">
+                <input type="hidden" name="csrf_token" value="{{ language_csrf }}">
+                <div class="pharmacy-form">
+                    <div class="admin-field"><label for="newLanguageName">{{ t('Language name') }}</label><input class="admin-input" id="newLanguageName" name="name" placeholder="{{ t('e.g. Gujarati') }}" required maxlength="40"></div>
+                    <div class="admin-field"><label for="newLanguageCode">{{ t('Language code') }}</label><input class="admin-input" id="newLanguageCode" name="code" placeholder="{{ t('e.g. Gujarati') }}" pattern="[A-Za-z][A-Za-z0-9_-]{1,11}" required maxlength="12"></div>
+                    <div class="admin-field admin-field-full"><button type="submit" class="admin-button" style="max-width:220px">{{ t('Add Language') }}</button></div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+
+    document.querySelectorAll('[data-expand]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            const panel = document.getElementById(button.dataset.expand);
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            panel.hidden = expanded;
+            button.setAttribute('aria-expanded', String(!expanded));
+            button.querySelector('.expand-hint').innerHTML = expanded
+                ? 'View details <i class="bi bi-chevron-down"></i>'
+                : 'Hide details <i class="bi bi-chevron-up"></i>';
+        });
+    });
+
+    const mapElement = document.getElementById('pharmacyMap');
+    if (mapElement && typeof L !== 'undefined') {
+        const map = L.map('pharmacyMap').setView([20.990, 74.314], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        let marker = null;
+        const latInput = document.getElementById('pharmacyLat');
+        const lngInput = document.getElementById('pharmacyLng');
+        const status = document.getElementById('locationStatus');
+        function setLocation(lat, lng) {
+            latInput.value = Number(lat).toFixed(6);
+            lngInput.value = Number(lng).toFixed(6);
+            if (marker) marker.setLatLng([lat,lng]);
+            else marker = L.marker([lat,lng], {draggable:true}).addTo(map);
+            marker.off('dragend').on('dragend', function() {
+                const pos = marker.getLatLng(); setLocation(pos.lat,pos.lng);
+            });
+            map.setView([lat,lng], Math.max(map.getZoom(),15));
+            status.textContent = 'Location selected: ' + latInput.value + ', ' + lngInput.value;
+        }
+        map.on('click', function(e) {setLocation(e.latlng.lat,e.latlng.lng);});
+        document.getElementById('searchPharmacyLocation').addEventListener('click', async function() {
+            const query = document.getElementById('pharmacyLocationSearch').value.trim()
+                || [document.getElementById('pharmacyAddress').value,document.getElementById('pharmacyVillage').value,'India'].filter(Boolean).join(', ');
+            if (!query) {status.textContent = 'Enter an address or village first.';return;}
+            status.textContent = 'Searching location...';
+            try {
+                const response = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query), {headers:{'Accept':'application/json'}});
+                if (!response.ok) throw new Error('Search unavailable');
+                const results = await response.json();
+                if (!results.length) {status.textContent = 'Location not found. Try a nearby town or click the map.';return;}
+                setLocation(Number(results[0].lat),Number(results[0].lon));
+                status.textContent = 'Found: ' + results[0].display_name + '. Adjust the pin if needed.';
+            } catch (error) {status.textContent = 'Search unavailable. Select the location manually on the map.';}
+        });
+        document.getElementById('useCurrentLocation').addEventListener('click', function() {
+            if (!navigator.geolocation) {status.textContent='Location access is unavailable. Click the map instead.';return;}
+            status.textContent='Requesting device location...';
+            navigator.geolocation.getCurrentPosition(function(pos) {
+                setLocation(pos.coords.latitude,pos.coords.longitude);
+            },function() {status.textContent='Location permission denied or unavailable. Click the map instead.';});
+        });
+        document.getElementById('pharmacyLocationSearch').addEventListener('keydown',function(event) {
+            if(event.key==='Enter') {event.preventDefault();document.getElementById('searchPharmacyLocation').click();}
+        });
+    }
+
+    document.querySelectorAll('.staff-preview-form').forEach(function(form) {
+        form.addEventListener('submit', function() {
+            var status = form.parentElement.querySelector('.staff-form-feedback');
+            if (status) status.textContent = 'Saving account, please wait...';
+            var button = form.querySelector('button[type=submit]');
+            if (button) { button.disabled = true; button.style.opacity = '.7'; }
+        });
+    });
+
+    /* USER SEARCH */
+
+    const search =
+        document.getElementById('adminUserSearch');
+
+    if (search) {
+
+        search.addEventListener('input', function () {
+
+            const query =
+                this.value.toLowerCase().trim();
+
+            document
+                .querySelectorAll('.admin-user-row')
+                .forEach(function (row) {
+
+                    const data =
+                        (row.dataset.search || '')
+                            .toLowerCase();
+
+                    row.style.display =
+                        data.includes(query)
+                            ? 'table-row'
+                            : 'none';
+
+                });
+
+        });
+
+    }
+
+
+    /* SMOOTH NAVIGATION */
+
+    document
+        .querySelectorAll('.admin-nav a[href^="#"]')
+        .forEach(function (link) {
+
+            link.addEventListener('click', function (event) {
+
+                const target =
+                    document.querySelector(
+                        this.getAttribute('href')
+                    );
+
+                if (target) {
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                }
+
+            });
+
+        });
+
+});
+</script>
+{% endblock %}

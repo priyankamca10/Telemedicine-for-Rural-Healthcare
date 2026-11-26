@@ -1,0 +1,487 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ t('My Health Records | Nabha Telemedicine') }}{% endblock %}
+
+{% block head %}
+<style>
+/* MY HEALTH RECORDS */
+.health-records-page {
+    width: 100%;
+}
+
+/* PAGE HEADER */
+.records-page-header {
+    margin-bottom: 20px;
+}
+
+.records-page-header h1 {
+    margin: 0 0 5px;
+    color: #172f43;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.records-page-header p {
+    margin: 0;
+    color: #7b8b96;
+    font-size: 12px;
+}
+
+/* RECORDS CARD */
+.records-card {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #d9e3e9;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(31,72,100,.06);
+}
+
+.records-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.records-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.records-table thead {
+    background: linear-gradient(180deg, #f1f3f5, #eceff1);
+}
+
+.records-table th {
+    padding: 14px;
+    text-align: left;
+    border-right: 1px solid #dce2e6;
+    border-bottom: 1px solid #d6dde1;
+    color: #243844;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.records-table th:last-child,
+.records-table td:last-child {
+    border-right: 0;
+}
+
+.records-table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    border-right: 1px solid #e1e6e9;
+    border-bottom: 1px solid #e1e6e9;
+    color: #354c5a;
+    font-size: 12px;
+}
+
+.records-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.records-table tbody tr {
+    transition: background .15s;
+}
+
+.records-table tbody tr:hover {
+    background: #fbfdfe;
+}
+
+/* DATE */
+.record-date {
+    white-space: nowrap;
+    color: #354b58;
+    font-weight: 600;
+}
+
+/* DOCTOR */
+.record-doctor {
+    min-width: 140px;
+}
+
+.record-doctor-name {
+    display: block;
+    color: #293f4d;
+    font-weight: 700;
+}
+
+.record-doctor-sub {
+    display: block;
+    margin-top: 2px;
+    color: #8a979f;
+    font-size: 9px;
+}
+
+/* PROBLEM */
+.record-problem {
+    min-width: 150px;
+    color: #405865;
+}
+
+/* STATUS */
+.record-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.record-status.completed {
+    border: 1px solid #a6dec0;
+    background: #edf9f2;
+    color: #178951;
+}
+
+.record-status.cancelled {
+    border: 1px solid #efb5bc;
+    background: #fff1f3;
+    color: #c93f50;
+}
+
+.record-status.other {
+    border: 1px solid #ecd18c;
+    background: #fff8e7;
+    color: #a97917;
+}
+
+/* ACTION BUTTONS */
+.record-actions {
+    min-width: 175px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.record-button {
+    min-width: 76px;
+    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 700;
+    transition: background .15s, border-color .15s,
+                color .15s, transform .15s;
+}
+
+.record-button:hover {
+    transform: translateY(-1px);
+}
+
+.record-view {
+    border: 1px solid #8ab8d8;
+    background: #f5fbff;
+    color: #1871ae;
+}
+
+.record-view:hover {
+    border-color: #167cc0;
+    background: #edf8ff;
+    color: #12679f;
+}
+
+.record-download {
+    border: 1px solid #8ab8d8;
+    background: #ffffff;
+    color: #1871ae;
+}
+
+.record-download:hover {
+    border-color: #167cc0;
+    background: #f3faff;
+    color: #12679f;
+}
+
+.record-feedback {
+    border: 1px solid #e3c46c;
+    background: #fffaf0;
+    color: #9c7413;
+}
+
+.record-feedback:hover {
+    background: #fff6df;
+    color: #85610c;
+}
+
+.no-prescription {
+    color: #a0abb1;
+    font-size: 10px;
+}
+
+/* EMPTY RECORDS */
+.records-empty {
+    padding: 45px 20px !important;
+    text-align: center;
+    color: #89979f !important;
+}
+
+.records-empty i {
+    display: block;
+    margin-bottom: 10px;
+    color: #aebac0;
+    font-size: 34px;
+}
+
+.records-empty strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #61747f;
+    font-size: 13px;
+}
+
+.records-empty span {
+    font-size: 10px;
+}
+
+/* OFFLINE ACCESS */
+.records-offline-bar {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.offline-save-button {
+    min-height: 43px;
+    padding: 9px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #75b9e2;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #e9f7ff, #d8effd);
+    color: #126ca7;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .15s;
+}
+
+.offline-save-button:hover {
+    border-color: #3d9bd4;
+    background: #dff3ff;
+    color: #0e639b;
+}
+
+.offline-save-button i {
+    font-size: 15px;
+}
+
+.offline-message {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #788993;
+    font-size: 10px;
+}
+
+.offline-message i {
+    color: #637986;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .records-page-header h1 {
+        font-size: 24px;
+    }
+
+    .records-table {
+        min-width: 800px;
+    }
+}
+
+@media (max-width: 650px) {
+    .records-page-header h1 {
+        font-size: 21px;
+    }
+
+    .records-offline-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .offline-save-button {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="health-records-page">
+
+    <!-- PAGE HEADER -->
+    <header class="records-page-header">
+        <h1>{{ t('My Health Records') }}</h1>
+        <p>
+            {{ t('View your consultations and prescriptions') }}
+        </p>
+    </header>
+
+    <!-- HEALTH RECORD TABLE -->
+    <section class="records-card">
+        <div class="records-table-wrapper">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>{{ t('Date') }}</th>
+                        <th>{{ t('Doctor') }}</th>
+                        <th>{{ t('Problem') }}</th>
+                        <th>{{ t('Status') }}</th>
+                        <th>{{ t('Prescription') }}</th>
+                        <th>{{ t('Actions') }}</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+
+                        <!-- DATE -->
+                        <td class="record-date">
+                            {{ a.when }}
+                        </td>
+
+                        <!-- DOCTOR -->
+                        <td class="record-doctor">
+                            <span class="record-doctor-name">
+                                {{ t('Doctor #') }}{{ a.doctor_id }}
+                            </span>
+                            <span class="record-doctor-sub">
+                                {{ t('Consultation') }}
+                            </span>
+                        </td>
+
+                        <!-- PROBLEM -->
+                        <td class="record-problem">
+                            {{ a.reason }}
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+                            {% if a.status == 'Completed' %}
+                            <span class="record-status completed">
+                                <i class="bi bi-check-circle-fill"></i>
+                                {{ t('Completed') }}
+                            </span>
+
+                            {% elif a.status == 'Cancelled' %}
+                            <span class="record-status cancelled">
+                                <i class="bi bi-x-circle-fill"></i>
+                                {{ t('Cancelled') }}
+                            </span>
+
+                            {% else %}
+                            <span class="record-status other">
+                                <i class="bi bi-clock-fill"></i>
+                                {{ a.status }}
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- PRESCRIPTION -->
+                        <td>
+                            {% if a.prescription != '[]' %}
+                            <a
+                                class="record-button record-view"
+                                href="{{ url_for('prescription_view', aid=a.id) }}"
+                            >
+                                <i class="bi bi-eye"></i>
+                                {{ t('View') }}
+                            </a>
+                            {% else %}
+                            <span class="no-prescription">
+                                {{ t('Not available') }}
+                            </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td>
+                            <div class="record-actions">
+
+                                {% if a.prescription != '[]' %}
+                                <a
+                                    class="record-button record-download"
+                                    href="{{ url_for('prescription_pdf', aid=a.id) }}"
+                                >
+                                    <i class="bi bi-download"></i>
+                                    {{ t('Download') }}
+                                </a>
+                                {% else %}
+                                <a
+                                    class="record-button record-view"
+                                    href="{{ url_for('consult', aid=a.id) }}"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                    {{ t('View') }}
+                                </a>
+                                {% endif %}
+
+                                {% if a.status == 'Completed' %}
+                                <a
+                                    class="record-button record-feedback"
+                                    href="{{ url_for('feedback', aid=a.id) }}"
+                                >
+                                    <i class="bi bi-star"></i>
+                                    {{ t('Feedback') }}
+                                </a>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="records-empty">
+                            <i class="bi bi-file-earmark-medical"></i>
+                            <strong>{{ t('No health records yet') }}</strong>
+                            <span>
+                                {{ t('Your completed consultations and\n                                prescriptions will appear here.') }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- OFFLINE ACCESS -->
+    <div class="records-offline-bar">
+        <a
+            href="{{ url_for('offline_records') }}"
+            class="offline-save-button"
+        >
+            <i class="bi bi-save2"></i>
+            {{ t('Save for Offline Access') }}
+        </a>
+
+        <div class="offline-message">
+            <i class="bi bi-arrow-left"></i>
+            <span>
+                {{ t('Selected records will be available offline.') }}
+            </span>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

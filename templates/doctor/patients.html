@@ -1,0 +1,449 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Patient Records | Nabha Telemedicine') }}
+{% endblock %}
+
+{% block head %}
+<style>
+    body:has(.patient-records-page) {
+        background: #f5f7fb;
+    }
+
+    .patient-records-page {
+        min-height: 100vh;
+        padding: 30px 32px 60px;
+        background:
+            radial-gradient(circle at 94% 5%, rgba(255, 220, 232, .42), transparent 25%),
+            linear-gradient(180deg, #fafbfe 0%, #f4f7fa 100%);
+    }
+
+    .patient-records-container {
+        width: 100%;
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .records-header {
+        margin-bottom: 23px;
+    }
+
+    .records-header h1 {
+        margin: 0;
+        color: #b34472;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .records-header p {
+        margin: 6px 0 0;
+        color: #75838c;
+        font-size: 13px;
+    }
+
+    .records-panel {
+        padding: 23px;
+        border: 1px solid #dce2e8;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(40, 55, 75, .06);
+    }
+
+    .records-top {
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .records-title {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #344955;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .records-title i {
+        color: #b34472;
+    }
+
+    .records-search {
+        position: relative;
+        width: 280px;
+        max-width: 100%;
+    }
+
+    .records-search i {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        color: #87949c;
+        transform: translateY(-50%);
+    }
+
+    .records-search input {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px 8px 38px;
+        border: 1px solid #d0dae1;
+        border-radius: 6px;
+        outline: none;
+        background: #fafcfd;
+        color: #40535e;
+        font-size: 12px;
+    }
+
+    .records-search input:focus {
+        border-color: #c07997;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(179, 68, 114, .08);
+    }
+
+    .records-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .records-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .records-table th {
+        padding: 11px 12px;
+        border-bottom: 1px solid #dce4e9;
+        background: #f7f8fa;
+        color: #64737c;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .records-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e9eef1;
+        color: #40535e;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .records-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .records-table tbody tr:hover {
+        background: #fdfafb;
+    }
+
+    .patient-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .patient-avatar {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #f6e6ed;
+        color: #ad416e;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .patient-info strong {
+        display: block;
+        color: #354a56;
+        font-size: 12px;
+    }
+
+    .patient-info small {
+        display: block;
+        margin-top: 2px;
+        color: #849099;
+        font-size: 10px;
+    }
+
+    .concern-badge {
+        padding: 5px 10px;
+        display: inline-flex;
+        border-radius: 20px;
+        background: #fff0f5;
+        color: #a94670;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .view-record-btn {
+        padding: 6px 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid #9bc9e7;
+        border-radius: 5px;
+        background: #fff;
+        color: #1875b6;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .view-record-btn:hover {
+        background: #edf7fd;
+        color: #1266a0;
+    }
+
+    .preview-btn {
+        cursor: default;
+    }
+
+    .records-empty {
+        padding: 35px 15px !important;
+        color: #87949c !important;
+        text-align: center;
+    }
+
+    .records-empty i {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 28px;
+        color: #aab4ba;
+    }
+
+    .back-dashboard {
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    .back-dashboard a {
+        color: #6d7981;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .back-dashboard a:hover {
+        color: #a63e69;
+    }
+
+    @media (max-width: 700px) {
+        .patient-records-page {
+            padding: 22px 14px 45px;
+        }
+
+        .records-header h1 {
+            font-size: 23px;
+        }
+
+        .records-panel {
+            padding: 18px 14px;
+        }
+
+        .records-top {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .records-search {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="patient-records-page">
+
+    <div class="patient-records-container">
+
+        <div class="records-header">
+
+            <h1>{{ t('Patient Records') }}</h1>
+
+            <p>
+                {{ t('Patients seen through your Nabha consultations') }}
+            </p>
+
+        </div>
+
+
+        <div class="records-panel">
+
+            <div class="records-top">
+
+                <h2 class="records-title">
+                    <i class="bi bi-folder2-open"></i>
+                    {{ t('Patient Records') }}
+                </h2>
+
+
+                <div class="records-search">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        id="patientRecordSearch"
+                        type="text"
+                        placeholder="{{ t('Search patient, village or concern') }}"
+                        aria-label="{{ t('Search patient records') }}"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="records-table-wrapper">
+
+                <table class="records-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>{{ t('Patient') }}</th>
+                            <th>{{ t('Village') }}</th>
+                            <th>{{ t('Phone') }}</th>
+                            <th>{{ t('Last Concern') }}</th>
+                            <th>{{ t('Action') }}</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for p, a in patients %}
+
+                        <tr
+                            class="patient-record-row"
+                            data-search="{{ p.name }} {{ p.village }} {{ p.phone }} {{ a.reason }}"
+                        >
+
+                            <td>
+
+                                <div class="patient-info">
+
+                                    <div class="patient-avatar">
+                                        {{ p.name[:1] }}
+                                    </div>
+
+                                    <div>
+                                        <strong>{{ p.name }}</strong>
+                                        <small>{{ t('Patient') }}</small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                {{ p.village }}
+                            </td>
+
+
+                            <td>
+                                {{ p.phone }}
+                            </td>
+
+
+                            <td>
+
+                                <span class="concern-badge">
+                                    {{ a.reason }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('consult', aid=a.id) }}"
+                                    class="view-record-btn"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                    {{ t('View') }}
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr><td colspan="5" class="records-empty"><i class="bi bi-folder-x"></i>{{ t('No patient records are available yet.') }}</td></tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('doctor_dashboard') }}">
+                <i class="bi bi-arrow-left"></i>
+                {{ t('Back to Doctor Dashboard') }}
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const search =
+            document.getElementById('patientRecordSearch');
+
+        if (!search) {
+            return;
+        }
+
+        search.addEventListener('input', function () {
+
+            const query =
+                this.value.toLowerCase().trim();
+
+            document
+                .querySelectorAll('.patient-record-row')
+                .forEach(function (row) {
+
+                    const data =
+                        (row.dataset.search || '')
+                            .toLowerCase();
+
+                    row.style.display =
+                        data.includes(query)
+                            ? 'table-row'
+                            : 'none';
+
+                });
+
+        });
+
+    });
+</script>
+{% endblock %}

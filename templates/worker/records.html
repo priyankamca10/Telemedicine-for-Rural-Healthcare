@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('ASHA Patient Records | Nabha') }}{% endblock %}
+{% block head %}<style>
+.worker-records{max-width:1000px;margin:35px auto;padding:0 18px 60px}.worker-records .rec-card{background:white;border:1px solid #dbe3ee;border-radius:12px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px #1d365010}.worker-records h1{font-size:26px;color:#6151a8;font-weight:800}.worker-records h2{font-size:17px;font-weight:750;margin-bottom:15px}.worker-records .details{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.worker-records .details div{background:#f6f8fb;border-radius:7px;padding:12px}.worker-records .details strong{display:block;color:#52627a;font-size:12px;margin-bottom:4px}.worker-records .meds{overflow-x:auto}.worker-records table{width:100%;border-collapse:collapse}.worker-records td,.worker-records th{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left}.worker-records .rec-btn{display:inline-block;background:#087ad1;color:white;border-radius:7px;padding:9px 14px;text-decoration:none;margin:5px 7px 5px 0}
+</style>{% endblock %}
+{% block content %}<div class="worker-records">
+<h1>{{ t('Patient Consultation Records') }}</h1><p>{{ t('Health Worker / ASHA-assisted care') }}</p>
+<div class="rec-card"><h2>{{ t('Patient & Appointment') }}</h2><div class="details">
+<div><strong>{{ t('Patient') }}</strong>{{ patient.name }}</div><div><strong>{{ t('Village') }}</strong>{{ patient.village }}</div>
+<div><strong>{{ t('Doctor') }}</strong>{{ doctor.name if doctor else 'Not available' }}</div>
+<div><strong>{{ t('Date & Time') }}</strong>{{ (appointment.when or '')|replace('T',' at ') }}</div>
+<div><strong>{{ t('Mode') }}</strong>{{ appointment.mode }}</div><div><strong>{{ t('Status') }}</strong>{{ appointment.status }}</div>
+<div><strong>{{ t('Reason') }}</strong>{{ appointment.reason or 'Not specified' }}</div></div></div>
+<div class="rec-card"><h2>{{ t('Latest Recorded Vitals') }}</h2>{% if vitals %}<div class="details">
+<div><strong>{{ t('Temperature') }}</strong>{{ vitals.temperature }}</div><div><strong>{{ t('Blood Pressure') }}</strong>{{ vitals.bp }}</div>
+<div><strong>{{ t('SpO₂') }}</strong>{{ vitals.spo2 }}</div><div><strong>{{ t('Pulse') }}</strong>{{ vitals.pulse }}</div>
+<div><strong>{{ t('Notes') }}</strong>{{ vitals.note or 'None' }}</div></div>{% else %}<p>{{ t('No vitals recorded.') }}</p>{% endif %}</div>
+<div class="rec-card"><h2>{{ t("Doctor's Consultation Notes") }}</h2><div class="details">
+<div><strong>{{ t('Diagnosis') }}</strong>{{ appointment.diagnosis or 'Not yet provided' }}</div>
+<div><strong>{{ t('Advice') }}</strong>{{ appointment.advice or 'Not yet provided' }}</div>
+<div><strong>{{ t('Follow-up') }}</strong>{{ appointment.followup or 'Not specified' }}</div>
+<div><strong>{{ t('Consultation Notes') }}</strong>{{ appointment.notes or 'None' }}</div></div></div>
+<div class="rec-card"><h2>{{ t('Prescribed Medicines') }}</h2>{% if medicines %}<div class="meds"><table><thead><tr><th>{{ t('Medicine') }}</th><th>{{ t('Strength') }}</th><th>{{ t('Dose') }}</th><th>{{ t('Timing') }}</th><th>{{ t('Duration') }}</th><th>{{ t('Instructions') }}</th></tr></thead><tbody>
+{% for m in medicines %}<tr><td>{{ m.get('name','') }}</td><td>{{ m.get('strength','') }}</td><td>{{ m.get('dosage','') }}</td><td>{{ m.get('timing','') }}</td><td>{{ m.get('duration','') }}</td><td>{{ m.get('instructions','') }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>{{ t('No prescription medicines recorded yet.') }}</p>{% endif %}
+{% if appointment.status == 'Completed' %}<a class="rec-btn" href="{{ url_for('prescription_pdf', aid=appointment.id) }}">{{ t('Download Prescription PDF') }}</a>{% endif %}</div>
+<a class="rec-btn" href="{{ url_for('worker_dashboard') }}#assigned">{{ t('Back to Assigned Patients') }}</a>
+</div>{% endblock %}

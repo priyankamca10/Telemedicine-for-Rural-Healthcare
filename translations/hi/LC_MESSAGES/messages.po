@@ -1,0 +1,2461 @@
+# Hindi translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-29 15:46+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hi\n"
+"Language-Team: hi <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Login"
+msgstr "लॉग इन"
+
+msgid "Log In"
+msgstr "लॉग इन करें"
+
+msgid "Register"
+msgstr "पंजीकरण करें"
+
+msgid "Sign Up"
+msgstr "खाता बनाएँ"
+
+msgid "Logout"
+msgstr "लॉग आउट"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Save Changes"
+msgstr "बदलाव सहेजें"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Submit"
+msgstr "जमा करें"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Search Patient"
+msgstr "रोगी खोजें"
+
+msgid "Search Medicines"
+msgstr "दवाइयाँ खोजें"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "Continue"
+msgstr "जारी रखें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Confirm"
+msgstr "पुष्टि करें"
+
+msgid "View"
+msgstr "देखें"
+
+msgid "View Details"
+msgstr "विवरण देखें"
+
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+msgid "Print"
+msgstr "प्रिंट करें"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Full Name"
+msgstr "पूरा नाम"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Email Address"
+msgstr "ईमेल पता"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Confirm Password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+msgid "Phone"
+msgstr "फ़ोन"
+
+msgid "Phone Number"
+msgstr "फ़ोन नंबर"
+
+msgid "Mobile Number"
+msgstr "मोबाइल नंबर"
+
+msgid "Village"
+msgstr "गाँव"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Preferred Language"
+msgstr "पसंदीदा भाषा"
+
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+msgid "Hindi"
+msgstr "हिंदी"
+
+msgid "Marathi"
+msgstr "मराठी"
+
+msgid "Patient"
+msgstr "मरीज़"
+
+msgid "Patients"
+msgstr "मरीज़"
+
+msgid "Doctor"
+msgstr "डॉक्टर"
+
+msgid "Doctors"
+msgstr "डॉक्टर"
+
+msgid "Health Worker"
+msgstr "स्वास्थ्य कार्यकर्ता"
+
+msgid "Health Workers"
+msgstr "स्वास्थ्य कार्यकर्ता"
+
+msgid "Admin"
+msgstr "प्रशासक"
+
+msgid "Consult Doctor"
+msgstr "डॉक्टर से सलाह लें"
+
+msgid "Check Symptoms"
+msgstr "लक्षण जाँचें"
+
+msgid "Find Medicines"
+msgstr "दवाइयाँ खोजें"
+
+msgid "My Appointments"
+msgstr "मेरी अपॉइंटमेंट"
+
+msgid "My Health Records"
+msgstr "मेरे स्वास्थ्य रिकॉर्ड"
+
+msgid "Contact Health Worker"
+msgstr "स्वास्थ्य कार्यकर्ता से संपर्क करें"
+
+msgid "Appointments"
+msgstr "अपॉइंटमेंट"
+
+msgid "Appointment"
+msgstr "अपॉइंटमेंट"
+
+msgid "Book Appointment"
+msgstr "अपॉइंटमेंट बुक करें"
+
+msgid "Book Now"
+msgstr "अभी बुक करें"
+
+msgid "Book"
+msgstr "बुक करें"
+
+msgid "Booking"
+msgstr "बुकिंग"
+
+msgid "Appointment Details"
+msgstr "अपॉइंटमेंट का विवरण"
+
+msgid "Appointment Confirmation"
+msgstr "अपॉइंटमेंट की पुष्टि"
+
+msgid "Today's Appointments"
+msgstr "आज की अपॉइंटमेंट"
+
+msgid "Upcoming Appointments"
+msgstr "आगामी अपॉइंटमेंट"
+
+msgid "Past Appointments"
+msgstr "पिछली अपॉइंटमेंट"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Time"
+msgstr "समय"
+
+msgid "Date & Time"
+msgstr "तारीख और समय"
+
+msgid "Select Date"
+msgstr "तारीख चुनें"
+
+msgid "Select Time"
+msgstr "समय चुनें"
+
+msgid "Select Doctor"
+msgstr "डॉक्टर चुनें"
+
+msgid "Select Patient"
+msgstr "मरीज़ चुनें"
+
+msgid "Select Slot"
+msgstr "समय चुनें"
+
+msgid "Available Slots"
+msgstr "उपलब्ध समय"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+msgid "Availability"
+msgstr "उपलब्धता"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Booked"
+msgstr "बुक किया गया"
+
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+msgid "Cancelled"
+msgstr "रद्द हुआ"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+msgid "Reason"
+msgstr "कारण"
+
+msgid "Reason for Consultation"
+msgstr "परामर्श का कारण"
+
+msgid "Consultation"
+msgstr "परामर्श"
+
+msgid "Consultation Mode"
+msgstr "परामर्श का माध्यम"
+
+msgid "Video"
+msgstr "वीडियो"
+
+msgid "Audio"
+msgstr "ऑडियो"
+
+msgid "Chat"
+msgstr "चैट"
+
+msgid "Join Consultation"
+msgstr "परामर्श में शामिल हों"
+
+msgid "Start Consultation"
+msgstr "परामर्श शुरू करें"
+
+msgid "End Consultation"
+msgstr "परामर्श समाप्त करें"
+
+msgid "Message"
+msgstr "संदेश"
+
+msgid "Send"
+msgstr "भेजें"
+
+msgid "Send Message"
+msgstr "संदेश भेजें"
+
+msgid "Type a message"
+msgstr "संदेश लिखें"
+
+msgid "Symptoms"
+msgstr "लक्षण"
+
+msgid "Symptom Checker"
+msgstr "लक्षण जाँच"
+
+msgid "Select Symptoms"
+msgstr "लक्षण चुनें"
+
+msgid "Other Symptoms"
+msgstr "अन्य लक्षण"
+
+msgid "Temperature"
+msgstr "तापमान"
+
+msgid "Fever"
+msgstr "बुखार"
+
+msgid "Cough"
+msgstr "खाँसी"
+
+msgid "Headache"
+msgstr "सिरदर्द"
+
+msgid "Fatigue"
+msgstr "थकान"
+
+msgid "Nausea"
+msgstr "मतली"
+
+msgid "Vomiting"
+msgstr "उल्टी"
+
+msgid "Diarrhea"
+msgstr "दस्त"
+
+msgid "Chest pain"
+msgstr "सीने में दर्द"
+
+msgid "Breathing difficulty"
+msgstr "साँस लेने में कठिनाई"
+
+msgid "Emergency"
+msgstr "आपातकाल"
+
+msgid "EMERGENCY"
+msgstr "आपातकाल"
+
+msgid "HIGH"
+msgstr "उच्च"
+
+msgid "MODERATE"
+msgstr "मध्यम"
+
+msgid "LOW"
+msgstr "कम"
+
+msgid "Low"
+msgstr "कम"
+
+msgid "High"
+msgstr "उच्च"
+
+msgid "Moderate"
+msgstr "मध्यम"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Respiratory"
+msgstr "श्वसन संबंधी"
+
+msgid "Digestive"
+msgstr "पाचन संबंधी"
+
+msgid "Neurological"
+msgstr "तंत्रिका संबंधी"
+
+msgid "Skin"
+msgstr "त्वचा"
+
+msgid "Urinary"
+msgstr "मूत्र संबंधी"
+
+msgid "Medicines"
+msgstr "दवाइयाँ"
+
+msgid "Medicine"
+msgstr "दवा"
+
+msgid "Medicine Availability"
+msgstr "दवा उपलब्धता"
+
+msgid "Pharmacy"
+msgstr "दवा की दुकान"
+
+msgid "Pharmacies"
+msgstr "दवा की दुकानें"
+
+msgid "Stock"
+msgstr "स्टॉक"
+
+msgid "In Stock"
+msgstr "स्टॉक में"
+
+msgid "Out of Stock"
+msgstr "स्टॉक खत्म"
+
+msgid "Low Stock"
+msgstr "कम स्टॉक"
+
+msgid "Address"
+msgstr "पता"
+
+msgid "Location"
+msgstr "स्थान"
+
+msgid "Open Map"
+msgstr "नक्शा खोलें"
+
+msgid "Map"
+msgstr "नक्शा"
+
+msgid "Health Records"
+msgstr "स्वास्थ्य रिकॉर्ड"
+
+msgid "Medical Records"
+msgstr "चिकित्सा रिकॉर्ड"
+
+msgid "Patient Records"
+msgstr "रोगी रिकॉर्ड"
+
+msgid "Prescription"
+msgstr "दवा का पर्चा"
+
+msgid "Prescriptions"
+msgstr "दवा के पर्चे"
+
+msgid "Diagnosis"
+msgstr "निदान"
+
+msgid "Advice"
+msgstr "सलाह"
+
+msgid "Notes"
+msgstr "नोट्स"
+
+msgid "Follow-Up"
+msgstr "फॉलो-अप"
+
+msgid "Follow-up"
+msgstr "फॉलो-अप"
+
+msgid "Follow-Up Patients"
+msgstr "फॉलो-अप मरीज़"
+
+msgid "Record Vitals"
+msgstr "महत्वपूर्ण स्वास्थ्य माप दर्ज करें"
+
+msgid "Vitals"
+msgstr "स्वास्थ्य माप"
+
+msgid "Blood Pressure"
+msgstr "रक्तचाप"
+
+msgid "Pulse"
+msgstr "नाड़ी"
+
+msgid "Oxygen Level"
+msgstr "ऑक्सीजन स्तर"
+
+msgid "Register Patient"
+msgstr "मरीज़ पंजीकरण"
+
+msgid "Assigned Patients"
+msgstr "सौंपे गए मरीज़"
+
+msgid "Feedback"
+msgstr "प्रतिक्रिया"
+
+msgid "Rate Your Experience"
+msgstr "अपना अनुभव बताएँ"
+
+msgid "Rating"
+msgstr "रेटिंग"
+
+msgid "Comments"
+msgstr "टिप्पणियाँ"
+
+msgid "Thank You"
+msgstr "धन्यवाद"
+
+msgid "Welcome"
+msgstr "स्वागत है"
+
+msgid "Welcome Back"
+msgstr "वापसी पर स्वागत है"
+
+msgid "Hello"
+msgstr "नमस्ते"
+
+msgid "Good Morning"
+msgstr "सुप्रभात"
+
+msgid "Good Afternoon"
+msgstr "नमस्कार"
+
+msgid "Good Evening"
+msgstr "शुभ संध्या"
+
+msgid "Loading..."
+msgstr "लोड हो रहा है..."
+
+msgid "No records found"
+msgstr "कोई रिकॉर्ड नहीं मिला"
+
+msgid "No appointments found"
+msgstr "कोई अपॉइंटमेंट नहीं मिली"
+
+msgid "Please select"
+msgstr "कृपया चुनें"
+
+msgid "Forgot Password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Forgot Password"
+msgstr "पासवर्ड भूल गए"
+
+msgid "Reset Password"
+msgstr "पासवर्ड रीसेट करें"
+
+msgid "Security Question"
+msgstr "सुरक्षा प्रश्न"
+
+msgid "Security Answer"
+msgstr "सुरक्षा उत्तर"
+
+msgid "Your Answer"
+msgstr "आपका उत्तर"
+
+msgid "Create Account"
+msgstr "खाता बनाएँ"
+
+msgid "Already have an account?"
+msgstr "पहले से खाता है?"
+
+msgid "Don't have an account?"
+msgstr "खाता नहीं है?"
+
+msgid "New Password"
+msgstr "नया पासवर्ड"
+
+msgid "Verify"
+msgstr "सत्यापित करें"
+
+msgid "Verify Answer"
+msgstr "उत्तर सत्यापित करें"
+
+msgid "Save for Offline Access"
+msgstr "ऑफ़लाइन उपयोग के लिए सहेजें"
+
+msgid "Internet Status"
+msgstr "इंटरनेट स्थिति"
+
+msgid "Low-bandwidth mode"
+msgstr "कम इंटरनेट गति वाला मोड"
+
+msgid "General Physician"
+msgstr "सामान्य चिकित्सक"
+
+msgid "Internal Medicine"
+msgstr "आंतरिक चिकित्सा"
+
+msgid "Specialty"
+msgstr "विशेषज्ञता"
+
+msgid "Available Now"
+msgstr "अभी उपलब्ध"
+
+msgid "Not Available"
+msgstr "उपलब्ध नहीं"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Yes"
+msgstr "हाँ"
+
+msgid "No"
+msgstr "नहीं"
+
+msgid "Male"
+msgstr "पुरुष"
+
+msgid "Female"
+msgstr "महिला"
+
+msgid "Age"
+msgstr "उम्र"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Tomorrow"
+msgstr "कल"
+
+msgid "Yesterday"
+msgstr "कल"
+
+msgid "Please wait..."
+msgstr "कृपया प्रतीक्षा करें..."
+
+msgid "Back to Dashboard"
+msgstr "डैशबोर्ड पर वापस जाएँ"
+
+msgid "View Prescription"
+msgstr "दवा का पर्चा देखें"
+
+msgid "Download Prescription"
+msgstr "दवा का पर्चा डाउनलोड करें"
+
+msgid "Cancel Appointment"
+msgstr "अपॉइंटमेंट रद्द करें"
+
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "Update Profile"
+msgstr "प्रोफ़ाइल अपडेट करें"
+
+msgid "Manage Languages"
+msgstr "भाषाएँ प्रबंधित करें"
+
+msgid "Search by name"
+msgstr "नाम से खोजें"
+
+msgid "Search by village"
+msgstr "गाँव से खोजें"
+
+msgid "No data available"
+msgstr "कोई डेटा उपलब्ध नहीं"
+
+msgid "Account created. Please login."
+msgstr "खाता बन गया है। कृपया लॉग इन करें।"
+
+msgid "Invalid email or password."
+msgstr "गलत ईमेल या पासवर्ड।"
+
+msgid "Profile updated."
+msgstr "प्रोफ़ाइल अपडेट हो गई।"
+
+msgid "Appointment cancelled. The time slot is available again."
+msgstr "अपॉइंटमेंट रद्द कर दी गई। समय फिर उपलब्ध है।"
+
+msgid "Security question saved."
+msgstr "सुरक्षा प्रश्न सहेजा गया।"
+
+msgid "Password updated. Please log in."
+msgstr "पासवर्ड अपडेट हो गया। कृपया लॉग इन करें।"
+
+msgid "Thank you. Your feedback has been submitted."
+msgstr "धन्यवाद। आपकी प्रतिक्रिया भेज दी गई है।"
+
+msgid "Patient registered."
+msgstr "मरीज़ पंजीकृत हो गया।"
+
+msgid "Availability slot added successfully."
+msgstr "उपलब्ध समय जोड़ दिया गया।"
+
+msgid "Consultation completed and prescription saved."
+msgstr "परामर्श पूरा हुआ और दवा का पर्चा सहेजा गया।"
+
+msgid "Admin Dashboard"
+msgstr "प्रशासक डैशबोर्ड"
+
+msgid "AI-powered assistant"
+msgstr "एआई आधारित सहायक"
+
+msgid "Analyze Symptoms"
+msgstr "लक्षणों का विश्लेषण करें"
+
+msgid "Appointment Confirmed!"
+msgstr "अपॉइंटमेंट की पुष्टि हो गई!"
+
+msgid "Available Doctors"
+msgstr "उपलब्ध डॉक्टर"
+
+msgid "Available Date & Time"
+msgstr "उपलब्ध तारीख और समय"
+
+msgid "Back to Login"
+msgstr "लॉग इन पर वापस जाएँ"
+
+msgid "Back to Doctor Dashboard"
+msgstr "डॉक्टर डैशबोर्ड पर वापस जाएँ"
+
+msgid "Back to Patient Dashboard"
+msgstr "रोगी डैशबोर्ड पर वापस जाएँ"
+
+msgid "Back to Worker Dashboard"
+msgstr "कार्यकर्ता डैशबोर्ड पर वापस जाएँ"
+
+msgid "Back to Health Worker Dashboard"
+msgstr "स्वास्थ्य कार्यकर्ता डैशबोर्ड पर वापस जाएँ"
+
+msgid "Before food"
+msgstr "भोजन से पहले"
+
+msgid "After food"
+msgstr "भोजन के बाद"
+
+msgid "Book New Appointment"
+msgstr "नई अपॉइंटमेंट बुक करें"
+
+msgid "Book Follow-Up"
+msgstr "फॉलो-अप बुक करें"
+
+msgid "Camera"
+msgstr "कैमरा"
+
+msgid "Check My Symptoms"
+msgstr "मेरे लक्षण जाँचें"
+
+msgid "Check Symptoms Again"
+msgstr "लक्षण फिर जाँचें"
+
+msgid "Check Medicine Availability"
+msgstr "दवाओं की उपलब्धता जाँचें"
+
+msgid "Community Health Workers"
+msgstr "सामुदायिक स्वास्थ्य कार्यकर्ता"
+
+msgid "Completed Consultations"
+msgstr "पूर्ण हुए परामर्श"
+
+msgid "Confirm Appointment"
+msgstr "अपॉइंटमेंट की पुष्टि करें"
+
+msgid "Consult a Doctor"
+msgstr "डॉक्टर से सलाह लें"
+
+msgid "Consultation Details"
+msgstr "परामर्श विवरण"
+
+msgid "Consultation Feedback"
+msgstr "परामर्श प्रतिक्रिया"
+
+msgid "Consultation Notes"
+msgstr "परामर्श नोट्स"
+
+msgid "Consultation Status"
+msgstr "परामर्श की स्थिति"
+
+msgid "Consultation Type"
+msgstr "परामर्श का प्रकार"
+
+msgid "Create Patient Account"
+msgstr "रोगी खाता बनाएँ"
+
+msgid "Doctor Dashboard"
+msgstr "डॉक्टर डैशबोर्ड"
+
+msgid "Doctor Currently Unavailable"
+msgstr "डॉक्टर अभी उपलब्ध नहीं हैं"
+
+msgid "Doctor Unavailable"
+msgstr "डॉक्टर उपलब्ध नहीं"
+
+msgid "Doctor is accepting appointments"
+msgstr "डॉक्टर अपॉइंटमेंट ले रहे हैं"
+
+msgid "Doctor is currently unavailable"
+msgstr "डॉक्टर फिलहाल उपलब्ध नहीं हैं"
+
+msgid "Doctor unavailable"
+msgstr "डॉक्टर उपलब्ध नहीं"
+
+msgid "Doctor's Advice"
+msgstr "डॉक्टर की सलाह"
+
+msgid "Dosage"
+msgstr "खुराक"
+
+msgid "Dose"
+msgstr "खुराक"
+
+msgid "Duration"
+msgstr "अवधि"
+
+msgid "Emergency Warning Signs"
+msgstr "आपातकालीन चेतावनी संकेत"
+
+msgid "Enabled"
+msgstr "सक्रिय"
+
+msgid "Follow-up Date"
+msgstr "फॉलो-अप की तारीख"
+
+msgid "Medical History"
+msgstr "चिकित्सा इतिहास"
+
+msgid "Morning"
+msgstr "सुबह"
+
+msgid "Afternoon"
+msgstr "दोपहर"
+
+msgid "Evening"
+msgstr "शाम"
+
+msgid "Night"
+msgstr "रात"
+
+msgid "As needed"
+msgstr "आवश्यकतानुसार"
+
+msgid "As advised"
+msgstr "सलाह के अनुसार"
+
+msgid "Doctor Consultation"
+msgstr "डॉक्टर से परामर्श"
+
+msgid "Consultation Availability"
+msgstr "परामर्श की उपलब्धता"
+
+msgid "Doctor:"
+msgstr "डॉक्टर:"
+
+msgid "Appointment:"
+msgstr "अपॉइंटमेंट:"
+
+msgid "Action"
+msgstr "कार्रवाई"
+
+msgid "Actions"
+msgstr "कार्रवाइयाँ"
+
+msgid "Add Doctor"
+msgstr "डॉक्टर जोड़ें"
+
+msgid "Add Health Worker"
+msgstr "स्वास्थ्य कार्यकर्ता जोड़ें"
+
+msgid "Add Language"
+msgstr "भाषा जोड़ें"
+
+msgid "Add New Doctor"
+msgstr "नया डॉक्टर जोड़ें"
+
+msgid "Add New Health Worker"
+msgstr "नया स्वास्थ्य कार्यकर्ता जोड़ें"
+
+msgid "Add Availability Slot"
+msgstr "उपलब्ध समय जोड़ें"
+
+msgid "Add Available Slot"
+msgstr "उपलब्ध समय जोड़ें"
+
+msgid "Add new pharmacy"
+msgstr "नई दवा दुकान जोड़ें"
+
+msgid "Additional comments (optional)"
+msgstr "अतिरिक्त टिप्पणियाँ (वैकल्पिक)"
+
+msgid "Additional details"
+msgstr "अतिरिक्त विवरण"
+
+msgid "Advice & Follow-Up"
+msgstr "सलाह और फॉलो-अप"
+
+msgid "Advice / Instructions"
+msgstr "सलाह / निर्देश"
+
+msgid "Appointment ID"
+msgstr "अपॉइंटमेंट संख्या"
+
+msgid "Appointment confirmed"
+msgstr "अपॉइंटमेंट की पुष्टि हो गई"
+
+msgid "Assigned Patients & Appointments"
+msgstr "सौंपे गए रोगी और अपॉइंटमेंट"
+
+msgid "Audio Call"
+msgstr "ऑडियो कॉल"
+
+msgid "Audio Consultation"
+msgstr "ऑडियो परामर्श"
+
+msgid "Available Records"
+msgstr "उपलब्ध रिकॉर्ड"
+
+msgid "Body & Joints"
+msgstr "शरीर और जोड़"
+
+msgid "Cancelled Appointments"
+msgstr "रद्द अपॉइंटमेंट"
+
+msgid "Chat with"
+msgstr "इनसे चैट करें"
+
+msgid "Clinical Notes & Prescription"
+msgstr "चिकित्सकीय नोट्स और दवा का पर्चा"
+
+msgid "Common Symptoms"
+msgstr "सामान्य लक्षण"
+
+msgid "Consultations"
+msgstr "परामर्श"
+
+msgid "Consulting Doctor"
+msgstr "परामर्श देने वाले डॉक्टर"
+
+msgid "Diagnosis / Assessment"
+msgstr "निदान / मूल्यांकन"
+
+msgid "Diet, rest, precautions..."
+msgstr "आहार, आराम, सावधानियाँ..."
+
+msgid "Email (optional)"
+msgstr "ईमेल (वैकल्पिक)"
+
+msgid "Enter notes..."
+msgstr "नोट्स लिखें..."
+
+msgid "Enter diagnosis..."
+msgstr "निदान लिखें..."
+
+msgid "Enter exact medicine name"
+msgstr "दवा का सही नाम लिखें"
+
+msgid "Full Name *"
+msgstr "पूरा नाम *"
+
+msgid "Age *"
+msgstr "उम्र *"
+
+msgid "District *"
+msgstr "जिला *"
+
+msgid "Confirm Password *"
+msgstr "पासवर्ड की पुष्टि करें *"
+
+msgid "Email *"
+msgstr "ईमेल *"
+
+msgid "10-digit number"
+msgstr "10 अंकों का नंबर"
+
+msgid "Enter 10 digits"
+msgstr "10 अंक दर्ज करें"
+
+msgid "Enter a 10-digit Indian mobile number"
+msgstr "10 अंकों का भारतीय मोबाइल नंबर दर्ज करें"
+
+msgid "Enter a valid full name"
+msgstr "मान्य पूरा नाम दर्ज करें"
+
+msgid "Enter blood pressure as 120/60"
+msgstr "रक्तचाप 120/60 के रूप में दर्ज करें"
+
+msgid "1-2 days"
+msgstr "1–2 दिन"
+
+msgid "1-2 weeks"
+msgstr "1–2 सप्ताह"
+
+msgid "3-7 days"
+msgstr "3–7 दिन"
+
+msgid "3 times daily"
+msgstr "दिन में 3 बार"
+
+msgid "5 minutes before"
+msgstr "5 मिनट पहले"
+
+msgid "Are your symptoms changing?"
+msgstr "क्या आपके लक्षण बदल रहे हैं?"
+
+msgid "About the same"
+msgstr "लगभग पहले जैसे"
+
+msgid "Download PDF"
+msgstr "पीडीएफ डाउनलोड करें"
+
+msgid "Download Prescription PDF"
+msgstr "दवा का पर्चा पीडीएफ डाउनलोड करें"
+
+msgid "Download Prescription (PDF)"
+msgstr "दवा का पर्चा डाउनलोड करें (पीडीएफ)"
+
+msgid "Available 5 minutes before your scheduled appointment."
+msgstr "निर्धारित अपॉइंटमेंट से 5 मिनट पहले उपलब्ध।"
+
+msgid "Choose one question"
+msgstr "एक प्रश्न चुनें"
+
+msgid "Choose one question to recover your account later."
+msgstr "बाद में खाता वापस पाने के लिए एक प्रश्न चुनें।"
+
+msgid "Choose a doctor, their available slot and consultation method."
+msgstr "डॉक्टर, उपलब्ध समय और परामर्श का माध्यम चुनें।"
+
+msgid "Completed consultations will appear here."
+msgstr "पूर्ण हुए परामर्श यहाँ दिखेंगे।"
+
+msgid "Booked slots cannot be removed"
+msgstr "बुक किए गए समय नहीं हटाए जा सकते"
+
+msgid "Back to doctors"
+msgstr "डॉक्टरों की सूची पर वापस जाएँ"
+
+msgid "Back to dashboard"
+msgstr "डैशबोर्ड पर वापस जाएँ"
+
+msgid "Back to health records"
+msgstr "स्वास्थ्य रिकॉर्ड पर वापस जाएँ"
+
+msgid "Contact details coming soon"
+msgstr "संपर्क विवरण जल्द उपलब्ध होगा"
+
+msgid "Add observations or notes..."
+msgstr "अवलोकन या नोट्स जोड़ें..."
+
+msgid "Consultation completion overview"
+msgstr "परामर्श पूर्ण होने का सारांश"
+
+msgid "Check availability at"
+msgstr "यहाँ उपलब्धता जाँचें"
+
+msgid "Book Appointment with"
+msgstr "इनके साथ अपॉइंटमेंट बुक करें"
+
+msgid "Book video, audio or"
+msgstr "वीडियो, ऑडियो या"
+
+msgid "1 of 3"
+msgstr "3 में से 1"
+
+msgid "1 star"
+msgstr "1 सितारा"
+
+msgid "2 stars"
+msgstr "2 सितारे"
+
+msgid "3 stars"
+msgstr "3 सितारे"
+
+msgid "4 stars"
+msgstr "4 सितारे"
+
+msgid "5 stars"
+msgstr "5 सितारे"
+
+msgid ""
+"%\n"
+"                        • Pulse"
+msgstr ""
+"%\n"
+"                        • Pulse"
+
+msgid "(via ASHA Worker)"
+msgstr "आशा कार्यकर्ता के माध्यम से"
+
+msgid "+ Add Medicine"
+msgstr "+ दवा जोड़ें"
+
+msgid ""
+".\n"
+"                        Once booked, that slot will no longer be\n"
+"                        available to other patients."
+msgstr "। बुक होने के बाद यह समय दूसरे मरीजों को उपलब्ध नहीं होगा।"
+
+msgid ""
+".\n"
+"                    Only currently available appointment times are shown."
+msgstr "। केवल अभी उपलब्ध अपॉइंटमेंट समय दिखाए गए हैं।"
+
+msgid ". Matching medicines are updated; others are added. Unlisted medicines remain unchanged."
+msgstr ". मेल खाने वाली दवाएँ अपडेट होंगी; बाकी जोड़ी जाएँगी। सूची में न दी गई दवाएँ नहीं बदलेंगी।"
+
+msgid "APT-"
+msgstr "APT-"
+
+msgid "ASHA / Health Workers"
+msgstr "आशा / स्वास्थ्य कार्यकर्ता"
+
+msgid "ASHA Health Worker"
+msgstr "आशा स्वास्थ्य कार्यकर्ता"
+
+msgid "ASHA Patient Records | Nabha"
+msgstr "आशा मरीज रिकॉर्ड | नभा"
+
+msgid "ASHA worker"
+msgstr "आशा कार्यकर्ता"
+
+msgid "Add a date and time using the form."
+msgstr "फॉर्म से तारीख और समय जोड़ें।"
+
+msgid "Add medicine / update stock"
+msgstr "दवा जोड़ें / स्टॉक अपडेट करें"
+
+msgid ""
+"Adding a language makes it available to enable. Full interface translations must be supplied "
+"separately; otherwise English text is shown."
+msgstr ""
+"भाषा जोड़ने के बाद उसे सक्षम किया जा सकता है। पूरे अनुवाद अलग से जोड़ने होंगे, अन्यथा अंग्रेज़ी "
+"दिखाई देगी।"
+
+msgid "Admin Dashboard | Nabha Telemedicine"
+msgstr "व्यवस्थापक डैशबोर्ड | नभा टेलीमेडिसिन"
+
+msgid "Always ON"
+msgstr "हमेशा चालू"
+
+msgid "Any time"
+msgstr "हमेशा चालू"
+
+msgid "Appointment #"
+msgstr "कभी भी"
+
+msgid "Appointment Confirmed | Nabha Telemedicine"
+msgstr "अपॉइंटमेंट की पुष्टि | नभा टेलीमेडिसिन"
+
+msgid ""
+"Appointment ID:\n"
+"                APT-"
+msgstr "अपॉइंटमेंट आईडी: APT-"
+
+msgid ""
+"Audio consultation is recommended for a more\n"
+"                        stable connection."
+msgstr "स्थिर कनेक्शन के लिए ऑडियो परामर्श बेहतर है।"
+
+msgid "Available Doctors | Nabha Telemedicine"
+msgstr "उपलब्ध डॉक्टर | नभा टेलीमेडिसिन"
+
+msgid "Back to Assigned Patients"
+msgstr "निर्धारित मरीजों पर वापस जाएँ"
+
+msgid "Beyond"
+msgstr "सीमाओं से परे"
+
+msgid "Book Appointment | Nabha Telemedicine"
+msgstr "अपॉइंटमेंट बुक करें | नभा टेलीमेडिसिन"
+
+msgid "Book Consultation | Nabha Telemedicine"
+msgstr "परामर्श बुक करें | नभा टेलीमेडिसिन"
+
+msgid "Boundaries."
+msgstr "सीमाएँ।"
+
+msgid ""
+"Bringing trusted medical care closer to rural\n"
+"                communities through technology. Because quality\n"
+"                healthcare should be within everyone's reach."
+msgstr ""
+"तकनीक के माध्यम से ग्रामीण समुदायों तक भरोसेमंद स्वास्थ्य सेवा पहुँचाना। क्योंकि अच्छी स्वास्थ्य "
+"सेवा सबके लिए ज़रूरी है।"
+
+msgid "Bulk upload stock CSV"
+msgstr "स्टॉक CSV अपलोड करें"
+
+msgid "Calculating…"
+msgstr "गणना हो रही है…"
+
+msgid "Check"
+msgstr "जाँचें"
+
+msgid ""
+"Check the information below before submitting\n"
+"                        your symptoms for analysis."
+msgstr "लक्षणों का विश्लेषण भेजने से पहले नीचे की जानकारी जाँचें।"
+
+msgid "Choose 1 of 4 Security Questions *"
+msgstr "चार में से एक सुरक्षा प्रश्न चुनें *"
+
+msgid ""
+"Choose a doctor above to view their available\n"
+"                appointment dates and times."
+msgstr "उपलब्ध तारीख और समय देखने के लिए ऊपर डॉक्टर चुनें।"
+
+msgid ""
+"Choose which languages Patients, Doctors, Health Workers and public visitors can select. Admin "
+"remains in English."
+msgstr ""
+"चुनें कि मरीज, डॉक्टर, स्वास्थ्य कार्यकर्ता और आगंतुक कौन-सी भाषाएँ चुन सकते हैं। व्यवस्थापक "
+"अंग्रेज़ी में रहेगा।"
+
+msgid "Condition"
+msgstr "स्थिति"
+
+msgid "Confirm exact pharmacy name"
+msgstr "दवा दुकान का सही नाम पुष्टि करें"
+
+msgid "Connecting villages with better healthcare"
+msgstr "गाँवों को बेहतर स्वास्थ्य सेवा से जोड़ना"
+
+msgid "Consult"
+msgstr "परामर्श लें"
+
+msgid "Consultation Room | Nabha Telemedicine"
+msgstr "परामर्श कक्ष | नभा टेलीमेडिसिन"
+
+msgid "Consultation Waiting | Nabha Telemedicine"
+msgstr "परामर्श की प्रतीक्षा | नभा टेलीमेडिसिन"
+
+msgid "Consultation type:"
+msgstr "परामर्श का प्रकार:"
+
+msgid "Create Patient Account | Nabha Telemedicine"
+msgstr "मरीज खाता बनाएँ | नभा टेलीमेडिसिन"
+
+msgid "Create pharmacy"
+msgstr "दवा दुकान बनाएँ"
+
+msgid "Default language, always available"
+msgstr "डिफ़ॉल्ट भाषा, हमेशा उपलब्ध"
+
+msgid "Delete pharmacy and stock"
+msgstr "दवा दुकान और स्टॉक हटाएँ"
+
+msgid "Delete this pharmacy"
+msgstr "यह दवा दुकान हटाएँ"
+
+msgid "Describe your other symptom..."
+msgstr "अपना अन्य लक्षण बताएँ..."
+
+msgid "Dhule"
+msgstr "Dhule"
+
+msgid "Did you find your medicine?"
+msgstr "क्या आपको अपनी दवा मिली?"
+
+msgid "Doctor #"
+msgstr "डॉक्टर क्रमांक"
+
+msgid "Doctor Dashboard | Nabha Telemedicine"
+msgstr "डॉक्टर डैशबोर्ड | नभा टेलीमेडिसिन"
+
+msgid "Doctor currently unavailable"
+msgstr "डॉक्टर अभी उपलब्ध नहीं हैं"
+
+msgid "Doctor's Consultation Notes"
+msgstr "डॉक्टर के परामर्श नोट्स"
+
+msgid "Download CSV template"
+msgstr "CSV नमूना डाउनलोड करें"
+
+msgid "ENT & Eyes"
+msgstr "कान, नाक, गला और आँखें"
+
+msgid "Edit shop details and map location"
+msgstr "दुकान की जानकारी और मानचित्र स्थान बदलें"
+
+msgid "Enter a valid 10-digit Indian mobile number"
+msgstr "मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें"
+
+msgid ""
+"Enter coordinates from OpenStreetMap. A new shop appears on the patient page after you add at "
+"least one medicine."
+msgstr "OpenStreetMap से निर्देशांक भरें। कम से कम एक दवा जोड़ने पर नई दुकान मरीज पेज पर दिखेगी।"
+
+msgid "Enter patient name"
+msgstr "मरीज का नाम दर्ज करें"
+
+msgid "Enter your email"
+msgstr "अपना ईमेल दर्ज करें"
+
+msgid "Enter your email and answer your saved security question."
+msgstr "अपना ईमेल दर्ज करें और सहेजे गए सुरक्षा प्रश्न का उत्तर दें।"
+
+msgid "Enter your password"
+msgstr "अपना पासवर्ड दर्ज करें"
+
+msgid "Example: 98.6"
+msgstr "उदाहरण: 98.6"
+
+msgid "Example: After 7 days"
+msgstr "उदाहरण: 7 दिन बाद"
+
+msgid "Feedback | Nabha Telemedicine"
+msgstr "प्रतिक्रिया | नभा टेलीमेडिसिन"
+
+msgid "Fever and headache"
+msgstr "बुखार और सिरदर्द"
+
+msgid "Find contact information for ASHA health workers in your community."
+msgstr "अपने समुदाय के आशा स्वास्थ्य कार्यकर्ताओं की संपर्क जानकारी खोजें।"
+
+msgid "Follow-Up | Nabha Telemedicine"
+msgstr "फॉलो-अप | नभा टेलीमेडिसिन"
+
+msgid "Follow-Ups"
+msgstr "फॉलो-अप"
+
+msgid "Follow-up:"
+msgstr "फॉलो-अप:"
+
+msgid "Forgot Password | Nabha Telemedicine"
+msgstr "पासवर्ड भूल गए | नभा टेलीमेडिसिन"
+
+msgid "Full name"
+msgstr "पूरा नाम"
+
+msgid "Gender *"
+msgstr "लिंग *"
+
+msgid "Get Directions"
+msgstr "दिशा-निर्देश प्राप्त करें"
+
+msgid "Get help from nearby"
+msgstr "आस-पास सहायता पाएँ"
+
+msgid "Go back"
+msgstr "वापस जाएँ"
+
+msgid "Health Worker / ASHA Dashboard"
+msgstr "स्वास्थ्य कार्यकर्ता / आशा डैशबोर्ड"
+
+msgid "Health Worker / ASHA Dashboard | Nabha Telemedicine"
+msgstr "स्वास्थ्य कार्यकर्ता / आशा डैशबोर्ड | नभा टेलीमेडिसिन"
+
+msgid "Health Worker / ASHA-assisted care"
+msgstr "स्वास्थ्य कार्यकर्ता / आशा-सहायता प्राप्त देखभाल"
+
+msgid "Health Worker Patient List"
+msgstr "स्वास्थ्य कार्यकर्ता मरीज सूची"
+
+msgid "Healthcare"
+msgstr "स्वास्थ्य सेवा"
+
+msgid "Heart"
+msgstr "हृदय"
+
+msgid "Heavy or uncontrolled bleeding"
+msgstr "गंभीर या अनियंत्रित रक्तस्राव"
+
+msgid "Help rural patients access digital healthcare"
+msgstr "ग्रामीण मरीजों को डिजिटल स्वास्थ्य सेवा उपलब्ध कराएँ"
+
+msgid "How can we help you today?"
+msgstr "आज हम आपकी कैसे मदद कर सकते हैं?"
+
+msgid "How long have you had these symptoms?"
+msgstr "ये लक्षण कब से हैं?"
+
+msgid "How severe are your symptoms?"
+msgstr "आपके लक्षण कितने गंभीर हैं?"
+
+msgid "How was your consultation?"
+msgstr "आपका परामर्श कैसा रहा?"
+
+msgid "ID"
+msgstr "आईडी"
+
+msgid "If this medicine already exists at this shop, its quantity is updated; otherwise it is added."
+msgstr "यदि इस दुकान में दवा पहले से है तो उसकी मात्रा बदलेगी, अन्यथा नई दवा जुड़ेगी।"
+
+msgid "Import CSV to this shop"
+msgstr "इस दुकान में CSV आयात करें"
+
+msgid "Improving"
+msgstr "बेहतर बनाना"
+
+msgid "Initial Password *"
+msgstr "प्रारंभिक पासवर्ड *"
+
+msgid "Instructions"
+msgstr "निर्देश"
+
+msgid "Internet: Low"
+msgstr "इंटरनेट: धीमा"
+
+msgid "Join Audio"
+msgstr "ऑडियो से जुड़ें"
+
+msgid "Join Audio — Locked"
+msgstr "ऑडियो से जुड़ें — बंद"
+
+msgid "Join Consultation — Locked"
+msgstr "परामर्श से जुड़ें — बंद"
+
+msgid "Join consultation"
+msgstr "परामर्श से जुड़ें"
+
+msgid "Language code"
+msgstr "भाषा कोड"
+
+msgid "Language name"
+msgstr "भाषा का नाम"
+
+msgid "Language:"
+msgstr "भाषा:"
+
+msgid "Last Concern"
+msgstr "पिछली समस्या"
+
+msgid "Latest Reason"
+msgstr "पिछला कारण"
+
+msgid "Latest Recorded Vitals"
+msgstr "हाल के दर्ज स्वास्थ्य माप"
+
+msgid "Latest Vitals"
+msgstr "हाल के स्वास्थ्य माप"
+
+msgid "Latest vitals:"
+msgstr "हाल के स्वास्थ्य माप:"
+
+msgid "Latitude"
+msgstr "अक्षांश"
+
+msgid "Leave consultation"
+msgstr "परामर्श छोड़ें"
+
+msgid "Login | Nabha Telemedicine"
+msgstr "लॉगिन | नभा टेलीमेडिसिन"
+
+msgid "Longitude"
+msgstr "देशांतर"
+
+msgid "Loss of consciousness or fainting"
+msgstr "बेहोशी या चेतना खोना"
+
+msgid "Manage Doctors"
+msgstr "डॉक्टर प्रबंधन"
+
+msgid "Manage Health Workers"
+msgstr "स्वास्थ्य कार्यकर्ता प्रबंधन"
+
+msgid "Manage Pharmacies"
+msgstr "दवा दुकानों का प्रबंधन"
+
+msgid "Manage Users"
+msgstr "उपयोगकर्ता प्रबंधन"
+
+msgid "Manage appointments, consultations, availability and follow-ups"
+msgstr "अपॉइंटमेंट, परामर्श, उपलब्धता और फॉलो-अप प्रबंधित करें"
+
+msgid ""
+"Manage pharmacy details, locations and inventory. Existing 585 records are preserved unless you "
+"explicitly remove them. Stock is simulated for this college project."
+msgstr ""
+"दवा दुकानों की जानकारी, स्थान और स्टॉक प्रबंधित करें। स्पष्ट रूप से हटाए बिना मौजूदा 585 रिकॉर्ड "
+"सुरक्षित रहेंगे। यह कॉलेज प्रोजेक्ट का नकली स्टॉक है।"
+
+msgid "Medicine Availability | Nabha Telemedicine"
+msgstr "दवा उपलब्धता | नभा टेलीमेडिसिन"
+
+msgid "Medicine name"
+msgstr "दवा का नाम"
+
+msgid "Messages"
+msgstr "संदेश"
+
+msgid "Messages & Consultation Chat"
+msgstr "संदेश और परामर्श चैट"
+
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+msgid "Mild"
+msgstr "हल्का"
+
+msgid "Minimum 8 characters"
+msgstr "कम से कम 8 अक्षर"
+
+msgid "Mobile Number *"
+msgstr "मोबाइल नंबर *"
+
+msgid "Mobile number"
+msgstr "मोबाइल नंबर"
+
+msgid "Mode"
+msgstr "माध्यम"
+
+msgid "Monitor your symptoms and consult a doctor if they persist or worsen."
+msgstr "लक्षणों पर नज़र रखें और बने रहने या बिगड़ने पर डॉक्टर से मिलें।"
+
+msgid "More than 2 weeks"
+msgstr "दो सप्ताह से अधिक"
+
+msgid "Morning & Night"
+msgstr "सुबह और रात"
+
+msgid "My Appointments | Nabha Telemedicine"
+msgstr "मेरी अपॉइंटमेंट | नभा टेलीमेडिसिन"
+
+msgid "My Health Records | Nabha Telemedicine"
+msgstr "मेरे स्वास्थ्य रिकॉर्ड | नभा टेलीमेडिसिन"
+
+msgid "Nabha"
+msgstr "नभा"
+
+msgid "Nabha Telemedicine"
+msgstr "नभा टेलीमेडिसिन"
+
+msgid "Nabha Telemedicine | Healthcare Beyond Boundaries"
+msgstr "नभा टेलीमेडिसिन | सीमाओं से परे स्वास्थ्य सेवा"
+
+msgid "Nearby Pharmacies"
+msgstr "नज़दीकी दवा दुकान"
+
+msgid "New Password *"
+msgstr "नया पासवर्ड *"
+
+msgid ""
+"New appointments cannot be booked until the doctor\n"
+"                        becomes available."
+msgstr "डॉक्टर के उपलब्ध होने तक नई अपॉइंटमेंट बुक नहीं की जा सकती।"
+
+msgid "New patient?"
+msgstr "नए मरीज हैं?"
+
+msgid "Next available later"
+msgstr "अगली उपलब्ध तारीख बाद में"
+
+msgid "No Slots Available"
+msgstr "कोई स्लॉट उपलब्ध नहीं"
+
+msgid "No active consultation messages."
+msgstr "कोई सक्रिय परामर्श संदेश नहीं।"
+
+msgid "No appointment slots available"
+msgstr "कोई अपॉइंटमेंट स्लॉट उपलब्ध नहीं"
+
+msgid "No appointments yet."
+msgstr "अभी कोई अपॉइंटमेंट नहीं।"
+
+msgid "No booked appointments yet."
+msgstr "अभी कोई बुक की गई अपॉइंटमेंट नहीं।"
+
+msgid "No completed appointments"
+msgstr "कोई पूर्ण अपॉइंटमेंट नहीं"
+
+msgid "No completed appointments yet."
+msgstr "अभी कोई पूर्ण अपॉइंटमेंट नहीं।"
+
+msgid "No consultations yet."
+msgstr "अभी कोई परामर्श नहीं।"
+
+msgid "No doctors available"
+msgstr "कोई डॉक्टर उपलब्ध नहीं"
+
+msgid "No doctors found matching your search."
+msgstr "आपकी खोज से मेल खाने वाले डॉक्टर नहीं मिले।"
+
+msgid "No doctors registered."
+msgstr "कोई डॉक्टर पंजीकृत नहीं।"
+
+msgid "No follow-up patients currently."
+msgstr "अभी कोई फॉलो-अप मरीज नहीं।"
+
+msgid "No follow-up scheduled"
+msgstr "कोई फॉलो-अप निर्धारित नहीं"
+
+msgid "No health records yet"
+msgstr "अभी कोई स्वास्थ्य रिकॉर्ड नहीं"
+
+msgid "No health workers registered."
+msgstr "कोई स्वास्थ्य कार्यकर्ता पंजीकृत नहीं।"
+
+msgid "No matching pharmacies found"
+msgstr "मेल खाने वाली दवा दुकान नहीं मिली"
+
+msgid "No medicines were prescribed."
+msgstr "कोई दवा निर्धारित नहीं की गई।"
+
+msgid "No medicines yet."
+msgstr "अभी कोई दवा नहीं।"
+
+msgid "No messages yet."
+msgstr "अभी कोई संदेश नहीं।"
+
+msgid "No patient records are available yet."
+msgstr "अभी मरीज रिकॉर्ड उपलब्ध नहीं हैं।"
+
+msgid "No pharmacies yet. Add one above."
+msgstr "अभी कोई दवा दुकान नहीं है। ऊपर एक जोड़ें।"
+
+msgid "No prescription medicines recorded yet."
+msgstr "अभी कोई निर्धारित दवा दर्ज नहीं है।"
+
+msgid "No registered patients yet."
+msgstr "अभी कोई पंजीकृत मरीज नहीं।"
+
+msgid "No symptoms selected"
+msgstr "कोई लक्षण नहीं चुना"
+
+msgid "No upcoming appointments"
+msgstr "आगामी अपॉइंटमेंट नहीं"
+
+msgid "No users available."
+msgstr "कोई उपयोगकर्ता उपलब्ध नहीं है।"
+
+msgid "No vitals recorded"
+msgstr "कोई स्वास्थ्य माप दर्ज नहीं"
+
+msgid "No vitals recorded."
+msgstr "कोई स्वास्थ्य माप दर्ज नहीं।"
+
+msgid "None selected"
+msgstr "कुछ नहीं चुना"
+
+msgid "Not available"
+msgstr "उपलब्ध नहीं"
+
+msgid "Not provided"
+msgstr "दिया नहीं गया"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Open Chat"
+msgstr "चैट खोलें"
+
+msgid "Open Chat — Locked"
+msgstr "चैट खोलें — बंद"
+
+msgid "Open chat"
+msgstr "चैट खोलें"
+
+msgid "Optional (ASHA-managed patient)"
+msgstr "वैकल्पिक (आशा-सहायता प्राप्त मरीज)"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Other symptom"
+msgstr "अन्य लक्षण"
+
+msgid "Others"
+msgstr "अन्य"
+
+msgid "Password *"
+msgstr "पासवर्ड *"
+
+msgid "Patient & Appointment"
+msgstr "मरीज और अपॉइंटमेंट"
+
+msgid "Patient Booking Status"
+msgstr "मरीज बुकिंग की स्थिति"
+
+msgid "Patient Consultation Isn't Ready Yet"
+msgstr "मरीज का परामर्श अभी तैयार नहीं है"
+
+msgid "Patient Consultation Records"
+msgstr "मरीज परामर्श रिकॉर्ड"
+
+msgid "Patient Dashboard | Nabha Telemedicine"
+msgstr "मरीज डैशबोर्ड | नभा टेलीमेडिसिन"
+
+msgid "Patient Records | Nabha Telemedicine"
+msgstr "मरीज रिकॉर्ड | नभा टेलीमेडिसिन"
+
+msgid "Patient Snapshot"
+msgstr "मरीज का संक्षिप्त विवरण"
+
+msgid "Patients seen through your Nabha consultations"
+msgstr "नभा परामर्श में देखे गए मरीज"
+
+msgid "Pharmacy Map"
+msgstr "दवा दुकान का नक्शा"
+
+msgid "Phone (optional)"
+msgstr "फ़ोन (वैकल्पिक)"
+
+msgid "Platform overview, users, pharmacies and rural health analytics"
+msgstr "प्लेटफ़ॉर्म अवलोकन, उपयोगकर्ता, दवा दुकानें और ग्रामीण स्वास्थ्य विश्लेषण"
+
+msgid "Please check again later."
+msgstr "कृपया बाद में फिर जाँचें।"
+
+msgid "Please select an available appointment slot."
+msgstr "कृपया उपलब्ध अपॉइंटमेंट स्लॉट चुनें।"
+
+msgid "Please select at least one symptom before continuing."
+msgstr "आगे बढ़ने से पहले कम से कम एक लक्षण चुनें।"
+
+msgid "Possible concern"
+msgstr "संभावित समस्या"
+
+msgid "Preferred Language *"
+msgstr "पसंदीदा भाषा *"
+
+msgid "Prescribed Medicines"
+msgstr "निर्धारित दवाएँ"
+
+msgid "Prescription | Nabha Telemedicine"
+msgstr "दवा की पर्ची | नभा टेलीमेडिसिन"
+
+msgid ""
+"Prescriptions created after completed consultations\n"
+"                        will appear here."
+msgstr "परामर्श पूरा होने के बाद लिखी दवाएँ यहाँ दिखेंगी।"
+
+msgid "Problem"
+msgstr "समस्या"
+
+msgid "Rahul Kumar"
+msgstr "Rahul Kumar"
+
+msgid "Ramesh Patil"
+msgstr "Ramesh Patil"
+
+msgid "Reason:"
+msgstr "कारण:"
+
+msgid "Record"
+msgstr "दर्ज करें"
+
+msgid "Record Patient Vitals"
+msgstr "मरीज के स्वास्थ्य माप दर्ज करें"
+
+msgid "Records"
+msgstr "रिकॉर्ड"
+
+msgid "Records Saved Offline"
+msgstr "रिकॉर्ड ऑफलाइन सहेजे गए"
+
+msgid "Register New Patient"
+msgstr "नया मरीज पंजीकृत करें"
+
+msgid "Registered Doctors"
+msgstr "पंजीकृत डॉक्टर"
+
+msgid "Registered Email *"
+msgstr "पंजीकृत ईमेल *"
+
+msgid "Remove medicine"
+msgstr "दवा हटाएँ"
+
+msgid "Reports & Analytics"
+msgstr "रिपोर्ट और विश्लेषण"
+
+msgid "Request Consultation"
+msgstr "परामर्श का अनुरोध करें"
+
+msgid "Request Doctor Consultation"
+msgstr "डॉक्टर से परामर्श का अनुरोध करें"
+
+msgid "Reschedule"
+msgstr "फिर से समय तय करें"
+
+msgid "Reset Password | Nabha Telemedicine"
+msgstr "पासवर्ड रीसेट करें | नभा टेलीमेडिसिन"
+
+msgid "Review your symptoms"
+msgstr "अपने लक्षण जाँचें"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Room opens in"
+msgstr "कमरा खुलेगा"
+
+msgid "Rx — Medicines"
+msgstr "दवाएँ"
+
+msgid "Sakri"
+msgstr "Sakri"
+
+msgid "Save Consultation"
+msgstr "परामर्श सहेजें"
+
+msgid "Save Languages"
+msgstr "भाषाएँ सहेजें"
+
+msgid "Save Profile"
+msgstr "प्रोफ़ाइल सहेजें"
+
+msgid "Save Records on This Device"
+msgstr "इस डिवाइस पर रिकॉर्ड सहेजें"
+
+msgid "Save Security Question"
+msgstr "सुरक्षा प्रश्न सहेजें"
+
+msgid "Save Vitals"
+msgstr "स्वास्थ्य माप सहेजें"
+
+msgid "Save medicine stock"
+msgstr "दवा स्टॉक सहेजें"
+
+msgid "Save shop details"
+msgstr "दुकान की जानकारी सहेजें"
+
+msgid "Schedule a consultation for the selected patient."
+msgstr "चुने गए मरीज के लिए परामर्श तय करें।"
+
+msgid "Search by specialization, language..."
+msgstr "विशेषज्ञता या भाषा से खोजें..."
+
+msgid "Search local pharmacies before you travel"
+msgstr "यात्रा से पहले स्थानीय दवा दुकान खोजें"
+
+msgid "Search medicine, pharmacy or village"
+msgstr "दवा, दुकान या गाँव खोजें"
+
+msgid "Search medicine, pharmacy or village..."
+msgstr "दवा, दुकान या गाँव खोजें..."
+
+msgid "Search patient or village"
+msgstr "मरीज या गाँव खोजें"
+
+msgid "Search patient records"
+msgstr "मरीज रिकॉर्ड खोजें"
+
+msgid "Search patient, village or concern"
+msgstr "मरीज, गाँव या समस्या खोजें"
+
+msgid "Search symptoms..."
+msgstr "लक्षण खोजें..."
+
+msgid "Search users"
+msgstr "उपयोगकर्ता खोजें"
+
+msgid "Search users..."
+msgstr "उपयोगकर्ता खोजें..."
+
+msgid "Secure Nabha"
+msgstr "सुरक्षित नभा"
+
+msgid "Security Answer *"
+msgstr "सुरक्षा उत्तर *"
+
+msgid "Security Question *"
+msgstr "सुरक्षा प्रश्न *"
+
+msgid "Seizure"
+msgstr "दौरा पड़ना"
+
+msgid "Select Available Date & Time"
+msgstr "उपलब्ध तारीख और समय चुनें"
+
+msgid "Select a doctor"
+msgstr "डॉक्टर चुनें"
+
+msgid "Select a doctor first to load that doctor's appointment slots."
+msgstr "उस डॉक्टर के अपॉइंटमेंट स्लॉट देखने के लिए पहले डॉक्टर चुनें।"
+
+msgid ""
+"Select a future date and time when you are available\n"
+"                    for a consultation."
+msgstr "परामर्श के लिए भविष्य की तारीख और समय चुनें।"
+
+msgid "Select a marker for details"
+msgstr "विवरण देखने के लिए नक्शे पर निशान चुनें"
+
+msgid ""
+"Select all symptoms that apply to you.\n"
+"                        You can choose symptoms from different categories."
+msgstr "लागू होने वाले सभी लक्षण चुनें। आप अलग-अलग श्रेणियों से लक्षण चुन सकते हैं।"
+
+msgid "Select any of these if you are currently experiencing them."
+msgstr "अगर इनमें से कोई लक्षण अभी है तो चुनें।"
+
+msgid "Select language"
+msgstr "भाषा चुनें"
+
+msgid "Select one of the available date and time slots below."
+msgstr "नीचे उपलब्ध तारीख और समय चुनें।"
+
+msgid "Select patient"
+msgstr "मरीज चुनें"
+
+msgid "Select question"
+msgstr "प्रश्न चुनें"
+
+msgid "Selected Symptoms"
+msgstr "चुने गए लक्षण"
+
+msgid "Selected records will be available offline."
+msgstr "चुने गए रिकॉर्ड ऑफलाइन उपलब्ध होंगे।"
+
+msgid "Send message"
+msgstr "संदेश भेजें"
+
+msgid "Set Security Question"
+msgstr "सुरक्षा प्रश्न निर्धारित करें"
+
+msgid "Set Security Question | Nabha Telemedicine"
+msgstr "सुरक्षा प्रश्न निर्धारित करें | नभा टेलीमेडिसिन"
+
+msgid "Set any non-empty password."
+msgstr "कोई भी खाली न होने वाला पासवर्ड चुनें।"
+
+msgid "Severe"
+msgstr "गंभीर"
+
+msgid "Severe difficulty breathing"
+msgstr "साँस लेने में गंभीर कठिनाई"
+
+msgid "Severe or persistent chest pain"
+msgstr "तेज़ या लगातार सीने में दर्द"
+
+msgid "Severity"
+msgstr "गंभीरता"
+
+msgid "Share any additional comments..."
+msgstr "अतिरिक्त टिप्पणी लिखें..."
+
+msgid "Shop name"
+msgstr "दुकान का नाम"
+
+msgid "Show or hide password"
+msgstr "पासवर्ड दिखाएँ या छिपाएँ"
+
+msgid "Sign in to Nabha Telemedicine"
+msgstr "नभा टेलीमेडिसिन में साइन इन करें"
+
+msgid "SpO₂"
+msgstr "SpO₂"
+
+msgid "Specialization *"
+msgstr "विशेषज्ञता *"
+
+msgid "Start the consultation chat."
+msgstr "परामर्श चैट शुरू करें।"
+
+msgid "State *"
+msgstr "राज्य *"
+
+msgid "Stock quantity"
+msgstr "स्टॉक की मात्रा"
+
+msgid "Stock:"
+msgstr "स्टॉक:"
+
+msgid "Stomach"
+msgstr "पेट"
+
+msgid "Strength"
+msgstr "शक्ति"
+
+msgid "Submit Feedback"
+msgstr "प्रतिक्रिया भेजें"
+
+msgid "Sudden weakness or numbness"
+msgstr "अचानक कमजोरी या सुन्नपन"
+
+msgid "Sunita Devi"
+msgstr "Sunita Devi"
+
+msgid "Symptom Analysis Result"
+msgstr "लक्षण विश्लेषण परिणाम"
+
+msgid "Symptom Checker | Nabha Telemedicine"
+msgstr "लक्षण जाँच | नभा टेलीमेडिसिन"
+
+msgid "Symptom Summary"
+msgstr "लक्षण सारांश"
+
+msgid "Telemedicine"
+msgstr "टेलीमेडिसिन"
+
+msgid "Tell us about your experience."
+msgstr "अपने अनुभव के बारे में बताएँ।"
+
+msgid "Tell us anything else about your symptoms..."
+msgstr "अपने लक्षणों के बारे में और बताएँ..."
+
+msgid "Tell us more about your symptoms"
+msgstr "अपने लक्षणों के बारे में और बताएँ"
+
+msgid "Temp"
+msgstr "तापमान"
+
+msgid "Temperature (°F)"
+msgstr "तापमान (°F)"
+
+msgid ""
+"The appointment for your assigned patient is confirmed.\n"
+"          You can assist the patient in joining"
+msgstr "आपके निर्धारित मरीज की अपॉइंटमेंट की पुष्टि हो गई है। आप मरीज को जुड़ने में मदद कर सकते हैं"
+
+msgid "The consultation will be created for"
+msgstr "परामर्श इसके लिए बनाया जाएगा"
+
+msgid "These appointment slots are controlled by"
+msgstr "ये अपॉइंटमेंट स्लॉट नियंत्रित किए जाते हैं"
+
+msgid ""
+"These are fictional profiles for project demonstration.\n"
+"        Verified contact numbers can be added later."
+msgstr ""
+"ये परियोजना प्रदर्शन के लिए काल्पनिक प्रोफ़ाइल हैं। सत्यापित संपर्क नंबर बाद में जोड़े जा सकते "
+"हैं।"
+
+msgid ""
+"These details help us provide a more useful\n"
+"                        screening result."
+msgstr "ये विवरण अधिक उपयोगी प्रारंभिक जाँच में मदद करते हैं।"
+
+msgid "These slots are created by"
+msgstr "ये स्लॉट बनाए गए हैं"
+
+msgid ""
+"This doctor has not added any open appointment\n"
+"                            slots yet. Please check again later."
+msgstr "इस डॉक्टर ने अभी कोई खुला स्लॉट नहीं जोड़ा है। कृपया बाद में जाँचें।"
+
+msgid "This page will automatically open the consultation when it's time."
+msgstr "समय होने पर यह पेज अपने आप परामर्श खोलेगा।"
+
+msgid "This permanently deletes the shop and all its medicine stock. Type its exact name to confirm."
+msgstr "इससे दुकान और उसकी सभी दवाएँ स्थायी रूप से हट जाएँगी। पुष्टि के लिए सही नाम लिखें।"
+
+msgid ""
+"This symptom checker provides screening support only\n"
+"                    and does not provide a medical diagnosis.\n"
+"                    If you are experiencing a medical emergency,\n"
+"                    seek emergency medical care immediately."
+msgstr "यह लक्षण जाँच केवल प्रारंभिक जानकारी देती है, चिकित्सा निदान नहीं।"
+
+msgid ""
+"This tool provides general screening guidance\n"
+"                            and does not replace professional medical advice\n"
+"                            or a medical diagnosis.\n"
+"\n"
+"                            If you have severe or life-threatening symptoms,\n"
+"                            seek emergency medical care immediately."
+msgstr "यह साधन सामान्य प्रारंभिक मार्गदर्शन देता है और पेशेवर चिकित्सा सलाह का विकल्प नहीं है।"
+
+msgid "Timing"
+msgstr "समय"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "Total Appointments"
+msgstr "कुल अपॉइंटमेंट"
+
+msgid "Total Patients"
+msgstr "कुल मरीज"
+
+msgid "Try a different medicine, pharmacy or village."
+msgstr "दूसरी दवा, दुकान या गाँव आज़माएँ।"
+
+msgid "Type a message..."
+msgstr "संदेश लिखें..."
+
+msgid "Upcoming / Booked"
+msgstr "आगामी / बुक की गई"
+
+msgid "Upcoming Follow-Up"
+msgstr "आगामी फॉलो-अप"
+
+msgid "Upload a CSV with columns"
+msgstr "इन कॉलम वाली CSV अपलोड करें"
+
+msgid "Urgency Level"
+msgstr "तत्कालता का स्तर"
+
+msgid "Urgent medical evaluation is recommended."
+msgstr "तुरंत चिकित्सा जाँच कराने की सलाह दी जाती है।"
+
+msgid "User"
+msgstr "उपयोगकर्ता"
+
+msgid "Video Call"
+msgstr "वीडियो कॉल"
+
+msgid "Video Consultation"
+msgstr "वीडियो परामर्श"
+
+msgid "View / remove individual medicines ("
+msgstr "अलग-अलग दवाएँ देखें / हटाएँ ("
+
+msgid "View All"
+msgstr "सभी देखें"
+
+msgid "View Appointments"
+msgstr "अपॉइंटमेंट देखें"
+
+msgid "View Health Record"
+msgstr "स्वास्थ्य रिकॉर्ड देखें"
+
+msgid "View Records"
+msgstr "रिकॉर्ड देखें"
+
+msgid "View Records & Prescription"
+msgstr "रिकॉर्ड और पर्ची देखें"
+
+msgid "View and download"
+msgstr "देखें और डाउनलोड करें"
+
+msgid "View and manage your consultations"
+msgstr "अपने परामर्श देखें और प्रबंधित करें"
+
+msgid "View appointment dates, modes and statuses."
+msgstr "अपॉइंटमेंट की तारीख, माध्यम और स्थिति देखें।"
+
+msgid "View consultations"
+msgstr "परामर्श देखें"
+
+msgid "View doctors"
+msgstr "डॉक्टर देखें"
+
+msgid "View doctors, specialties, villages and availability."
+msgstr "डॉक्टर, विशेषज्ञता, गाँव और उपलब्धता देखें।"
+
+msgid "View on map"
+msgstr "नक्शे पर देखें"
+
+msgid "View upcoming and past"
+msgstr "आगामी और पिछली देखें"
+
+msgid "View workers"
+msgstr "कार्यकर्ता देखें"
+
+msgid "View workers, their villages and contact numbers."
+msgstr "कार्यकर्ताओं के गाँव और संपर्क नंबर देखें।"
+
+msgid "View your consultations and prescriptions"
+msgstr "अपने परामर्श और पर्चियाँ देखें"
+
+msgid "Village *"
+msgstr "गाँव *"
+
+msgid "Village / Location *"
+msgstr "गाँव / स्थान *"
+
+msgid "Village or city"
+msgstr "गाँव या शहर"
+
+msgid "Vitals not recorded yet"
+msgstr "अभी स्वास्थ्य माप दर्ज नहीं हैं"
+
+msgid "Was audio/video clear?"
+msgstr "क्या ऑडियो/वीडियो स्पष्ट था?"
+
+msgid "Was the doctor helpful?"
+msgstr "क्या डॉक्टर मददगार थे?"
+
+msgid "We recommend consulting a doctor for proper evaluation."
+msgstr "सही जाँच के लिए डॉक्टर से परामर्श की सलाह दी जाती है।"
+
+msgid "We recommend consulting a doctor promptly."
+msgstr "जल्द डॉक्टर से परामर्श की सलाह दी जाती है।"
+
+msgid "Weak internet?"
+msgstr "इंटरनेट धीमा है?"
+
+msgid "What problem are you experiencing?"
+msgstr "आपको क्या समस्या हो रही है?"
+
+msgid "With food"
+msgstr "खाने के साथ"
+
+msgid "Women's Health"
+msgstr "महिला स्वास्थ्य"
+
+msgid "Worsening"
+msgstr "बिगड़ रहा है"
+
+msgid "You"
+msgstr "आप"
+
+msgid "You currently have no booked consultations."
+msgstr "आपकी अभी कोई बुक की गई परामर्श नहीं है।"
+
+msgid "You have not created any appointment slots yet."
+msgstr "आपने अभी कोई अपॉइंटमेंट स्लॉट नहीं बनाया है।"
+
+msgid "Your Answer *"
+msgstr "आपका उत्तर *"
+
+msgid "Your Availability Slots"
+msgstr "आपकी उपलब्धता के स्लॉट"
+
+msgid "Your Consultation Hasn't Started Yet"
+msgstr "आपका परामर्श अभी शुरू नहीं हुआ है"
+
+msgid "Your Consultation Isn't Ready Yet"
+msgstr "आपका परामर्श अभी तैयार नहीं है"
+
+msgid "Your Doctor"
+msgstr "आपके डॉक्टर"
+
+msgid "Your Prescription"
+msgstr "आपकी पर्ची"
+
+msgid "Your Role"
+msgstr "आपकी भूमिका"
+
+msgid ""
+"Your appointment is booked successfully.\n"
+"          The consultation room opens"
+msgstr "आपकी अपॉइंटमेंट सफलतापूर्वक बुक हो गई। परामर्श कक्ष खुलेगा"
+
+msgid ""
+"Your completed consultations and\n"
+"                                prescriptions will appear here."
+msgstr "आपके पूरे हुए परामर्श और पर्चियाँ यहाँ दिखेंगी।"
+
+msgid ""
+"Your doctor's recommended follow-up will appear here\n"
+"                    after a completed consultation."
+msgstr "परामर्श पूरा होने पर डॉक्टर की सुझाई फॉलो-अप तारीख यहाँ दिखेगी।"
+
+msgid ""
+"Your essential health records can be kept available on this device for low-connectivity "
+"situations."
+msgstr "कम इंटरनेट होने पर ज़रूरी स्वास्थ्य रिकॉर्ड इस डिवाइस पर उपलब्ध रखे जा सकते हैं।"
+
+msgid "Your feedback helps us improve your healthcare experience."
+msgstr "आपकी प्रतिक्रिया स्वास्थ्य सेवा सुधारने में मदद करती है।"
+
+msgid ""
+"Your patient's appointment is scheduled.\n"
+"          The consultation room opens"
+msgstr "आपके मरीज की अपॉइंटमेंट तय है। परामर्श कक्ष खुलेगा"
+
+msgid ""
+"Your profile is currently available for patient bookings.\n"
+"                        Patients can book any open slots you create below."
+msgstr ""
+"आपकी प्रोफ़ाइल मरीज बुकिंग के लिए उपलब्ध है। मरीज नीचे बनाए गए किसी भी खुले स्लॉट को बुक कर सकते "
+"हैं।"
+
+msgid ""
+"Your profile is currently unavailable.\n"
+"                        Existing slots remain saved, but patients cannot book them."
+msgstr "आपकी प्रोफ़ाइल अभी उपलब्ध नहीं है। मौजूदा स्लॉट सहेजे गए हैं, लेकिन मरीज उन्हें बुक नहीं कर सकते।"
+
+msgid "activated"
+msgstr "सक्रिय"
+
+msgid "appointments"
+msgstr "अपॉइंटमेंट"
+
+msgid "bpm"
+msgstr "bpm"
+
+msgid "chat consultation"
+msgstr "चैट परामर्श"
+
+msgid "consultation history"
+msgstr "परामर्श इतिहास"
+
+msgid "consultation room"
+msgstr "परामर्श कक्ष"
+
+msgid "e.g. General Physician"
+msgstr "उदाहरण: सामान्य चिकित्सक"
+
+msgid "e.g. Gujarati"
+msgstr "उदाहरण: गुजराती"
+
+msgid ""
+"has no open\n"
+"                            consultation slots."
+msgstr "के पास कोई खुला परामर्श स्लॉट नहीं है।"
+
+msgid ""
+"is not accepting\n"
+"                            new bookings."
+msgstr "नई बुकिंग स्वीकार नहीं कर रहे हैं।"
+
+msgid ""
+"is not currently accepting\n"
+"                            new appointment bookings."
+msgstr "अभी नई अपॉइंटमेंट बुकिंग स्वीकार नहीं कर रहे हैं।"
+
+msgid "language option"
+msgstr "भाषा विकल्प"
+
+msgid "local pharmacies"
+msgstr "स्थानीय दवा दुकान"
+
+msgid "medicine records"
+msgstr "दवा रिकॉर्ड"
+
+msgid "medicine,stock"
+msgstr "medicine,stock"
+
+msgid "name@example.com"
+msgstr "name@example.com"
+
+msgid ""
+"reviews\n"
+"                            )"
+msgstr ""
+"reviews\n"
+"                            )"
+
+msgid "the appointment time."
+msgstr "अपॉइंटमेंट का समय।"
+
+msgid "the scheduled time."
+msgstr "निर्धारित समय।"
+
+msgid "unit"
+msgstr "इकाई"
+
+msgid "with"
+msgstr "के साथ"
+
+msgid ""
+"°F\n"
+"                        • BP"
+msgstr ""
+"°F\n"
+"                        • BP"
+
+msgid "— Unavailable"
+msgstr "— उपलब्ध नहीं"
+
+msgid "• BP"
+msgstr "• BP"
+
+msgid "• Pulse"
+msgstr "• Pulse"
+
+msgid "• SpO₂"
+msgstr "• SpO₂"
+
+msgid "Available languages updated."
+msgstr "Available languages updated."
+
+msgid "Medicine/pharmacy stock added."
+msgstr "Medicine/pharmacy stock added."
+
+msgid "This language is not currently available."
+msgstr "यह भाषा अभी उपलब्ध नहीं है।"
+
+msgid "Enter a valid language code (2–12 characters) and display name."
+msgstr "Enter a valid language code (2–12 characters) and display name."
+
+msgid "Account details or security answer did not match."
+msgstr "खाते की जानकारी या सुरक्षा उत्तर मेल नहीं खाया।"
+
+msgid "Verification expired. Please answer your security question again."
+msgstr "सत्यापन समाप्त हो गया। कृपया सुरक्षा प्रश्न का फिर उत्तर दें।"
+
+msgid "Appointment is already cancelled."
+msgstr "अपॉइंटमेंट पहले ही रद्द है।"
+
+msgid "Please select a future date and time."
+msgstr "कृपया भविष्य की तारीख और समय चुनें।"
+
+msgid "You already have a slot at this date and time."
+msgstr "इस तारीख और समय का स्लॉट पहले से मौजूद है।"
+
+msgid "Slot not found."
+msgstr "स्लॉट नहीं मिला।"
+
+msgid "Enter a valid patient name (at least 2 letters)."
+msgstr "सही मरीज नाम भरें (कम से कम 2 अक्षर)।"
+
+msgid "Enter a valid 10-digit Indian mobile number."
+msgstr "सही 10 अंकों का भारतीय मोबाइल नंबर भरें।"
+
+msgid "Enter a valid email address or leave it blank."
+msgstr "सही ईमेल पता भरें या खाली छोड़ें।"
+
+msgid "Enter a valid village and preferred language."
+msgstr "सही गाँव और पसंदीदा भाषा भरें।"
+
+msgid "Email already exists."
+msgstr "ईमेल पहले से मौजूद है।"
+
+msgid "A patient with this mobile number already exists."
+msgstr "इस मोबाइल नंबर का मरीज पहले से मौजूद है।"
+
+msgid "This language already exists."
+msgstr "This language already exists."
+
+msgid ""
+"Language added. Enable it and save to show it in the dropdown. Translation content must be added "
+"separately."
+msgstr ""
+"Language added. Enable it and save to show it in the dropdown. Translation content must be added "
+"separately."
+
+msgid "Select a security question and enter your answer."
+msgstr "सुरक्षा प्रश्न चुनें और उत्तर भरें।"
+
+msgid "Password is required."
+msgstr "पासवर्ड आवश्यक है।"
+
+msgid "Email already registered"
+msgstr "ईमेल पहले से पंजीकृत है"
+
+msgid "This patient is assisted by a health worker. Please contact your ASHA worker."
+msgstr "इस मरीज की सहायता स्वास्थ्य कार्यकर्ता करते हैं। अपने आशा कार्यकर्ता से संपर्क करें।"
+
+msgid "Choose one question and provide an answer."
+msgstr "एक प्रश्न चुनें और उत्तर दें।"
+
+msgid "Too many attempts. Please try again after 15 minutes."
+msgstr "बहुत अधिक प्रयास हुए। 15 मिनट बाद फिर कोशिश करें।"
+
+msgid "Enter matching non-empty passwords."
+msgstr "दोनों पासवर्ड समान और खाली नहीं होने चाहिए।"
+
+msgid "The selected appointment slot does not exist."
+msgstr "चुना हुआ अपॉइंटमेंट स्लॉट मौजूद नहीं है।"
+
+msgid "Sorry, this appointment slot has already been booked. Please select another time."
+msgstr "क्षमा करें, यह स्लॉट पहले ही बुक है। दूसरा समय चुनें।"
+
+msgid "This doctor is currently unavailable for consultations."
+msgstr "यह डॉक्टर अभी परामर्श के लिए उपलब्ध नहीं हैं।"
+
+msgid "Please enter a valid date and time."
+msgstr "कृपया सही तारीख और समय भरें।"
+
+msgid "Booked slots cannot be removed."
+msgstr "बुक किए गए स्लॉट हटाए नहीं जा सकते।"
+
+msgid "Availability slot removed."
+msgstr "उपलब्धता स्लॉट हटा दिया गया।"
+
+msgid "Please select a valid patient."
+msgstr "कृपया सही मरीज चुनें।"
+
+msgid ""
+"Enter valid vitals: temperature in °F, BP as 12060 or 120/60, SpO₂ as a number, and pulse as a "
+"number."
+msgstr "सही स्वास्थ्य माप भरें: तापमान °F में, बीपी 12060 या 120/60, SpO₂ और नाड़ी संख्याओं में।"
+
+msgid "Please choose an available doctor."
+msgstr "कृपया उपलब्ध डॉक्टर चुनें।"
+
+msgid "This slot is no longer available. Please choose another."
+msgstr "यह स्लॉट अब उपलब्ध नहीं है। दूसरा चुनें।"
+
+msgid "Please enter a reason and valid consultation mode."
+msgstr "कृपया कारण और सही परामर्श माध्यम भरें।"
+
+msgid "This area is restricted."
+msgstr "यह क्षेत्र प्रतिबंधित है।"
+

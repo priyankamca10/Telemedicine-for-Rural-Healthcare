@@ -1,0 +1,166 @@
+
+{% extends 'base.html' %}
+
+{% block head %}
+<style>
+    .workers-page {
+        padding: 5px 0 35px;
+    }
+
+    .workers-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #17324d;
+        margin-bottom: 6px;
+    }
+
+    .workers-subtitle {
+        color: #718096;
+        margin-bottom: 25px;
+    }
+
+    .workers-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .worker-card {
+        background: #fff;
+        border: 1px solid #e5edf5;
+        border-radius: 15px;
+        padding: 22px;
+        display: flex;
+        gap: 17px;
+        align-items: flex-start;
+        box-shadow: 0 4px 14px rgba(0,0,0,.04);
+    }
+
+    .worker-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        background: #e7f5ff;
+        color: #0876c9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .worker-info {
+        min-width: 0;
+    }
+
+    .worker-info h3 {
+        font-size: 18px;
+        font-weight: 750;
+        color: #17324d;
+        margin-bottom: 14px;
+    }
+
+    .worker-detail {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #40556b;
+    }
+
+    .worker-detail i {
+        color: #0876c9;
+        font-size: 17px;
+    }
+
+    .worker-detail a {
+        color: #0876c9;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .worker-detail a:hover {
+        text-decoration: underline;
+    }
+
+    .workers-note {
+        margin-top: 18px;
+        color: #718096;
+        font-size: 12px;
+    }
+
+    @media (max-width: 750px) {
+        .workers-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="workers-page">
+
+    <h1 class="workers-title">
+        {{ t('Community Health Workers') }}
+    </h1>
+
+    <p class="workers-subtitle">
+        {{ t('Find contact information for ASHA health workers in your community.') }}
+    </p>
+
+    {% set display_workers = [
+        {
+            'name': 'Sunita Patil',
+            'village': 'Sakri, Dhule'
+        },
+        {
+            'name': 'Meena Pawar',
+            'village': 'Pimpalner, Dhule'
+        },
+        {
+            'name': 'Kavita Jadhav',
+            'village': 'Nijampur, Dhule'
+        }
+    ] %}
+
+    <div class="workers-grid">
+
+        {% for w in display_workers %}
+
+        <div class="worker-card">
+
+            <div class="worker-avatar">
+                <i class="bi bi-person-hearts"></i>
+            </div>
+
+            <div class="worker-info">
+
+                <h3>{{ w.name }}</h3>
+
+                <div class="worker-detail">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>{{ w.village }}</span>
+                </div>
+
+                <div class="worker-detail">
+                    <i class="bi bi-telephone-fill"></i>
+                    <span>{{ t('Contact details coming soon') }}</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="workers-note">
+        {{ t('These are fictional profiles for project demonstration.\n        Verified contact numbers can be added later.') }}
+    </p>
+
+</div>
+
+{% endblock %}

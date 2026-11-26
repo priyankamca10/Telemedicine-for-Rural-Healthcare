@@ -1,0 +1,3337 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Symptom Checker | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block head %}
+
+<style>
+
+/* =========================================================
+   SYMPTOM CHECKER PAGE
+========================================================= */
+
+body:has(.symptom-checker-page) > .topbar {
+    display: none;
+}
+
+body:has(.symptom-checker-page) .app-shell {
+    display: block;
+    min-height: 100vh;
+}
+
+body:has(.symptom-checker-page) .sidebar {
+    display: none;
+}
+
+body:has(.symptom-checker-page) .content {
+    padding: 0;
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            135deg,
+            #eaf9ff 0%,
+            #f8fcff 48%,
+            #edf8ff 100%
+        );
+}
+
+
+/* =========================================================
+   PAGE WRAPPER
+========================================================= */
+
+.symptom-checker-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 32px 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.symptom-checker-card {
+    width: 100%;
+    max-width: 760px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e8f2;
+    border-radius: 16px;
+
+    box-shadow:
+        0 15px 45px rgba(30, 77, 111, 0.13);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.symptom-card-header {
+    min-height: 68px;
+
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fbfeff,
+            #edf8ff
+        );
+
+    border-bottom: 1px solid #dceaf3;
+}
+
+.symptom-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    text-decoration: none;
+
+    color: #173b61;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.symptom-brand:hover {
+    color: #173b61;
+}
+
+.symptom-brand-logo {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19ad7c,
+            #0876dc
+        );
+
+    color: white;
+
+    font-size: 18px;
+}
+
+.symptom-header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.symptom-language {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #536a7d;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.symptom-profile-icon {
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #173b61;
+
+    font-size: 18px;
+
+    box-shadow:
+        0 2px 9px rgba(27, 71, 104, 0.10);
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.symptom-card-body {
+    padding: 28px 38px 36px;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.symptom-title-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+.symptom-back-button {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    flex: none;
+
+    color: #183f64;
+
+    text-decoration: none;
+
+    font-size: 25px;
+}
+
+.symptom-back-button:hover {
+    color: #0874db;
+}
+
+.symptom-title-row h1 {
+    margin: 0;
+
+    color: #172e45;
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.symptom-progress-section {
+    margin-bottom: 31px;
+}
+
+.symptom-progress-labels {
+    margin-bottom: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #647789;
+
+    font-size: 13px;
+}
+
+.symptom-progress-labels strong {
+    color: #263e53;
+
+    font-weight: 700;
+}
+
+.symptom-progress-track {
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    background: #e0e8ee;
+
+    border-radius: 30px;
+}
+
+.symptom-progress-fill {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1686e8,
+            #0874db
+        );
+
+    border-radius: 30px;
+
+    transition: width 0.25s ease;
+}
+
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.symptom-step {
+    display: none;
+}
+
+.symptom-step.active {
+    display: block;
+}
+
+.symptom-question {
+    margin: 0 0 8px;
+
+    color: #172b3e;
+
+    font-size: 23px;
+    line-height: 1.35;
+
+    font-weight: 800;
+}
+
+.symptom-question-description {
+    margin: 0 0 23px;
+
+    color: #718392;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.symptom-search-wrapper {
+    position: relative;
+
+    margin-bottom: 19px;
+}
+
+.symptom-search-wrapper i {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #7890a3;
+
+    font-size: 15px;
+}
+
+.symptom-search-input {
+    width: 100%;
+    height: 44px;
+
+    padding: 9px 14px 9px 41px;
+
+    border: 1px solid #ccd9e3;
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #263d52;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.symptom-search-input:focus {
+    border-color: #2d8be3;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 125, 221, 0.09);
+}
+
+
+/* =========================================================
+   CATEGORY TABS
+========================================================= */
+
+.symptom-category-tabs {
+    display: flex;
+
+    gap: 7px;
+
+    margin-bottom: 20px;
+    padding-bottom: 6px;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+}
+
+.symptom-category-tab {
+    min-width: max-content;
+
+    padding: 7px 12px;
+
+    border: 1px solid #d9e4ed;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    color: #52687b;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+.symptom-category-tab:hover {
+    border-color: #8ebfea;
+
+    color: #176dbb;
+}
+
+.symptom-category-tab.active {
+    border-color: #2b84d8;
+
+    background: #eaf4ff;
+
+    color: #1267b5;
+}
+
+
+/* =========================================================
+   SYMPTOM LIST
+========================================================= */
+
+.symptom-options-list {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 24px;
+    row-gap: 5px;
+
+    margin-bottom: 18px;
+}
+
+.symptom-option {
+    min-height: 44px;
+
+    padding: 6px 7px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border-radius: 7px;
+
+    color: #26394b;
+
+    cursor: pointer;
+
+    transition: background 0.12s ease;
+}
+
+.symptom-option:hover {
+    background: #f5faff;
+}
+
+.symptom-option input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.symptom-custom-checkbox {
+    width: 27px;
+    height: 27px;
+
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #c8d2da;
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    transition: 0.15s ease;
+}
+
+.symptom-option input:checked
++ .symptom-custom-checkbox {
+    border-color: #1681df;
+
+    background: #1681df;
+
+    box-shadow:
+        0 2px 6px rgba(22, 129, 223, 0.25);
+}
+
+.symptom-custom-checkbox i {
+    opacity: 0;
+}
+
+.symptom-option input:checked
++ .symptom-custom-checkbox i {
+    opacity: 1;
+}
+
+.symptom-option-text {
+    color: #31475a;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   OTHER SYMPTOM
+========================================================= */
+
+.other-symptom-area {
+    display: none;
+
+    margin: 3px 0 18px;
+}
+
+.other-symptom-area.show {
+    display: block;
+}
+
+.other-symptom-input {
+    width: 100%;
+    height: 43px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #ccd9e3;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.other-symptom-input:focus {
+    border-color: #2d8be3;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 125, 221, 0.09);
+}
+
+
+/* =========================================================
+   SELECTED COUNT
+========================================================= */
+
+.selected-symptom-count {
+    min-height: 23px;
+
+    margin-bottom: 12px;
+
+    color: #647789;
+
+    font-size: 11px;
+}
+
+.selected-symptom-count strong {
+    color: #176fbd;
+}
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+.symptom-validation-message {
+    display: none;
+
+    margin-bottom: 13px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ffd4d8;
+    border-radius: 7px;
+
+    background: #fff1f2;
+
+    color: #bd3b47;
+
+    font-size: 12px;
+}
+
+.symptom-validation-message.show {
+    display: block;
+}
+
+
+/* =========================================================
+   DETAILS FORM
+========================================================= */
+
+.symptom-details-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 22px;
+}
+
+.symptom-form-field {
+    margin-bottom: 4px;
+}
+
+.symptom-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.symptom-form-field label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #536a7e;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.symptom-field-input,
+.symptom-field-select,
+.symptom-field-textarea {
+    width: 100%;
+
+    border: 1px solid #ccd9e3;
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #263d52;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.symptom-field-input,
+.symptom-field-select {
+    height: 44px;
+
+    padding: 8px 12px;
+}
+
+.symptom-field-textarea {
+    min-height: 95px;
+
+    padding: 11px 12px;
+
+    resize: vertical;
+}
+
+.symptom-field-input:focus,
+.symptom-field-select:focus,
+.symptom-field-textarea:focus {
+    border-color: #2d8be3;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 125, 221, 0.09);
+}
+
+
+/* =========================================================
+   SEVERITY + CONDITION
+========================================================= */
+
+.severity-options,
+.condition-options {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 9px;
+}
+
+.severity-option,
+.condition-option {
+    position: relative;
+}
+
+.severity-option input,
+.condition-option input {
+    position: absolute;
+
+    opacity: 0;
+}
+
+.severity-option span,
+.condition-option span {
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d3dee7;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #53687a;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+.severity-option input:checked + span,
+.condition-option input:checked + span {
+    border-color: #2383da;
+
+    background: #eaf4ff;
+
+    color: #146bb8;
+}
+
+
+/* =========================================================
+   RED FLAGS
+========================================================= */
+
+.red-flag-section {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border: 1px solid #ffd6d9;
+    border-radius: 9px;
+
+    background: #fff8f8;
+}
+
+.red-flag-section h3 {
+    margin: 0 0 5px;
+
+    color: #a8343e;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.red-flag-section > p {
+    margin: 0 0 14px;
+
+    color: #806368;
+
+    font-size: 11px;
+}
+
+.red-flag-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.red-flag-option {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: #5d4b4e;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    cursor: pointer;
+}
+
+.red-flag-option input {
+    margin-top: 2px;
+
+    accent-color: #d94451;
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+.symptom-review-box {
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border: 1px solid #dce7ef;
+    border-radius: 9px;
+
+    background: #f8fbfd;
+}
+
+.symptom-review-box h3 {
+    margin: 0 0 13px;
+
+    color: #263f55;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.review-row {
+    padding: 10px 0;
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-bottom: 1px solid #e7eef3;
+
+    font-size: 12px;
+}
+
+.review-row:last-child {
+    border-bottom: 0;
+}
+
+.review-row span:first-child {
+    color: #718392;
+}
+
+.review-row span:last-child {
+    color: #31485b;
+
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   SAFETY NOTICE
+========================================================= */
+
+.symptom-safety-notice {
+    margin-top: 18px;
+
+    padding: 13px 14px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    border-radius: 7px;
+
+    background: #fff7df;
+
+    color: #725b20;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.symptom-safety-notice i {
+    margin-top: 1px;
+
+    color: #d28d12;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.symptom-step-buttons {
+    margin-top: 28px;
+
+    display: flex;
+
+    gap: 10px;
+}
+
+.symptom-next-button,
+.symptom-submit-button {
+    min-height: 52px;
+
+    flex: 1;
+
+    border: 0;
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0870dc,
+            #0878ea
+        );
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(8, 112, 220, 0.20);
+}
+
+.symptom-next-button:hover,
+.symptom-submit-button:hover {
+    background:
+        linear-gradient(
+            90deg,
+            #0762c1,
+            #086bd0
+        );
+}
+
+.symptom-previous-button {
+    min-height: 52px;
+
+    padding: 0 24px;
+
+    border: 1px solid #ccd9e3;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #52687a;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.symptom-previous-button:hover {
+    background: #f4f8fb;
+}
+
+
+/* =========================================================
+   RESULT PAGE
+========================================================= */
+
+.symptom-result-title-row {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 24px;
+}
+
+.symptom-result-title-row h1 {
+    margin: 0;
+
+    color: #172e45;
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.symptom-result-back {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    flex: none;
+
+    color: #183f64;
+
+    text-decoration: none;
+
+    font-size: 25px;
+}
+
+.symptom-result-robot {
+    width: 82px;
+    height: 82px;
+
+    margin: 7px auto 25px;
+
+    display: grid;
+    place-items: center;
+}
+
+.symptom-result-robot-head {
+    width: 60px;
+    height: 49px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border: 5px solid #dcecff;
+    border-radius: 17px;
+
+    background: #176fc4;
+
+    box-shadow:
+        0 4px 12px rgba(23, 111, 196, 0.18);
+}
+
+.symptom-result-robot-head::before {
+    content: "";
+
+    position: absolute;
+
+    top: -17px;
+    left: 50%;
+
+    width: 4px;
+    height: 13px;
+
+    transform: translateX(-50%);
+
+    border-radius: 4px;
+
+    background: #176fc4;
+}
+
+.symptom-result-robot-head::after {
+    content: "";
+
+    position: absolute;
+
+    top: -22px;
+    left: 50%;
+
+    width: 7px;
+    height: 7px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #176fc4;
+}
+
+.robot-eye {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+}
+
+.robot-mouth {
+    position: absolute;
+
+    left: 50%;
+    bottom: 7px;
+
+    width: 16px;
+    height: 5px;
+
+    transform: translateX(-50%);
+
+    border-bottom: 2px solid #ffffff;
+    border-radius: 0 0 10px 10px;
+}
+
+.symptom-concern-card {
+    width: 100%;
+
+    margin: 0 auto 23px;
+    padding: 22px 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    border: 1px solid #ffe0e2;
+    border-radius: 12px;
+
+    background: #fff1f2;
+}
+
+.symptom-concern-icon {
+    width: 66px;
+    height: 66px;
+
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #ffdadd;
+
+    color: #cf3544;
+
+    font-size: 28px;
+}
+
+.symptom-concern-content {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.symptom-concern-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #cf4050;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.symptom-concern-name {
+    margin: 0 0 12px;
+
+    color: #26333f;
+
+    font-size: 22px;
+    line-height: 1.25;
+
+    font-weight: 800;
+}
+
+.symptom-urgency-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #c43e4d;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.symptom-urgency-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+
+    padding: 4px 14px;
+
+    border-radius: 18px;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.urgency-danger {
+    background: #ffd8dc;
+    color: #b72d3b;
+}
+
+.urgency-warning {
+    background: #ffe8a8;
+    color: #765714;
+}
+
+.urgency-success {
+    background: #d9f2e4;
+    color: #27704a;
+}
+
+.urgency-info {
+    background: #dceeff;
+    color: #246aa7;
+}
+
+.symptom-result-recommendation {
+    max-width: 500px;
+
+    margin: 0 auto 13px;
+
+    color: #253647;
+
+    font-size: 18px;
+    line-height: 1.55;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.symptom-result-backend-message {
+    max-width: 500px;
+
+    margin: 0 auto 24px;
+
+    color: #728392;
+
+    font-size: 12px;
+    line-height: 1.55;
+
+    text-align: center;
+}
+
+.symptom-result-actions {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+.symptom-result-primary,
+.symptom-result-secondary {
+    width: 100%;
+    min-height: 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.symptom-result-primary {
+    border: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0870dc,
+            #0878ea
+        );
+
+    color: #ffffff;
+}
+
+.symptom-result-primary:hover {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0762c1,
+            #086bd0
+        );
+}
+
+.symptom-result-secondary {
+    border: 1px solid #c9d5de;
+
+    background: #ffffff;
+
+    color: #32495d;
+}
+
+.symptom-result-secondary:hover {
+    background: #f6f9fb;
+
+    color: #32495d;
+}
+
+.symptom-result-disclaimer {
+    margin-top: 20px;
+
+    color: #8a98a4;
+
+    font-size: 10px;
+    line-height: 1.45;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .symptom-checker-page {
+        padding: 0;
+    }
+
+    .symptom-checker-card {
+        min-height: 100vh;
+
+        border: 0;
+        border-radius: 0;
+
+        box-shadow: none;
+    }
+
+    .symptom-card-body {
+        padding: 24px 24px 30px;
+    }
+
+    .symptom-options-list {
+        grid-template-columns: 1fr;
+    }
+
+    .symptom-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .symptom-form-field.full-width {
+        grid-column: auto;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .symptom-card-header {
+        padding: 0 16px;
+    }
+
+    .symptom-brand {
+        font-size: 14px;
+    }
+
+    .symptom-language span:first-child {
+        display: none;
+    }
+
+    .symptom-card-body {
+        padding: 21px 19px 27px;
+    }
+
+    .symptom-title-row h1,
+    .symptom-result-title-row h1 {
+        font-size: 21px;
+    }
+
+    .symptom-question {
+        font-size: 20px;
+    }
+
+    .severity-options,
+    .condition-options {
+        grid-template-columns: 1fr;
+    }
+
+    .symptom-concern-card {
+        align-items: flex-start;
+
+        padding: 18px;
+    }
+
+    .symptom-concern-icon {
+        width: 52px;
+        height: 52px;
+
+        font-size: 22px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="symptom-checker-page">
+
+    <div class="symptom-checker-card">
+
+
+        <!-- HEADER -->
+
+        <div class="symptom-card-header">
+
+            <a
+                href="{{ url_for('patient_dashboard') }}"
+                class="symptom-brand"
+            >
+
+                <span class="symptom-brand-logo">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </span>
+
+                <span>
+                    {{ t('Nabha Telemedicine') }}
+                </span>
+
+            </a>
+
+
+            <div class="symptom-header-right">
+
+                <div class="symptom-language">
+
+                    <span>{{ t('Language:') }}</span>
+
+                    <span>
+                        {{ lang }}
+                    </span>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </div>
+
+
+                <div class="symptom-profile-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="symptom-card-body">
+
+
+            {% if result %}
+
+
+            <!-- =====================================================
+                 RESULT PAGE
+            ====================================================== -->
+
+            <div class="symptom-result-page">
+
+                <div class="symptom-result-title-row">
+
+                    <a
+                        href="{{ url_for('symptoms') }}"
+                        class="symptom-result-back"
+                        title="{{ t('Go back') }}"
+                    >
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+
+                    <h1>
+                        {{ t('Symptom Analysis Result') }}
+                    </h1>
+
+                </div>
+
+
+                <div class="symptom-result-robot">
+
+                    <div class="symptom-result-robot-head">
+
+                        <span class="robot-eye"></span>
+
+                        <span class="robot-eye"></span>
+
+                        <span class="robot-mouth"></span>
+
+                    </div>
+
+                </div>
+
+
+                {% set selected_lower = result[3]|join(' ')|lower %}
+
+
+                {% if
+                    'fever' in selected_lower
+                    or 'chills' in selected_lower
+                    or 'fatigue' in selected_lower
+                    or 'weakness' in selected_lower
+                %}
+
+                    {% set concern = 'Fever / General Illness Concern' %}
+
+
+                {% elif
+                    'cough' in selected_lower
+                    or 'breathing' in selected_lower
+                    or 'wheezing' in selected_lower
+                    or 'congestion' in selected_lower
+                    or 'sore throat' in selected_lower
+                    or 'runny nose' in selected_lower
+                %}
+
+                    {% set concern = 'Respiratory Concern' %}
+
+
+                {% elif
+                    'stomach' in selected_lower
+                    or 'nausea' in selected_lower
+                    or 'vomiting' in selected_lower
+                    or 'diarrhea' in selected_lower
+                    or 'constipation' in selected_lower
+                    or 'heartburn' in selected_lower
+                    or 'bloating' in selected_lower
+                %}
+
+                    {% set concern = 'Digestive System Concern' %}
+
+
+                {% elif
+                    'headache' in selected_lower
+                    or 'migraine' in selected_lower
+                    or 'dizziness' in selected_lower
+                    or 'fainting' in selected_lower
+                    or 'confusion' in selected_lower
+                    or 'numbness' in selected_lower
+                    or 'tingling' in selected_lower
+                    or 'seizure' in selected_lower
+                %}
+
+                    {% set concern = 'Neurological Concern' %}
+
+
+                {% elif
+                    'chest pain' in selected_lower
+                    or 'palpitations' in selected_lower
+                    or 'leg swelling' in selected_lower
+                %}
+
+                    {% set concern = 'Heart / Circulation Concern' %}
+
+
+                {% elif
+                    'joint' in selected_lower
+                    or 'back pain' in selected_lower
+                    or 'neck pain' in selected_lower
+                    or 'muscle pain' in selected_lower
+                %}
+
+                    {% set concern = 'Muscle / Joint Concern' %}
+
+
+                {% elif
+                    'rash' in selected_lower
+                    or 'itching' in selected_lower
+                    or 'redness' in selected_lower
+                    or 'skin' in selected_lower
+                    or 'wound' in selected_lower
+                %}
+
+                    {% set concern = 'Skin Concern' %}
+
+
+                {% elif
+                    'ear' in selected_lower
+                    or 'hearing' in selected_lower
+                    or 'eye' in selected_lower
+                    or 'vision' in selected_lower
+                    or 'nasal' in selected_lower
+                %}
+
+                    {% set concern = 'ENT / Eye Concern' %}
+
+
+                {% elif
+                    'urination' in selected_lower
+                    or 'urine' in selected_lower
+                    or 'lower abdominal' in selected_lower
+                %}
+
+                    {% set concern = 'Urinary Concern' %}
+
+
+                {% elif
+                    'menstrual' in selected_lower
+                    or 'period' in selected_lower
+                    or 'pregnancy' in selected_lower
+                    or 'vaginal' in selected_lower
+                %}
+
+                    {% set concern = "Women's Health Concern" %}
+
+
+                {% else %}
+
+                    {% set concern = 'General Health Concern' %}
+
+                {% endif %}
+
+
+                <div class="symptom-concern-card">
+
+                    <div class="symptom-concern-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+
+                    <div class="symptom-concern-content">
+
+                        <span class="symptom-concern-label">
+                            {{ t('Possible concern') }}
+                        </span>
+
+
+                        <h2 class="symptom-concern-name">
+                            {{ concern }}
+                        </h2>
+
+
+                        <span class="symptom-urgency-label">
+                            {{ t('Urgency Level') }}
+                        </span>
+
+
+                        <span
+                            class="
+                                symptom-urgency-badge
+
+                                {% if result[2] == 'danger' %}
+                                    urgency-danger
+                                {% elif result[2] == 'warning' %}
+                                    urgency-warning
+                                {% elif result[2] == 'success' %}
+                                    urgency-success
+                                {% else %}
+                                    urgency-info
+                                {% endif %}
+                            "
+                        >
+                            {{ result[0] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <p class="symptom-result-recommendation">
+
+                    {% if result[0] == 'EMERGENCY' %}
+
+                        {{ t('Urgent medical evaluation is recommended.') }}
+
+                    {% elif result[0] == 'HIGH' %}
+
+                        {{ t('We recommend consulting a doctor promptly.') }}
+
+                    {% elif result[0] == 'MODERATE' %}
+
+                        {{ t('We recommend consulting a doctor for proper evaluation.') }}
+
+                    {% else %}
+
+                        {{ t('Monitor your symptoms and consult a doctor if they persist or worsen.') }}
+
+                    {% endif %}
+
+                </p>
+
+
+                {% if result[1] %}
+
+                    <div class="symptom-result-backend-message">
+                        {{ result[1] }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="symptom-result-actions">
+
+                    <a
+                        href="{{ url_for('doctors') }}"
+                        class="symptom-result-primary"
+                    >
+                        {{ t('Consult a Doctor') }}
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('symptoms') }}"
+                        class="symptom-result-secondary"
+                    >
+                        {{ t('Check Symptoms Again') }}
+                    </a>
+
+                </div>
+
+
+                <div class="symptom-result-disclaimer">
+
+                    {{ t('This symptom checker provides screening support only\n                    and does not provide a medical diagnosis.\n                    If you are experiencing a medical emergency,\n                    seek emergency medical care immediately.') }}
+
+                </div>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- =====================================================
+                 SYMPTOM CHECKER
+            ====================================================== -->
+
+            <div class="symptom-title-row">
+
+                <a
+                    href="{{ url_for('patient_dashboard') }}"
+                    class="symptom-back-button"
+                    title="{{ t('Back to dashboard') }}"
+                >
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+
+
+                <h1>
+                    {{ t('Symptom Checker') }}
+                </h1>
+
+            </div>
+
+
+            <!-- PROGRESS -->
+
+            <div class="symptom-progress-section">
+
+                <div class="symptom-progress-labels">
+
+                    <span id="progressText">
+                        {{ t('Check') }}
+                    </span>
+
+                    <strong id="stepNumber">
+                        {{ t('1 of 3') }}
+                    </strong>
+
+                </div>
+
+
+                <div class="symptom-progress-track">
+
+                    <div
+                        id="progressFill"
+                        class="symptom-progress-fill"
+                        style="width: 33.333%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form
+                id="symptomForm"
+                method="post"
+            >
+
+
+                <!-- =================================================
+                     STEP 1
+                ================================================== -->
+
+                <section
+                    id="symptomStep1"
+                    class="symptom-step active"
+                >
+
+                    <h2 class="symptom-question">
+                        {{ t('What problem are you experiencing?') }}
+                    </h2>
+
+
+                    <p class="symptom-question-description">
+
+                        {{ t('Select all symptoms that apply to you.\n                        You can choose symptoms from different categories.') }}
+
+                    </p>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="symptom-search-wrapper">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="text"
+                            id="symptomSearch"
+                            class="symptom-search-input"
+                            placeholder="{{ t('Search symptoms...') }}"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY FILTERS -->
+
+                    <div class="symptom-category-tabs">
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab active"
+                            data-category="all"
+                        >
+                            {{ t('All') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="general"
+                        >
+                            {{ t('General') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="respiratory"
+                        >
+                            {{ t('Respiratory') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="heart"
+                        >
+                            {{ t('Heart') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="digestive"
+                        >
+                            {{ t('Digestive') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="neurological"
+                        >
+                            {{ t('Neurological') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="skin"
+                        >
+                            {{ t('Skin') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="musculoskeletal"
+                        >
+                            {{ t('Body & Joints') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="ent"
+                        >
+                            {{ t('ENT & Eyes') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="urinary"
+                        >
+                            {{ t('Urinary') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-category-tab"
+                            data-category="women"
+                        >
+                            {{ t("Women's Health") }}
+                        </button>
+
+                    </div>
+
+
+                    <!-- SYMPTOMS -->
+
+                    <div class="symptom-options-list">
+
+
+                        {% for category, symptom_list in categories.items() %}
+
+                            {% if category == 'General' %}
+                                {% set category_key = 'general' %}
+
+                            {% elif category == 'Respiratory' %}
+                                {% set category_key = 'respiratory' %}
+
+                            {% elif category == 'Heart & Circulation' %}
+                                {% set category_key = 'heart' %}
+
+                            {% elif category == 'Digestive' %}
+                                {% set category_key = 'digestive' %}
+
+                            {% elif category == 'Neurological' %}
+                                {% set category_key = 'neurological' %}
+
+                            {% elif category == 'Skin' %}
+                                {% set category_key = 'skin' %}
+
+                            {% elif category == 'Musculoskeletal' %}
+                                {% set category_key = 'musculoskeletal' %}
+
+                            {% elif category == 'ENT & Eyes' %}
+                                {% set category_key = 'ent' %}
+
+                            {% elif category == 'Urinary' %}
+                                {% set category_key = 'urinary' %}
+
+                            {% elif category == 'Women’s Health' %}
+                                {% set category_key = 'women' %}
+
+                            {% else %}
+                                {% set category_key = 'all' %}
+                            {% endif %}
+
+
+                            {% for symptom in symptom_list %}
+
+                                <label
+                                    class="symptom-option"
+                                    data-category="{{ category_key }}"
+                                    data-name="{{ symptom|lower }}"
+                                >
+
+                                    <input
+                                        type="checkbox"
+                                        name="symptom"
+                                        value="{{ symptom }}"
+                                    >
+
+
+                                    <span class="symptom-custom-checkbox">
+
+                                        <i class="bi bi-check-lg"></i>
+
+                                    </span>
+
+
+                                    <span class="symptom-option-text">
+
+                                        {{ symptom }}
+
+                                    </span>
+
+                                </label>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+
+                        <!-- OTHER -->
+
+                        <label
+                            class="symptom-option"
+                            data-category="all"
+                            data-name="other"
+                        >
+
+                            <input
+                                type="checkbox"
+                                id="otherSymptomCheckbox"
+                            >
+
+
+                            <span class="symptom-custom-checkbox">
+
+                                <i class="bi bi-check-lg"></i>
+
+                            </span>
+
+
+                            <span class="symptom-option-text">
+
+                                {{ t('Other symptom') }}
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div
+                        id="otherSymptomArea"
+                        class="other-symptom-area"
+                    >
+
+                        <input
+                            type="text"
+                            id="other"
+                            name="other"
+                            class="other-symptom-input"
+                            placeholder="{{ t('Describe your other symptom...') }}"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div
+                        id="selectedSymptomCount"
+                        class="selected-symptom-count"
+                    >
+                        {{ t('No symptoms selected') }}
+                    </div>
+
+
+                    <div
+                        id="step1Validation"
+                        class="symptom-validation-message"
+                    >
+
+                        {{ t('Please select at least one symptom before continuing.') }}
+
+                    </div>
+
+
+                    <div class="symptom-step-buttons">
+
+                        <button
+                            type="button"
+                            class="symptom-next-button"
+                            onclick="goToStep2()"
+                        >
+                            {{ t('Next') }}
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     STEP 2
+                ================================================== -->
+
+                <section
+                    id="symptomStep2"
+                    class="symptom-step"
+                >
+
+                    <h2 class="symptom-question">
+                        {{ t('Tell us more about your symptoms') }}
+                    </h2>
+
+
+                    <p class="symptom-question-description">
+
+                        {{ t('These details help us provide a more useful\n                        screening result.') }}
+
+                    </p>
+
+
+                    <div class="symptom-details-grid">
+
+
+                        <div class="symptom-form-field">
+
+                            <label for="duration">
+                                {{ t('How long have you had these symptoms?') }}
+                            </label>
+
+
+                            <select
+                                id="duration"
+                                name="duration"
+                                class="symptom-field-select"
+                            >
+
+                                <option value="Today">
+                                    {{ t('Today') }}
+                                </option>
+
+                                <option value="1-2 days">
+                                    {{ t('1-2 days') }}
+                                </option>
+
+                                <option value="3-7 days">
+                                    {{ t('3-7 days') }}
+                                </option>
+
+                                <option value="1-2 weeks">
+                                    {{ t('1-2 weeks') }}
+                                </option>
+
+                                <option value="More than 2 weeks">
+                                    {{ t('More than 2 weeks') }}
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="symptom-form-field">
+
+                            <label for="temperature">
+                                {{ t('Temperature (°F)') }}
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="temperature"
+                                name="temperature"
+                                class="symptom-field-input"
+                                placeholder="{{ t('Example: 98.6') }}"
+                                min="90"
+                                max="110"
+                                step="0.1"
+                            >
+
+                        </div>
+
+
+                        <div class="symptom-form-field full-width">
+
+                            <label>
+                                {{ t('How severe are your symptoms?') }}
+                            </label>
+
+
+                            <div class="severity-options">
+
+                                <label class="severity-option">
+
+                                    <input
+                                        type="radio"
+                                        name="severity"
+                                        value="Mild"
+                                        checked
+                                    >
+
+                                    <span>
+                                        {{ t('Mild') }}
+                                    </span>
+
+                                </label>
+
+
+                                <label class="severity-option">
+
+                                    <input
+                                        type="radio"
+                                        name="severity"
+                                        value="Moderate"
+                                    >
+
+                                    <span>
+                                        {{ t('Moderate') }}
+                                    </span>
+
+                                </label>
+
+
+                                <label class="severity-option">
+
+                                    <input
+                                        type="radio"
+                                        name="severity"
+                                        value="Severe"
+                                    >
+
+                                    <span>
+                                        {{ t('Severe') }}
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="symptom-form-field full-width">
+
+                            <label>
+                                {{ t('Are your symptoms changing?') }}
+                            </label>
+
+
+                            <div class="condition-options">
+
+                                <label class="condition-option">
+
+                                    <input
+                                        type="radio"
+                                        name="condition"
+                                        value="Improving"
+                                    >
+
+                                    <span>
+                                        {{ t('Improving') }}
+                                    </span>
+
+                                </label>
+
+
+                                <label class="condition-option">
+
+                                    <input
+                                        type="radio"
+                                        name="condition"
+                                        value="Same"
+                                        checked
+                                    >
+
+                                    <span>
+                                        {{ t('About the same') }}
+                                    </span>
+
+                                </label>
+
+
+                                <label class="condition-option">
+
+                                    <input
+                                        type="radio"
+                                        name="condition"
+                                        value="Worsening"
+                                    >
+
+                                    <span>
+                                        {{ t('Worsening') }}
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+                                                <!-- ADDITIONAL DETAILS -->
+
+                        <div class="symptom-form-field full-width">
+
+                            <label for="details">
+                                {{ t('Additional details') }}
+                            </label>
+
+                            <textarea
+                                id="details"
+                                name="details"
+                                class="symptom-field-textarea"
+                                placeholder="{{ t('Tell us anything else about your symptoms...') }}"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMERGENCY / RED FLAGS -->
+
+                    <div class="red-flag-section">
+
+                        <h3>
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            {{ t('Emergency Warning Signs') }}
+                        </h3>
+
+                        <p>
+                            {{ t('Select any of these if you are currently experiencing them.') }}
+                        </p>
+
+
+                        <div class="red-flag-options">
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Severe difficulty breathing"
+                                >
+
+                                <span>
+                                    {{ t('Severe difficulty breathing') }}
+                                </span>
+
+                            </label>
+
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Severe chest pain"
+                                >
+
+                                <span>
+                                    {{ t('Severe or persistent chest pain') }}
+                                </span>
+
+                            </label>
+
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Loss of consciousness"
+                                >
+
+                                <span>
+                                    {{ t('Loss of consciousness or fainting') }}
+                                </span>
+
+                            </label>
+
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Seizure"
+                                >
+
+                                <span>
+                                    {{ t('Seizure') }}
+                                </span>
+
+                            </label>
+
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Sudden weakness or numbness"
+                                >
+
+                                <span>
+                                    {{ t('Sudden weakness or numbness') }}
+                                </span>
+
+                            </label>
+
+
+                            <label class="red-flag-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="red_flag"
+                                    value="Heavy bleeding"
+                                >
+
+                                <span>
+                                    {{ t('Heavy or uncontrolled bleeding') }}
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="symptom-step-buttons">
+
+                        <button
+                            type="button"
+                            class="symptom-previous-button"
+                            onclick="goToStep1()"
+                        >
+                            {{ t('Back') }}
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="symptom-next-button"
+                            onclick="goToStep3()"
+                        >
+                            {{ t('Next') }}
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     STEP 3
+                ================================================== -->
+
+                <section
+                    id="symptomStep3"
+                    class="symptom-step"
+                >
+
+                    <h2 class="symptom-question">
+                        {{ t('Review your symptoms') }}
+                    </h2>
+
+
+                    <p class="symptom-question-description">
+                        {{ t('Check the information below before submitting\n                        your symptoms for analysis.') }}
+                    </p>
+
+
+                    <div class="symptom-review-box">
+
+                        <h3>
+                            {{ t('Symptom Summary') }}
+                        </h3>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Selected Symptoms') }}
+                            </span>
+
+                            <span id="reviewSymptoms">
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Duration') }}
+                            </span>
+
+                            <span id="reviewDuration">
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Severity') }}
+                            </span>
+
+                            <span id="reviewSeverity">
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Condition') }}
+                            </span>
+
+                            <span id="reviewCondition">
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Temperature') }}
+                            </span>
+
+                            <span id="reviewTemperature">
+                                {{ t('Not provided') }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="review-row">
+
+                            <span>
+                                {{ t('Emergency Warning Signs') }}
+                            </span>
+
+                            <span id="reviewRedFlags">
+                                {{ t('None selected') }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="symptom-safety-notice">
+
+                        <i class="bi bi-info-circle-fill"></i>
+
+                        <div>
+
+                            {{ t('This tool provides general screening guidance\n                            and does not replace professional medical advice\n                            or a medical diagnosis.\n\n                            If you have severe or life-threatening symptoms,\n                            seek emergency medical care immediately.') }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="symptom-step-buttons">
+
+                        <button
+                            type="button"
+                            class="symptom-previous-button"
+                            onclick="goToStep2FromReview()"
+                        >
+                            {{ t('Back') }}
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="symptom-submit-button"
+                        >
+                            {{ t('Analyze Symptoms') }}
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+            </form>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const symptomForm =
+    document.getElementById("symptomForm");
+
+const step1 =
+    document.getElementById("symptomStep1");
+
+const step2 =
+    document.getElementById("symptomStep2");
+
+const step3 =
+    document.getElementById("symptomStep3");
+
+const progressText =
+    document.getElementById("progressText");
+
+const stepNumber =
+    document.getElementById("stepNumber");
+
+const progressFill =
+    document.getElementById("progressFill");
+
+const symptomSearch =
+    document.getElementById("symptomSearch");
+
+const otherSymptomCheckbox =
+    document.getElementById("otherSymptomCheckbox");
+
+const otherSymptomArea =
+    document.getElementById("otherSymptomArea");
+
+const otherSymptomInput =
+    document.getElementById("other");
+
+const selectedSymptomCount =
+    document.getElementById("selectedSymptomCount");
+
+const step1Validation =
+    document.getElementById("step1Validation");
+
+
+
+/* =========================================================
+   GET NORMAL SYMPTOM CHECKBOXES
+========================================================= */
+
+function getSymptomCheckboxes() {
+
+    return Array.from(
+        document.querySelectorAll(
+            'input[name="symptom"]'
+        )
+    );
+
+}
+
+
+
+/* =========================================================
+   SELECTED SYMPTOMS
+========================================================= */
+
+function getSelectedSymptoms() {
+
+    const symptoms = [];
+
+    getSymptomCheckboxes().forEach(function (checkbox) {
+
+        if (checkbox.checked) {
+
+            symptoms.push(
+                checkbox.value
+            );
+
+        }
+
+    });
+
+
+    if (
+        otherSymptomCheckbox &&
+        otherSymptomCheckbox.checked &&
+        otherSymptomInput &&
+        otherSymptomInput.value.trim() !== ""
+    ) {
+
+        symptoms.push(
+            otherSymptomInput.value.trim()
+        );
+
+    }
+
+    return symptoms;
+
+}
+
+
+
+/* =========================================================
+   UPDATE SELECTED COUNT
+========================================================= */
+
+function updateSelectedCount() {
+
+    if (!selectedSymptomCount) {
+        return;
+    }
+
+    const symptoms =
+        getSelectedSymptoms();
+
+    if (symptoms.length === 0) {
+
+        selectedSymptomCount.innerHTML =
+            "No symptoms selected";
+
+    } else if (symptoms.length === 1) {
+
+        selectedSymptomCount.innerHTML =
+            "<strong>1</strong> symptom selected";
+
+    } else {
+
+        selectedSymptomCount.innerHTML =
+            "<strong>" +
+            symptoms.length +
+            "</strong> symptoms selected";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   OTHER SYMPTOM
+========================================================= */
+
+if (otherSymptomCheckbox) {
+
+    otherSymptomCheckbox.addEventListener(
+        "change",
+        function () {
+
+            if (this.checked) {
+
+                otherSymptomArea.classList.add(
+                    "show"
+                );
+
+                setTimeout(function () {
+
+                    if (otherSymptomInput) {
+                        otherSymptomInput.focus();
+                    }
+
+                }, 100);
+
+            } else {
+
+                otherSymptomArea.classList.remove(
+                    "show"
+                );
+
+                if (otherSymptomInput) {
+                    otherSymptomInput.value = "";
+                }
+
+            }
+
+            updateSelectedCount();
+
+        }
+    );
+
+}
+
+
+if (otherSymptomInput) {
+
+    otherSymptomInput.addEventListener(
+        "input",
+        updateSelectedCount
+    );
+
+}
+
+
+
+/* =========================================================
+   CHECKBOX EVENTS
+========================================================= */
+
+getSymptomCheckboxes().forEach(
+    function (checkbox) {
+
+        checkbox.addEventListener(
+            "change",
+            function () {
+
+                updateSelectedCount();
+
+                if (step1Validation) {
+
+                    step1Validation.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   CATEGORY FILTER
+========================================================= */
+
+const categoryButtons =
+    document.querySelectorAll(
+        ".symptom-category-tab"
+    );
+
+
+categoryButtons.forEach(
+    function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                categoryButtons.forEach(
+                    function (item) {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+                this.classList.add(
+                    "active"
+                );
+
+
+                const selectedCategory =
+                    this.dataset.category;
+
+
+                filterSymptoms(
+                    selectedCategory,
+                    symptomSearch
+                        ? symptomSearch.value
+                        : ""
+                );
+
+            }
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+if (symptomSearch) {
+
+    symptomSearch.addEventListener(
+        "input",
+        function () {
+
+            const activeButton =
+                document.querySelector(
+                    ".symptom-category-tab.active"
+                );
+
+
+            const category =
+                activeButton
+                    ? activeButton.dataset.category
+                    : "all";
+
+
+            filterSymptoms(
+                category,
+                this.value
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   FILTER FUNCTION
+========================================================= */
+
+function filterSymptoms(
+    category,
+    searchText
+) {
+
+    const options =
+        document.querySelectorAll(
+            ".symptom-option"
+        );
+
+
+    const search =
+        (searchText || "")
+            .trim()
+            .toLowerCase();
+
+
+    options.forEach(
+        function (option) {
+
+            const optionCategory =
+                option.dataset.category || "all";
+
+            const optionName =
+                option.dataset.name || "";
+
+
+            const categoryMatches =
+                category === "all" ||
+                optionCategory === category ||
+                optionCategory === "all";
+
+
+            const searchMatches =
+                search === "" ||
+                optionName.includes(search);
+
+
+            if (
+                categoryMatches &&
+                searchMatches
+            ) {
+
+                option.style.display = "flex";
+
+            } else {
+
+                option.style.display = "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   SHOW STEP
+========================================================= */
+
+function showStep(number) {
+
+    if (!step1 || !step2 || !step3) {
+        return;
+    }
+
+
+    step1.classList.remove("active");
+    step2.classList.remove("active");
+    step3.classList.remove("active");
+
+
+    if (number === 1) {
+
+        step1.classList.add("active");
+
+        progressText.textContent =
+            "Check";
+
+        stepNumber.textContent =
+            "1 of 3";
+
+        progressFill.style.width =
+            "33.333%";
+
+    }
+
+
+    if (number === 2) {
+
+        step2.classList.add("active");
+
+        progressText.textContent =
+            "Details";
+
+        stepNumber.textContent =
+            "2 of 3";
+
+        progressFill.style.width =
+            "66.666%";
+
+    }
+
+
+    if (number === 3) {
+
+        step3.classList.add("active");
+
+        progressText.textContent =
+            "Review";
+
+        stepNumber.textContent =
+            "3 of 3";
+
+        progressFill.style.width =
+            "100%";
+
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+
+/* =========================================================
+   STEP 1 -> STEP 2
+========================================================= */
+
+function goToStep2() {
+
+    const symptoms =
+        getSelectedSymptoms();
+
+
+    const normalSelected =
+        getSymptomCheckboxes()
+            .some(
+                function (checkbox) {
+                    return checkbox.checked;
+                }
+            );
+
+
+    const otherSelected =
+        otherSymptomCheckbox &&
+        otherSymptomCheckbox.checked &&
+        otherSymptomInput &&
+        otherSymptomInput.value.trim() !== "";
+
+
+    if (
+        !normalSelected &&
+        !otherSelected
+    ) {
+
+        step1Validation.classList.add(
+            "show"
+        );
+
+        return;
+
+    }
+
+
+    step1Validation.classList.remove(
+        "show"
+    );
+
+
+    showStep(2);
+
+}
+
+
+
+/* =========================================================
+   STEP 2 -> STEP 1
+========================================================= */
+
+function goToStep1() {
+
+    showStep(1);
+
+}
+
+
+
+/* =========================================================
+   STEP 2 -> STEP 3
+========================================================= */
+
+function goToStep3() {
+
+    updateReview();
+
+    showStep(3);
+
+}
+
+
+
+/* =========================================================
+   STEP 3 -> STEP 2
+========================================================= */
+
+function goToStep2FromReview() {
+
+    showStep(2);
+
+}
+
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+function updateReview() {
+
+    const symptoms =
+        getSelectedSymptoms();
+
+
+    const durationElement =
+        document.getElementById(
+            "duration"
+        );
+
+
+    const temperatureElement =
+        document.getElementById(
+            "temperature"
+        );
+
+
+    const severityElement =
+        document.querySelector(
+            'input[name="severity"]:checked'
+        );
+
+
+    const conditionElement =
+        document.querySelector(
+            'input[name="condition"]:checked'
+        );
+
+
+    const redFlags =
+        Array.from(
+            document.querySelectorAll(
+                'input[name="red_flag"]:checked'
+            )
+        ).map(
+            function (checkbox) {
+                return checkbox.value;
+            }
+        );
+
+
+    const reviewSymptoms =
+        document.getElementById(
+            "reviewSymptoms"
+        );
+
+
+    const reviewDuration =
+        document.getElementById(
+            "reviewDuration"
+        );
+
+
+    const reviewSeverity =
+        document.getElementById(
+            "reviewSeverity"
+        );
+
+
+    const reviewCondition =
+        document.getElementById(
+            "reviewCondition"
+        );
+
+
+    const reviewTemperature =
+        document.getElementById(
+            "reviewTemperature"
+        );
+
+
+    const reviewRedFlags =
+        document.getElementById(
+            "reviewRedFlags"
+        );
+
+
+    if (reviewSymptoms) {
+
+        reviewSymptoms.textContent =
+            symptoms.length
+                ? symptoms.join(", ")
+                : "—";
+
+    }
+
+
+    if (reviewDuration) {
+
+        reviewDuration.textContent =
+            durationElement
+                ? durationElement.value
+                : "—";
+
+    }
+
+
+    if (reviewSeverity) {
+
+        reviewSeverity.textContent =
+            severityElement
+                ? severityElement.value
+                : "—";
+
+    }
+
+
+    if (reviewCondition) {
+
+        reviewCondition.textContent =
+            conditionElement
+                ? conditionElement.value
+                : "—";
+
+    }
+
+
+    if (reviewTemperature) {
+
+        if (
+            temperatureElement &&
+            temperatureElement.value.trim() !== ""
+        ) {
+
+            reviewTemperature.textContent =
+                temperatureElement.value +
+                " °F";
+
+        } else {
+
+            reviewTemperature.textContent =
+                "Not provided";
+
+        }
+
+    }
+
+
+    if (reviewRedFlags) {
+
+        reviewRedFlags.textContent =
+            redFlags.length
+                ? redFlags.join(", ")
+                : "None selected";
+
+    }
+
+}
+
+
+
+/* =========================================================
+   BEFORE SUBMIT
+========================================================= */
+
+if (symptomForm) {
+
+    symptomForm.addEventListener(
+        "submit",
+        function (event) {
+
+            const normalSelected =
+                getSymptomCheckboxes()
+                    .some(
+                        function (checkbox) {
+                            return checkbox.checked;
+                        }
+                    );
+
+
+            const otherSelected =
+                otherSymptomCheckbox &&
+                otherSymptomCheckbox.checked &&
+                otherSymptomInput &&
+                otherSymptomInput.value.trim() !== "";
+
+
+            if (
+                !normalSelected &&
+                !otherSelected
+            ) {
+
+                event.preventDefault();
+
+                showStep(1);
+
+                step1Validation.classList.add(
+                    "show"
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * The Flask backend currently expects:
+             *
+             * name="symptom"
+             * name="other"
+             * name="temperature"
+             *
+             * These are preserved in this form.
+             *
+             * The extra frontend fields are harmless and can
+             * be connected to the database later if required.
+             */
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+updateSelectedCount();
+
+</script>
+
+{% endblock %}

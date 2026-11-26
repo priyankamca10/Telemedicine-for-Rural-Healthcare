@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ t('Patient Dashboard | Nabha Telemedicine') }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="patient-dashboard-page">
+
+
+    <!-- =========================
+         TOP SECTION
+    ========================== -->
+
+    <div class="patient-dashboard-top">
+
+        <div class="patient-welcome">
+
+            <h1>
+                नमस्कार {{ current_user.name.split()[0] }} 👋
+            </h1>
+
+            <p>
+                {{ t('How can we help you today?') }}
+            </p>
+
+        </div>
+
+
+        <div class="patient-network-card">
+
+            <div class="network-bars">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <div class="network-text">
+
+                <strong>
+                    {{ t('Internet: Low') }}
+                </strong>
+
+                <small>
+                    {{ t('Low-bandwidth mode') }}<br>
+                    {{ t('activated') }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         DASHBOARD ACTION CARDS
+    ========================== -->
+
+    <div class="patient-action-grid">
+
+
+        <!-- CONSULT DOCTOR -->
+
+        <a
+            href="{{ url_for('doctors') }}"
+            class="patient-action-card patient-card-doctor"
+        >
+
+            <div class="patient-action-icon patient-icon-doctor">
+
+                <i class="bi bi-person-badge-fill"></i>
+
+            </div>
+
+            <h3>
+                {{ t('Consult a Doctor') }}
+            </h3>
+
+            <p>
+                {{ t('Book video, audio or') }}<br>
+                {{ t('chat consultation') }}
+            </p>
+
+        </a>
+
+
+
+        <!-- CHECK SYMPTOMS -->
+
+        <a
+            href="{{ url_for('symptoms') }}"
+            class="patient-action-card patient-card-symptoms"
+        >
+
+            <div class="patient-action-icon patient-icon-symptoms">
+
+                <i class="bi bi-activity"></i>
+
+            </div>
+
+            <h3>
+                {{ t('Check My Symptoms') }}
+            </h3>
+
+            <p>
+                {{ t('AI-powered assistant') }}
+            </p>
+
+        </a>
+
+
+
+        <!-- FIND MEDICINES -->
+
+        <a
+            href="{{ url_for('medicines') }}"
+            class="patient-action-card patient-card-medicine"
+        >
+
+            <div class="patient-action-icon patient-icon-medicine">
+
+                <i class="bi bi-file-earmark-medical-fill"></i>
+
+            </div>
+
+            <h3>
+                {{ t('Find Medicines') }}
+            </h3>
+
+            <p>
+                {{ t('Check availability at') }}<br>
+                {{ t('local pharmacies') }}
+            </p>
+
+        </a>
+
+
+
+        <!-- HEALTH RECORDS -->
+
+        <a
+            href="{{ url_for('records') }}"
+            class="patient-action-card patient-card-records"
+        >
+
+            <div class="patient-action-icon patient-icon-records">
+
+                <i class="bi bi-clipboard2-pulse-fill"></i>
+
+            </div>
+
+            <h3>
+                {{ t('My Health Records') }}
+            </h3>
+
+            <p>
+                {{ t('View and download') }}<br>
+                {{ t('consultation history') }}
+            </p>
+
+        </a>
+
+
+
+        <!-- APPOINTMENTS -->
+
+        <a
+    href="{{ url_for('patient_appointments') }}"
+    class="patient-action-card patient-card-appointments"
+>
+
+            <div class="patient-action-icon patient-icon-appointments">
+
+                <i class="bi bi-calendar2-check-fill"></i>
+
+            </div>
+
+            <h3>
+                {{ t('My Appointments') }}
+            </h3>
+
+            <p>
+                {{ t('View upcoming and past') }}<br>
+                {{ t('appointments') }}
+            </p>
+
+        </a>
+
+
+
+        <!-- HEALTH WORKER -->
+
+        <a
+            href="{{ url_for('worker_list') }}"
+            class="patient-action-card patient-card-worker"
+        >
+
+            <div class="patient-action-icon patient-icon-worker">
+
+                <i class="bi bi-person-hearts"></i>
+
+            </div>
+
+            <h3>
+                {{ t('Contact Health Worker') }}
+            </h3>
+
+            <p>
+                {{ t('Get help from nearby') }}<br>
+                {{ t('ASHA worker') }}
+            </p>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
